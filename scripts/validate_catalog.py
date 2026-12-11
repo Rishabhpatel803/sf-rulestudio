@@ -21,6 +21,8 @@ class Entry(HTMLParser):
             self.assets.add(attrs["src"])
         if tag == "link" and attrs.get("rel") in {"stylesheet", "icon"}:
             self.assets.add(attrs["href"])
+        if tag == "img" and "src" in attrs:
+            self.assets.add(attrs["src"])
 
 
 def load(path):

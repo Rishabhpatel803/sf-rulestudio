@@ -1,13 +1,10 @@
 import {languages, loadCatalog, loadManifest, loadPresets} from "./catalog.js";
-import {importConfig, importXml, readImport} from "./import.js";
 import {fresh, migrate, readState, saveState, steps, validateState} from "./state.js";
 import {element as h, renderStep} from "./wizard.js";
 import {stepInfo} from "./words.js";
 
 const $ = id => document.getElementById(id);
 const versionControl = $("version");
-const importButton = $("import-button");
-const importInput = $("import-file");
 const view = $("view");
 const notice = $("notice");
 const dialog = $("confirm-dialog");
@@ -55,7 +52,6 @@ function confirm(title, message, action) {
 
 function updateControls() {
   versionControl.disabled = busy;
-  importButton.disabled = busy;
   $("back").disabled = state.step === steps[0];
   $("next").hidden = state.step === "export";
   if (state.step !== "export") $("next").textContent = nextLabels[steps.indexOf(state.step)];
@@ -150,32 +146,6 @@ async function changeVersion(event) {
   }
 }
 
-async function upload(event) {
-  const file = event.target.files[0];
-  event.target.value = "";
-  if (!file) return;
-  busy = true;
-  updateControls();
-  showNotice("");
-  try {
-    const input = await readImport(file);
-    const target = Object.hasOwn(input, "config") ? await loadCatalog(input.config?.version, manifest) : catalog;
-    const next = Object.hasOwn(input, "config") ? importConfig(input.config, target) : importXml(input.xml, target);
-    const message = next.selections.length + " rules from " + file.name + " will replace the current draft.";
-    if (!await confirm("Import configuration?", message, "Replace draft")) return;
-    catalog = target;
-    state = next;
-    versionControl.value = state.version;
-    go("review");
-    showNotice("Imported " + next.selections.length + " rules for PMD " + state.version + ".", "success");
-  } catch (error) {
-    showNotice("Import failed. " + error.message);
-  } finally {
-    busy = false;
-    updateControls();
-  }
-}
-
 function route(focus = true) {
   const page = location.hash.slice(1);
   if (!page || page === "home") {
@@ -198,8 +168,6 @@ async function initialize() {
     versionControl.replaceChildren(...manifest.pmd.map(version => h("option", {}, version)));
     versionControl.value = state.version;
     versionControl.addEventListener("change", changeVersion);
-    importButton.addEventListener("click", () => importInput.click());
-    importInput.addEventListener("change", upload);
     $("back").addEventListener("click", () => go(steps[steps.indexOf(state.step) - 1]));
     $("next").addEventListener("click", () => go(steps[steps.indexOf(state.step) + 1]));
     if (matchMedia("(max-width: 620px)").matches) $("context").open = false;

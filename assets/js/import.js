@@ -1,8 +1,8 @@
-import {enabledLanguages, plain} from "./catalog.js";
+import {enabledLanguages} from "./catalog.js";
 import {namespace, xsi} from "./pmd-xml.js";
 import {fresh, validateState} from "./state.js";
 
-export const maxBytes = 1024 * 1024;
+const maxXmlLength = 1024 * 1024;
 const xmlns = "http://www.w3.org/2000/xmlns/";
 const order = ["description", "exclude-pattern", "include-pattern", "rule"];
 
@@ -95,7 +95,7 @@ function expandRule(node, catalog) {
 }
 
 export function importXml(text, catalog) {
-  requireValid(text.length <= maxBytes, "The XML exceeds the import size limit.");
+  requireValid(text.length <= maxXmlLength, "The ruleset XML exceeds the size limit.");
   requireValid(!/<!\s*(DOCTYPE|ENTITY)\b/i.test(text), "DOCTYPE and ENTITY declarations are unsupported.");
   const doc = new DOMParser().parseFromString(text, "application/xml");
   const root = doc.documentElement;
@@ -122,20 +122,4 @@ export function importXml(text, catalog) {
   const errors = validateState(state, catalog);
   requireValid(!errors.length, errors.join("\n"));
   return state;
-}
-
-export function importConfig(raw, catalog) {
-  const allowed = ["schema", "version", "languages", "name", "description", "include", "exclude", "selections", "split", "step"];
-  requireValid(plain(raw) && Object.keys(raw).every(key => allowed.includes(key)), "Unsupported configuration schema or fields.");
-  requireValid(!Array.isArray(raw.selections) || raw.selections.every(item =>
-    plain(item) && Object.keys(item).every(key => ["id", "priority", "properties"].includes(key))), "Unsupported rule selection fields.");
-  const errors = validateState(raw, catalog, {allowEmpty: true});
-  requireValid(!errors.length, errors.join("\n"));
-  return {...raw, step: "review"};
-}
-
-export async function readImport(file) {
-  requireValid(file.size <= maxBytes, "Choose an XML or JSON file no larger than 1 MiB.");
-  const text = await file.text();
-  return file.name.toLowerCase().endsWith(".json") ? {config: JSON.parse(text)} : {xml: text};
 }

@@ -1,5 +1,5 @@
 import {loadManifest, loadCatalog, readApexPolicy} from "../assets/js/catalog.js";
-import {importConfig, importXml} from "../assets/js/import.js";
+import {importXml} from "../assets/js/import.js";
 import {generateXml} from "../assets/js/pmd-xml.js";
 import {choose, fresh, storageKey, validateState} from "../assets/js/state.js";
 
@@ -67,7 +67,6 @@ async function run() {
   runtime.textContent = xml;
   runtime.hidden = true;
   document.body.append(runtime);
-  assert(generateXml(importConfig(JSON.parse(JSON.stringify(state)), catalog), catalog) === xml, "JSON round trip");
   rejects(() => importXml("<!DOCTYPE ruleset>" + xml, catalog), "DTD rejected");
   rejects(() => importXml(xml.replace("ExcessiveParameterList", "UnknownRule"), catalog), "Unresolved references rejected");
   rejects(() => importXml(xml.replace('ref="category/apex', 'class="Example" ref="category/apex'), catalog), "Executable classes rejected");
@@ -103,12 +102,15 @@ async function run() {
   }
   const landing = await until(() => doc().getElementById("open-builder"), "Missing landing page");
   assert(!doc().getElementById("landing").hidden && doc().getElementById("workbench").hidden, "Homepage opens on the landing page");
+  assert(await until(() => doc().querySelector(".landing-photo")?.naturalWidth, "Landing photo did not load"), "Landing photo loads");
   for (const width of widths) {
     frame.style.width = width + "px";
     assert(noOverflow(), "Landing fits " + width + " px");
   }
   landing.click();
   await waitTitle("Choose your analysis engines");
+  assert(!doc().querySelector('input[type="file"]') &&
+    ![...doc().querySelectorAll("button")].some(node => node.textContent === "Import"), "Builder has no file import control");
   assert([...doc().querySelectorAll(".choice strong")].map(node => node.textContent).join(", ") ===
     "Apex PMD, Visualforce PMD, HTML PMD", "Engine step shows exactly the three PMD engines");
   for (const width of widths) {
@@ -173,22 +175,6 @@ async function run() {
   assert(await until(() => doc().querySelector('textarea[aria-label="XML for manual copy"]:not([hidden])')?.value.includes('value="7"'),
     "No copy fallback"), "Clipboard fallback exposes the XML for manual copy");
 
-  function upload(content) {
-    const win = frame.contentWindow;
-    const transfer = new win.DataTransfer();
-    transfer.items.add(new win.File([content], "ruleset.xml", {type: "application/xml"}));
-    const input = doc().getElementById("import-file");
-    input.files = transfer.files;
-    input.dispatchEvent(new win.Event("change"));
-  }
-  upload(xml);
-  await until(() => doc().querySelector("dialog[open]"), "No import confirmation");
-  doc().querySelector('dialog button[value="accept"]').click();
-  await waitTitle("Review your ruleset");
-  assert(doc().getElementById("ruleset-name").value === state.name, "File import replaces the draft after confirmation");
-  upload("<!DOCTYPE ruleset>" + xml);
-  assert(await until(() => doc().getElementById("notice").textContent.includes("Import failed"), "No import error"), "Rejected file import shows an error");
-  assert(doc().getElementById("ruleset-name").value === state.name, "Rejected import preserves the draft");
   doc().querySelector('#steps a[href="#engine"]').click();
   await waitTitle("Choose your analysis engines");
   findButton("Apply Apex ruleset").click();
