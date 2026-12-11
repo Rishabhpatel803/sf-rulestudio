@@ -102,6 +102,7 @@ async function run() {
   }
   const landing = await until(() => doc().getElementById("open-builder"), "Missing landing page");
   assert(!doc().getElementById("landing").hidden && doc().getElementById("workbench").hidden, "Homepage opens on the landing page");
+  assert(doc().querySelector(".footer").textContent.trim() === "SF RuleStudio", "Footer shows the project name");
   assert(!doc().getElementById("landing").querySelector("img, picture"), "Homepage has no photograph");
   const example = doc().querySelector(".homepage-example code");
   const sample = importXml(example.textContent, catalog);

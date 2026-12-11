@@ -58,8 +58,7 @@ function updateControls() {
 }
 
 function updateSummary() {
-  const saved = saveState(state);
-  $("save-status").textContent = saved ? "Draft saved in this browser" : "Local storage unavailable";
+  saveState(state);
   const counts = [
     ["PMD version", state.version],
     ["Languages", state.languages.map(id => languages[id]).join(", ") || "None"],
@@ -177,7 +176,6 @@ async function initialize() {
     view.setAttribute("aria-busy", "false");
     view.replaceChildren(h("h1", {}, "Rule catalog unavailable"),
       h("p", {}, error.message), h("button", {type: "button", onclick: () => location.reload()}, "Retry"));
-    $("save-status").textContent = "Catalog unavailable";
   }
 }
 
