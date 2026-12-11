@@ -2,6 +2,10 @@
   "schema": 1,
   "engine": "pmd",
   "version": "7.25.0",
+  "apexPolicyOmissions": [
+    "ApexUnitTestClassShouldHaveRunRelevantTestsAnnotation",
+    "InvocableClassNoArgConstructor"
+  ],
   "rules": [
     {
       "id": "pmd:apex:7.25.0:category/apex/bestpractices.xml/ApexAssertionsShouldIncludeMessage",

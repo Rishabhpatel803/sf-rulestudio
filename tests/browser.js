@@ -1,4 +1,4 @@
-import {loadManifest, loadCatalog} from "../assets/js/catalog.js";
+import {loadManifest, loadCatalog, readApexPolicy} from "../assets/js/catalog.js";
 import {importConfig, importXml} from "../assets/js/import.js";
 import {generateXml} from "../assets/js/pmd-xml.js";
 import {choose, fresh, storageKey, validateState} from "../assets/js/state.js";
@@ -30,8 +30,9 @@ async function run() {
   const catalog = await loadCatalog(manifest.defaultVersion, manifest);
   const apex = catalog.byRef.get("category/apex/design.xml/ExcessiveParameterList");
   const vf = catalog.byRef.get("category/visualforce/security.xml/VfCsrf");
+  const html = catalog.byRef.get("category/html/bestpractices.xml/AvoidInlineStyles");
   const state = fresh(catalog.version);
-  choose(state, [vf, apex], true);
+  choose(state, [vf, apex, html], true);
   state.name = 'A & "B" <C> Café';
   state.description = "Ampersand & angle < > and Unicode ✓";
   state.selections.find(item => item.id === apex.id).properties.minimum = "9";
@@ -43,6 +44,23 @@ async function run() {
   assert(xml.includes("&amp;") && xml.includes("&quot;") && xml.includes("&lt;") && xml.includes("Café"), "Escaped markup and Unicode");
   assert(!generateXml(state, catalog, "apex").includes("category/visualforce/"), "Language-isolated export");
   assert(!generateXml(state, catalog, "visualforce").includes("category/apex/"), "Visualforce export is isolated");
+  const htmlXml = generateXml(state, catalog, "html");
+  assert(htmlXml.includes(html.ref) && !htmlXml.includes(apex.ref) && !htmlXml.includes(vf.ref), "HTML export is isolated");
+  assert(importXml(htmlXml, catalog).languages.join() === "html", "HTML XML round trip");
+  const policy = importXml(await readApexPolicy(catalog), catalog);
+  const source = new DOMParser().parseFromString(await (await fetch("../repository/pmd/version/apex/apexpmdruleset.xml")).text(), "application/xml");
+  const sourceRules = [...source.documentElement.children].filter(node => node.localName === "rule");
+  const compatible = sourceRules.filter(node => catalog.byRef.has(node.getAttribute("ref")));
+  const omitted = sourceRules.filter(node => !catalog.byRef.has(node.getAttribute("ref")));
+  assert(compatible.every(node => {
+    const rule = catalog.byRef.get(node.getAttribute("ref"));
+    const item = policy.selections.find(entry => entry.id === rule.id);
+    return item?.priority === Number(node.querySelector("priority")?.textContent) &&
+      [...node.querySelectorAll("property")].every(prop => item.properties[prop.getAttribute("name")] === prop.getAttribute("value"));
+  }), "Versioned Apex XML preserves all compatible source priorities and properties");
+  assert(omitted.length === catalog.apexPolicyOmissions.length &&
+    omitted.every(node => catalog.apexPolicyOmissions.includes(node.getAttribute("ref").split("/").at(-1))),
+  "Apex preset reports every rule absent from the pinned version");
   assert(generateXml(importXml(xml, catalog), catalog) === xml, "XML round trip preserves all supported values");
   const runtime = document.createElement("pre");
   runtime.id = "runtime-xml";
@@ -55,7 +73,7 @@ async function run() {
   rejects(() => importXml(xml.replace('ref="category/apex', 'class="Example" ref="category/apex'), catalog), "Executable classes rejected");
   rejects(() => importXml(xml.replace("</ruleset>", '<rule ref="' + apex.ref + '"/></ruleset>'), catalog), "Duplicate import rejected");
   const grouped = xml.replace(/<rule ref="category\/apex[\s\S]*?<\/rule>/, '<rule ref="category/visualforce/security.xml"><exclude name="VfCsrf"/></rule>');
-  assert(importXml(grouped, catalog).selections.length === 3, "Category refs expand and honor exclusions");
+  assert(importXml(grouped, catalog).selections.length === 4, "Category refs expand and honor exclusions");
   state.selections.find(item => item.id === apex.id).properties.minimum = "0";
   assert(validateState(state, catalog).length > 0, "Runtime positive bound blocks export");
   rejects(() => generateXml(state, catalog), "Invalid override blocks XML generation");
@@ -65,14 +83,35 @@ async function run() {
   const frame = document.createElement("iframe");
   frame.title = "Wizard responsive smoke test";
   frame.style.cssText = "border:0;width:1440px;height:800px";
-  frame.src = "../#engine";
+  frame.src = "../";
   frames.append(frame);
   const doc = () => frame.contentDocument;
   const waitTitle = name => until(() => doc().querySelector("#step-title")?.textContent === name, "Missing step " + name);
   const next = () => doc().getElementById("next").click();
   const noOverflow = () => doc().documentElement.scrollWidth <= frame.contentWindow.innerWidth;
+  const widths = [2560, 1920, 1440, 1100, 1024, 768, 620, 375, 320];
+  function fitsWorkspace(selectors, screen) {
+    for (const width of widths) {
+      frame.style.width = width + "px";
+      const workspace = doc().getElementById("workspace").getBoundingClientRect();
+      const inside = selectors.every(selector => {
+        const bounds = doc().querySelector(selector).getBoundingClientRect();
+        return bounds.left >= workspace.left && bounds.right <= workspace.right;
+      });
+      assert(noOverflow() && inside, screen + " stays inside the workspace at " + width + " px");
+    }
+  }
+  const landing = await until(() => doc().getElementById("open-builder"), "Missing landing page");
+  assert(!doc().getElementById("landing").hidden && doc().getElementById("workbench").hidden, "Homepage opens on the landing page");
+  for (const width of widths) {
+    frame.style.width = width + "px";
+    assert(noOverflow(), "Landing fits " + width + " px");
+  }
+  landing.click();
   await waitTitle("Choose your analysis engines");
-  for (const width of [1440, 768, 375, 320]) {
+  assert([...doc().querySelectorAll(".choice strong")].map(node => node.textContent).join(", ") ===
+    "Apex PMD, Visualforce PMD, HTML PMD", "Engine step shows exactly the three PMD engines");
+  for (const width of widths) {
     frame.style.width = width + "px";
     assert(frame.contentWindow.innerWidth === width && noOverflow(), "Engine fits " + width + " px");
   }
@@ -85,6 +124,7 @@ async function run() {
   assert(JSON.parse(localStorage.getItem(storageKey)).selections.length === 0, "Clearing a category clears its rules");
   next();
   await waitTitle("Choose individual rules");
+  fitsWorkspace([".rules", ".rule-top", "input[type=search]"], "Rules");
   const row = [...doc().querySelectorAll(".rules article")].find(entry => entry.querySelector("code").textContent === apex.name);
   row.querySelector("input").click();
   const vfRow = [...doc().querySelectorAll(".rules article")].find(entry => entry.querySelector("code").textContent === vf.name);
@@ -101,10 +141,14 @@ async function run() {
   const reviewPreview = [...doc().querySelectorAll("details")].find(detail => detail.querySelector("summary")?.textContent === "Preview XML");
   reviewPreview.open = true;
   assert(await until(() => reviewPreview.querySelector(".xml-preview")?.textContent.includes('value="7"'), "No review preview"), "Review can preview the configured XML");
+  fitsWorkspace([".config-rule", ".xml-preview"], "Review preview");
+  const reviewXml = reviewPreview.querySelector(".xml-preview");
+  assert(reviewXml.scrollWidth > reviewXml.clientWidth && noOverflow(), "Long XML lines scroll inside the preview");
   next();
   await waitTitle("Export your ruleset");
   assert(doc().querySelector(".xml-preview").textContent.includes('value="7"'), "Wizard exports the configured override");
   assert(noOverflow(), "XML preview scrolls inside the 320 px workspace");
+  fitsWorkspace([".xml-preview", ".config-rule"], "Export preview");
   frame.contentWindow.location.reload();
   await new Promise(resolve => frame.addEventListener("load", resolve, {once: true}));
   await waitTitle("Export your ruleset");
@@ -145,6 +189,25 @@ async function run() {
   upload("<!DOCTYPE ruleset>" + xml);
   assert(await until(() => doc().getElementById("notice").textContent.includes("Import failed"), "No import error"), "Rejected file import shows an error");
   assert(doc().getElementById("ruleset-name").value === state.name, "Rejected import preserves the draft");
+  doc().querySelector('#steps a[href="#engine"]').click();
+  await waitTitle("Choose your analysis engines");
+  findButton("Apply Apex ruleset").click();
+  await until(() => doc().querySelector("dialog[open]"), "Missing Apex preset confirmation");
+  doc().querySelector('dialog button[value="accept"]').click();
+  await until(() => doc().getElementById("notice").textContent.startsWith("Applied the Apex ruleset"), "Apex preset did not apply");
+  doc().querySelector('#steps a[href="#configure"]').click();
+  await waitTitle("Configure selected rules");
+  const rule = [...doc().querySelectorAll("details.config-rule")].find(entry => entry.querySelector("code")?.textContent === "ExcessivePublicCount");
+  const field = rule.querySelector("input[type=number]");
+  assert(field.value === "25" && rule.querySelector("select").value === "3" &&
+    doc().getElementById(field.id + "-hint").textContent.includes("PMD default"), "Apex policy values are editable with property help");
+  field.value = "26";
+  field.dispatchEvent(new frame.contentWindow.Event("input"));
+  const priority = rule.querySelector("select");
+  priority.value = "2";
+  priority.dispatchEvent(new frame.contentWindow.Event("change"));
+  assert(JSON.parse(localStorage.getItem(storageKey)).selections.some(item => item.id.endsWith("/ExcessivePublicCount") &&
+    item.properties.minimum === "26" && item.priority === 2), "Editing a supplied priority and property updates the draft");
 }
 
 try {

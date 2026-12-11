@@ -1,5 +1,6 @@
-import {documentationUrl, enabledLanguages, languages} from "./catalog.js";
+import {documentationUrl, enabledLanguages, languages, readApexPolicy} from "./catalog.js";
 import {copyXml, download, highlightXml} from "./export.js";
+import {importXml} from "./import.js";
 import {generateXml, outputPlans} from "./pmd-xml.js";
 import {patternError, propertyError} from "./properties.js";
 import {selectLabel, stepInfo} from "./words.js";
@@ -52,13 +53,13 @@ function checkbox(checked, change, options = {}) {
   return h("input", {type: "checkbox", checked, onchange: event => change(event.target.checked), ...options});
 }
 
-function choice(title, description, checked, onChange, disabled = false) {
-  return h("label", {class: "choice"}, checkbox(checked, onChange, {disabled}),
+function choice(title, description, checked, onChange) {
+  return h("label", {class: "choice"}, checkbox(checked, onChange),
     h("span", {}, h("strong", {}, title), h("small", {}, description)));
 }
 
 function renderEngine(ctx) {
-  const {state, catalog, presets, manifest, update, confirm} = ctx;
+  const {state, catalog, presets, update, confirm} = ctx;
   const engineChoices = enabledLanguages.map(language => {
     const count = catalog.rules.filter(rule => rule.language === language).length;
     return choice(languages[language] + " PMD", count + " rules · PMD ruleset XML",
@@ -73,7 +74,6 @@ function renderEngine(ctx) {
         update(true);
       });
   });
-  engineChoices.push(choice("Salesforce Graph Engine", manifest.sfge.reason, false, () => {}, true));
   const presetNames = Object.keys(presets);
   const preset = select([["", "Custom"], ...presetNames.map(name => [name, name])], "", () => {});
   const apply = button("Apply preset", async () => {
@@ -87,11 +87,34 @@ function renderEngine(ctx) {
     ctx.status(name + " applied. " + state.selections.length + " rules selected.");
   }, {disabled: true});
   preset.addEventListener("change", () => { apply.disabled = !preset.value || !state.languages.length; });
+  const applyApex = button("Apply Apex ruleset", async () => {
+    if (selected(state, catalog).some(rule => rule.language === "apex") &&
+        !await confirm("Apply Apex ruleset?", "This replaces current Apex selections, priorities and properties.", "Apply Apex ruleset")) return;
+    applyApex.disabled = true;
+    try {
+      const policy = importXml(await readApexPolicy(catalog), catalog);
+      const otherRules = state.selections.filter(item => catalog.byId.get(item.id).language !== "apex");
+      if (!state.languages.includes("apex")) state.languages = ["apex", ...state.languages];
+      state.selections = [...policy.selections, ...otherRules];
+      update(true);
+      ctx.showNotice("Applied the Apex ruleset. Edit priorities and properties in Configure.", "success");
+      ctx.status("Apex ruleset applied.");
+    } catch (error) {
+      ctx.showNotice(error.message);
+    } finally {
+      applyApex.disabled = false;
+    }
+  });
   return h("div", {class: "stack"},
     h("fieldset", {}, h("legend", {}, "Analysis engines"), h("div", {class: "choice-list"}, ...engineChoices)),
     h("fieldset", {}, h("legend", {}, "Starting preset"),
       muted("Use a curated starting point or build a custom selection."), h("div", {class: "button-row"},
-        h("label", {class: "visually-hidden", for: "preset"}, "Starting preset"), Object.assign(preset, {id: "preset"}), apply)));
+        h("label", {class: "visually-hidden", for: "preset"}, "Starting preset"), Object.assign(preset, {id: "preset"}), apply)),
+    h("fieldset", {}, h("legend", {}, "Your Apex ruleset"),
+      muted("Loads the priorities and properties from your supplied Apex ruleset for this PMD version."),
+      catalog.apexPolicyOmissions.length ? h("p", {class: "compatibility-note"},
+        "Unavailable in PMD " + catalog.version + " · " + catalog.apexPolicyOmissions.join(", ")) : null,
+      h("div", {class: "button-row"}, applyApex)));
 }
 
 function categoryName(group) {
@@ -244,7 +267,8 @@ function propertyEditor(rule, descriptor, item, id, update) {
     update();
   }, {"aria-label": "Reset " + rule.name + " " + name, class: "reset-property"});
   const hint = [
-    descriptor.description, "Default · " + (defaultValue || "Empty"),
+    descriptor.description, "PMD default · " + (defaultValue || "Empty"),
+    ...(descriptor.constraints ?? []),
     type === "regex" ? "Java regular expression" : type === "list" ? "PMD comma-separated list" : "",
   ].filter(Boolean).join(" · ");
   return field(name, control, hint, error, reset);
@@ -266,11 +290,24 @@ function renderConfiguration(ctx) {
     const unavailable = rule.properties.filter(prop => prop.type === "unknown");
     return h("details", {class: "config-rule", open: index === 0 || Object.keys(item.properties).length > 0},
       h("summary", {}, h("code", {class: "rule-id"}, rule.name), " · " + properties.length + " editable properties"),
-      h("div", {class: "stack"}, field("Priority", selector, "1 is the highest PMD priority."),
+      h("div", {class: "stack"}, field("Priority", selector, "PMD default is " + rule.priority + ". Level 1 is highest and level 5 is lowest."),
         ...properties.map((prop, i) => propertyEditor(rule, prop, item, "prop-" + index + "-" + i, update)),
         unavailable.length ? muted("Unavailable editors · " + unavailable.map(prop => prop.name).join(", ")) : null));
   });
-  return h("div", {class: "stack"}, ...details, details.length ? null : empty("Select rules before configuring overrides."),
+  const search = searchInput("Search selected rules or properties");
+  const noMatches = empty("No selected rules match this search.");
+  noMatches.hidden = true;
+  search.addEventListener("input", delay(() => {
+    const query = search.value.trim().toLowerCase();
+    details.forEach((panel, index) => {
+      const rule = rules[index];
+      const text = [rule.name, ...available(rule).map(prop => prop.name)].join(" ").toLowerCase();
+      panel.hidden = !text.includes(query);
+    });
+    noMatches.hidden = details.some(panel => !panel.hidden);
+  }));
+  return h("div", {class: "stack"}, details.length ? search : null, ...details, noMatches,
+    details.length ? null : empty("Select rules before configuring overrides."),
     h("fieldset", {class: "stack"}, h("legend", {}, "File patterns"),
       ...["exclude", "include"].map(kind => {
         const control = h("textarea", {rows: 2});

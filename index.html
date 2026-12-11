@@ -11,16 +11,34 @@
   <script type="module" src="./assets/js/app.js"></script>
 </head>
 <body>
-  <a class="skip" href="#workspace">Skip to workspace</a>
+  <a class="skip" id="skip-link" href="#landing">Skip to content</a>
   <header class="masthead"><div class="masthead-inner">
-    <a class="wordmark" href="#engine"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg>SF RuleStudio</a>
+    <a class="wordmark" href="#home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg>SF RuleStudio</a>
     <div class="masthead-tools">
-      <label for="version">PMD version</label><select id="version" disabled><option>Loading…</option></select>
-      <button id="import-button" type="button" disabled>Import</button><input id="import-file" type="file" accept=".xml,.json" hidden>
+      <div class="masthead-tools" id="builder-tools" hidden>
+        <label for="version">PMD version</label><select id="version" disabled><option>Loading…</option></select>
+        <button id="import-button" type="button" disabled>Import</button><input id="import-file" type="file" accept=".xml,.json" hidden>
+      </div>
       <a class="source-link" href="https://github.com/Rishabhpatel803/sf-rulestudio">Repository</a>
     </div>
   </div></header>
-  <div class="workbench">
+  <main class="landing" id="landing" tabindex="-1">
+    <div class="landing-intro">
+      <h1 id="landing-title" tabindex="-1">Build a PMD ruleset for your Salesforce project</h1>
+      <p>Choose Apex, Visualforce, and HTML rules, configure priorities and properties, then download PMD XML.</p>
+      <a class="primary landing-action" id="open-builder" href="#engine">Generate PMD XML</a>
+    </div>
+    <div class="landing-example">
+      <h2>Example ruleset</h2>
+      <pre tabindex="0" aria-label="Example PMD XML"><code>&lt;rule ref="category/apex/design.xml/ExcessiveParameterList"&gt;
+  &lt;priority&gt;3&lt;/priority&gt;
+  &lt;properties&gt;
+    &lt;property name="minimum" value="4"/&gt;
+  &lt;/properties&gt;
+&lt;/rule&gt;</code></pre>
+    </div>
+  </main>
+  <div class="workbench" id="workbench" hidden>
     <nav class="steps" aria-label="Configuration steps"><p class="rail-title">Ruleset builder</p><ol id="steps"></ol></nav>
     <main id="workspace" tabindex="-1">
       <div id="notice" role="alert" class="notice" hidden></div>

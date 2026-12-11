@@ -1,10 +1,5 @@
 {
   "schema": 1,
   "defaultVersion": "7.25.0",
-  "pmd": ["7.25.0"],
-  "sfge": {
-    "enabled": false,
-    "reason": "Requires a verified Salesforce Code Analyzer version. Configuration uses YAML.",
-    "documentation": "https://developer.salesforce.com/docs/platform/salesforce-code-analyzer/guide/engine-sfge.html"
-  }
+  "pmd": ["7.25.0"]
 }

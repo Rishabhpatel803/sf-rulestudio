@@ -1,7 +1,7 @@
 /** @typedef {{name:string,type:string,description:string,defaultValue:string,min?:number,max?:number,options?:string[],serialization:'attribute'|'text'}} Property */
 /** @typedef {{id:string,engine:'pmd',language:string,version:string,category:string,categoryName:string,name:string,ref:string,description:string,message:string,priority:number,examples:string[],tags:string[],deprecated:boolean,documentation:string,properties:Property[]}} Rule */
 export const languages = {apex: "Apex", visualforce: "Visualforce", html: "HTML"};
-export const enabledLanguages = ["apex", "visualforce"];
+export const enabledLanguages = ["apex", "visualforce", "html"];
 export const propertyTypes = ["string", "integer", "number", "boolean", "regex", "enum", "list", "unknown"];
 const base = new URL("../../repository/", import.meta.url);
 const caches = new Map();
@@ -23,8 +23,7 @@ function strings(value) {
 export async function loadManifest() {
   const manifest = await json("manifest.json");
   if (manifest.schema !== 1 || !strings(manifest.pmd) || !manifest.pmd.every(v => /^\d+\.\d+\.\d+$/.test(v)) ||
-    new Set(manifest.pmd).size !== manifest.pmd.length || !manifest.pmd.includes(manifest.defaultVersion) ||
-    manifest.sfge?.enabled !== false || typeof manifest.sfge.reason !== "string") {
+    new Set(manifest.pmd).size !== manifest.pmd.length || !manifest.pmd.includes(manifest.defaultVersion)) {
     throw new Error("Invalid engine manifest.");
   }
   return manifest;
@@ -81,7 +80,15 @@ export function indexCatalog(data, version) {
     Object.freeze(group.rules);
     Object.freeze(group);
   }
-  return {version, rules: Object.freeze(data.rules), byId, byRef, groups};
+  const omissions = data.apexPolicyOmissions ?? [];
+  if (!strings(omissions)) throw new Error("Invalid Apex policy compatibility list.");
+  return {version, rules: Object.freeze(data.rules), byId, byRef, groups, apexPolicyOmissions: Object.freeze(omissions)};
+}
+
+export async function readApexPolicy(catalog) {
+  const response = await fetch(new URL("pmd/" + catalog.version + "/apex/apexpmdruleset.xml", base));
+  if (!response.ok) throw new Error("The Apex ruleset could not be loaded.");
+  return response.text();
 }
 
 export async function loadCatalog(version, manifest) {

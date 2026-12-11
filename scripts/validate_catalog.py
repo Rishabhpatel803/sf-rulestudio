@@ -87,7 +87,7 @@ def validate():
             check(refs == {ref for ref, rule in rules.items() if rule["language"] == language}, f"Catalog coverage mismatch for {language}")
         for name, refs in presets.get(version, {}).items():
             check(refs and len(set(refs)) == len(refs), f"Duplicate or empty preset {name}")
-            check(all(ref in rules and not rules[ref]["deprecated"] and rules[ref]["language"] != "html" for ref in refs),
+            check(all(ref in rules and not rules[ref]["deprecated"] for ref in refs),
                   f"Unavailable preset reference in {name}")
     print("Catalog, checksums, presets and static assets verified")
 

@@ -1,6 +1,6 @@
 # SF RuleStudio
 
-SF RuleStudio is a static configurator for Salesforce PMD rulesets. Choose Apex and Visualforce rules, adjust properties and priorities, then review and download XML. Drafts stay in local browser storage. Static analysis is one part of a release review.
+SF RuleStudio is a static configurator for Salesforce PMD rulesets. Choose **Generate PMD XML** to configure Apex, Visualforce, and HTML rules, then preview and download combined or language-specific XML. Drafts stay in local browser storage. Static analysis is one part of a release review.
 
 ## Run locally
 
@@ -8,9 +8,9 @@ From the repository root, run `python -m http.server 8000` and open `http://loca
 
 ## Compatibility
 
-PMD **7.25.0** is the installed catalog version. The browser supports 70 Apex rules and 3 Visualforce rules, including deprecated rules where present in PMD. The HTML master and metadata are retained for maintenance. The configure-and-export flow targets Apex and Visualforce. The supplied policy samples are under `repository/pmd/version/`, alongside the separate generated version directory.
+PMD **7.25.0** includes 70 Apex rules, 3 Visualforce rules, and 3 HTML rules in the app. The catalog includes deprecated rules where present in PMD. Salesforce Graph Engine is planned for a later release. [PMD 7.25.0 release](https://github.com/pmd/pmd/releases/tag/pmd_releases/7.25.0)
 
-Presets are curated starting points for this app. Review the selections before using them in a release process. The Salesforce Graph Engine card is disabled pending a pinned Salesforce Code Analyzer adapter. SFMD requires clarification before an additional engine can be implemented. [PMD 7.25.0 release](https://github.com/pmd/pmd/releases/tag/pmd_releases/7.25.0) · [Salesforce Graph Engine configuration](https://developer.salesforce.com/docs/platform/salesforce-code-analyzer/guide/engine-sfge.html)
+**Apply Apex ruleset** loads compatible Apex priorities and properties from the supplied XML into the editable draft. The versioned Apex XML carries those overrides. Configure shows PMD defaults and property help so you can edit the supplied values or reset to PMD defaults. PMD 7.25.0 omits two supplied rule names, `ApexUnitTestClassShouldHaveRunRelevantTestsAnnotation` and `InvocableClassNoArgConstructor`. [Supplied Apex ruleset](./repository/pmd/version/apex/apexpmdruleset.xml) · [Versioned Apex ruleset](./repository/pmd/7.25.0/apex/apexpmdruleset.xml)
 
 XML imports use the version shown in the masthead. Import supports explicit PMD rule references, known category references with named exclusions, explicit priority and supported property overrides, and file patterns. The import dialog reports unsupported constructs before replacing the current draft. JSON includes the pinned PMD version. Browser checks cover rule compatibility, property metadata and XML structure. Run the exported ruleset locally with the pinned PMD version to check Java pattern syntax and inspect any violations.
 

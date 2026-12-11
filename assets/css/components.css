@@ -17,12 +17,12 @@ progress { width:100%; height:7px; accent-color:var(--accent); }
 .primary:hover:not(:disabled) { background:var(--deep); }
 .button-row,.filters,.row-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
 .button-row { margin-top:8px; }
-.choice-list { display:grid; gap:8px; }
+.choice-list { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
 .choice { padding:12px; border:1px solid var(--line); border-radius:6px; display:flex; gap:10px; align-items:flex-start; }
 .choice:has(input:checked) { border-color:var(--accent); background:var(--soft); }
 .choice strong,.choice small { display:block; }
 .choice small { color:var(--muted); margin-top:4px; }
-.field { display:grid; gap:5px; min-width:0; }
+.field { display:grid; grid-template-columns:minmax(0,1fr); gap:5px; min-width:0; }
 .field > label { font-weight:650; }
 .field small,.row-count { color:var(--muted); }
 .field input:not([type=checkbox]),.field select,.field textarea { width:100%; }
@@ -37,7 +37,8 @@ textarea { resize:vertical; }
 .rule-details { margin:8px 0 0 29px; }
 .rule-details summary { width:fit-content; color:var(--deep); }
 .rule-details p,.rule-details pre,.rule-details a { margin-top:6px; }
-pre { max-width:100%; overflow:auto; background:#f4f6f7; padding:12px; border:1px solid var(--line); border-radius:6px; margin:6px 0 0; }
+pre { inline-size:100%; max-inline-size:100%; overflow:auto; background:#f4f6f7; padding:12px; border:1px solid var(--line); border-radius:6px; margin:6px 0 0; }
+.rules, .categories, .config-rule, input[type=search] { max-inline-size:100%; }
 .xml-preview { max-height:400px; }
 .xml-preview .tag { color:#005e58; }
 .xml-preview .attribute { color:#6c4000; }
@@ -61,3 +62,4 @@ dialog p { white-space:pre-wrap; margin:10px 0; }
 }
 .success { background:var(--soft); color:var(--deep); } .reset-property { justify-self:start; } .notice { white-space:pre-wrap; } .view-title .step-meta { margin-top:0; color:var(--deep); }
 .source-link { padding:6px 0 6px 4px; font-size:.87rem; font-weight:650; }
+.compatibility-note { margin-top:8px; color:var(--muted); font-size:.85rem; }

@@ -32,7 +32,7 @@ jobs:
           echo "PMD_CATALOG=repository/pmd/$version" >> "$GITHUB_ENV"
       - name: Run native browser smoke tests
         run: python scripts/verify_browser.py google-chrome "$RUNNER_TEMP/browser-ruleset.xml"
-      - name: Validate XSD and execute PMD on Apex and Visualforce
+      - name: Validate XSD and execute PMD on Apex, Visualforce, and HTML
         shell: bash
         run: |
           java scripts/ValidatePmdXml.java "$PMD_CATALOG/upstream/ruleset_2_0_0.xsd" \
@@ -41,5 +41,5 @@ jobs:
           "$PMD" check --dir tests/fixtures --rulesets "$RUNNER_TEMP/browser-ruleset.xml" \
             --format text --no-cache --no-fail-on-violation
           "$PMD" check --dir tests/fixtures \
-            --rulesets "$PMD_CATALOG/apex/apexpmdruleset.xml,$PMD_CATALOG/visualforce/vfruleset.xml" \
+            --rulesets "$PMD_CATALOG/apex/apexpmdruleset.xml,$PMD_CATALOG/visualforce/vfruleset.xml,$PMD_CATALOG/html/htmlruleset.xml" \
             --format text --no-cache --no-fail-on-violation

@@ -7,7 +7,7 @@ export const steps = ["engine", "categories", "rules", "configure", "review", "e
 /** @typedef {{id:string,priority?:number,properties:Record<string,string>}} Selection */
 /** @typedef {{schema:1,version:string,languages:string[],name:string,description:string,include:string[],exclude:string[],selections:Selection[],split:boolean,step:string}} StudioState */
 export function fresh(version) {
-  return {schema: 1, version, languages: ["apex", "visualforce"], name: "Salesforce Ruleset",
+  return {schema: 1, version, languages: [...enabledLanguages], name: "Salesforce Ruleset",
     description: "Salesforce static analysis rules.", include: [], exclude: [], selections: [], split: false, step: "engine"};
 }
 

@@ -1,4 +1,4 @@
-import {documentationUrl, languages, loadCatalog, loadManifest, loadPresets} from "./catalog.js";
+import {languages, loadCatalog, loadManifest, loadPresets} from "./catalog.js";
 import {importConfig, importXml, readImport} from "./import.js";
 import {fresh, migrate, readState, saveState, steps, validateState} from "./state.js";
 import {element as h, renderStep} from "./wizard.js";
@@ -70,23 +70,29 @@ function updateSummary() {
     ["Selected rules", String(state.selections.length)],
     ["Overrides", String(state.selections.reduce((sum, item) => sum + Object.keys(item.properties).length + Number(item.priority !== undefined), 0))],
   ];
-  const source = documentationUrl(manifest.sfge.documentation);
   const progress = h("progress", {max: steps.length, "aria-label": "Wizard progress"});
   progress.value = steps.indexOf(state.step) + 1;
   const list = h("dl", {class: "summary-grid"}, ...counts.map(([label, value]) =>
     h("div", {}, h("dt", {}, label), h("dd", {}, value))));
-  $("summary").replaceChildren(progress, list, source && state.step === "engine" ?
-    h("p", {}, h("a", {href: source, target: "_blank", rel: "noopener noreferrer"}, "About Salesforce Graph Engine")) :
-    h("p", {class: "muted"}, "Drafts stay in this browser."));
+  $("summary").replaceChildren(progress, list, h("p", {class: "muted"}, "Drafts stay in this browser."));
   $("context").querySelector("summary").textContent = "Ruleset summary · " + state.selections.length + " selected";
   $("selection-count").textContent = state.selections.length + " selected";
   updateControls();
 }
 
-function go(step, {replace = false, focus = true} = {}) {
+function showPage(landing, focus = false) {
+  $("landing").hidden = !landing;
+  $("workbench").hidden = landing;
+  $("builder-tools").hidden = landing;
+  $("skip-link").href = landing ? "#landing" : "#workspace";
+  if (landing && focus) $("landing-title").focus();
+}
+
+function go(step, {focus = true} = {}) {
   state.step = step;
   const hash = "#" + step;
-  if (location.hash !== hash) history[replace ? "replaceState" : "pushState"](null, "", hash);
+  if (location.hash !== hash) history.pushState(null, "", hash);
+  showPage(false);
   render(focus);
 }
 
@@ -100,7 +106,7 @@ function render(focus = false) {
         go(step);
       }}, h("span", {class: "step-number", "aria-hidden": "true"}, String(i + 1)), stepInfo[i][0]))));
   const ctx = {
-    state, catalog, manifest, filters, confirm, status, render,
+    state, catalog, filters, confirm, status, render, showNotice,
     presets: presets[state.version] ?? {},
     update: (repaint = false) => repaint ? render() : updateSummary(),
     reset: () => {
@@ -170,13 +176,18 @@ async function upload(event) {
   }
 }
 
-function route() {
-  if (!state) return;
-  const step = location.hash.slice(1);
-  if (steps.includes(step) && step !== state.step) go(step);
+function route(focus = true) {
+  const page = location.hash.slice(1);
+  if (!page || page === "home") {
+    if ($("landing").hidden) showPage(true, focus);
+  } else if (steps.includes(page)) {
+    if (state && (page !== state.step || $("workbench").hidden || !view.querySelector("#step-title"))) go(page, {focus});
+    else if (!state) showPage(false);
+  }
 }
 
 async function initialize() {
+  route(false);
   try {
     [manifest, presets] = await Promise.all([loadManifest(), loadPresets()]);
     const restored = readState();
@@ -191,12 +202,9 @@ async function initialize() {
     importInput.addEventListener("change", upload);
     $("back").addEventListener("click", () => go(steps[steps.indexOf(state.step) - 1]));
     $("next").addEventListener("click", () => go(steps[steps.indexOf(state.step) + 1]));
-    window.addEventListener("hashchange", route);
-    window.addEventListener("popstate", route);
     if (matchMedia("(max-width: 620px)").matches) $("context").open = false;
-    const hash = location.hash.slice(1);
-    const hasStep = steps.includes(hash);
-    go(hasStep ? hash : state.step, {replace: true, focus: false});
+    route(false);
+    if ($("workbench").hidden) updateSummary();
   } catch (error) {
     view.setAttribute("aria-busy", "false");
     view.replaceChildren(h("h1", {}, "Rule catalog unavailable"),
@@ -205,4 +213,11 @@ async function initialize() {
   }
 }
 
+window.addEventListener("hashchange", () => route());
+window.addEventListener("popstate", () => route());
+$("open-builder").addEventListener("click", event => {
+  if (!state || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  go(state.step);
+});
 initialize();
