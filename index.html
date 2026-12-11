@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./assets/css/base.css">
   <link rel="stylesheet" href="./assets/css/layout.css">
   <link rel="stylesheet" href="./assets/css/components.css">
-  <link rel="stylesheet" href="./assets/css/homepage.css">
+  <link rel="stylesheet" href="./assets/css/homepage.css?v=2">
   <script type="module" src="./assets/js/app.js"></script>
 </head>
 <body>
@@ -52,6 +52,13 @@
       <div><h2>Start with a preset</h2><p>Apply your Apex ruleset or choose individual rules from the PMD catalog.</p></div>
       <div><h2>Adjust rule settings</h2><p>Set priorities and thresholds with help text and PMD defaults alongside each field.</p></div>
       <div><h2>Export for your workflow</h2><p>Preview one combined ruleset or download separate XML files by language.</p></div>
+    </section>
+    <section class="homepage-run" aria-labelledby="homepage-run-title">
+      <div>
+        <h2 id="homepage-run-title">Run the exported ruleset</h2>
+        <p>Save the combined XML in your Salesforce project root, then run PMD from that directory.</p>
+      </div>
+      <pre tabindex="0" aria-label="PMD command to scan force-app"><code>pmd check --dir force-app --rulesets salesforce-ruleset.xml --format text</code></pre>
     </section>
   </main>
   <div class="workbench" id="workbench" hidden>

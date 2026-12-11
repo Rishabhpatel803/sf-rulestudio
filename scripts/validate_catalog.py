@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
 from build_catalog import LANGUAGES, REPO, ROOT, digest, q
@@ -45,7 +46,7 @@ def validate_assets():
         while files:
             parent, reference = files.pop()
             check(reference.startswith(("./", "../")), f"Non-relative asset {reference}")
-            child = (parent.parent / reference).resolve()
+            child = (parent.parent / urlsplit(reference).path).resolve()
             check(child.is_relative_to(ROOT) and child.is_file(), f"Missing asset {reference}")
             if child.suffix == ".js" and child not in scanned:
                 scanned.add(child)

@@ -111,12 +111,22 @@ async function run() {
     frame.style.width = width + "px";
     assert(noOverflow(), "Landing fits " + width + " px");
   }
-  for (const [width, height] of [[1920, 760], [1536, 714], [768, 600], [375, 667], [320, 568]]) {
+  for (const [width, height] of [[2560, 1440], [1920, 948], [1536, 714], [768, 600], [375, 667], [320, 568]]) {
     frame.style.width = width + "px";
     frame.style.height = height + "px";
     const bounds = landing.getBoundingClientRect();
     assert(bounds.height >= 44 && bounds.top >= 0 && bounds.bottom <= frame.contentWindow.innerHeight,
       "Generate PMD XML is visible without scrolling at " + width + " × " + height);
+    const overview = doc().querySelector(".homepage-overview").getBoundingClientRect();
+    const guide = doc().querySelector(".homepage-guide").getBoundingClientRect();
+    const runPanel = doc().querySelector(".homepage-run").getBoundingClientRect();
+    const footer = doc().querySelector(".footer").getBoundingClientRect();
+    const viewportWidth = doc().documentElement.clientWidth;
+    assert(overview.left <= 48 && viewportWidth - overview.right <= 48 &&
+      guide.left <= 48 && viewportWidth - guide.right <= 48,
+    "Homepage content uses the available width at " + width + " px");
+    assert(footer.top >= runPanel.bottom && footer.top - runPanel.bottom <= 40,
+      "Footer follows the homepage content at " + width + " × " + height);
   }
   frame.style.height = "800px";
   landing.click();
