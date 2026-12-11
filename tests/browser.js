@@ -48,19 +48,13 @@ async function run() {
   assert(htmlXml.includes(html.ref) && !htmlXml.includes(apex.ref) && !htmlXml.includes(vf.ref), "HTML export is isolated");
   assert(importXml(htmlXml, catalog).languages.join() === "html", "HTML XML round trip");
   const policy = importXml(await readApexPolicy(catalog), catalog);
-  const source = new DOMParser().parseFromString(await (await fetch("../repository/pmd/version/apex/apexpmdruleset.xml")).text(), "application/xml");
-  const sourceRules = [...source.documentElement.children].filter(node => node.localName === "rule");
-  const compatible = sourceRules.filter(node => catalog.byRef.has(node.getAttribute("ref")));
-  const omitted = sourceRules.filter(node => !catalog.byRef.has(node.getAttribute("ref")));
-  assert(compatible.every(node => {
-    const rule = catalog.byRef.get(node.getAttribute("ref"));
-    const item = policy.selections.find(entry => entry.id === rule.id);
-    return item?.priority === Number(node.querySelector("priority")?.textContent) &&
-      [...node.querySelectorAll("property")].every(prop => item.properties[prop.getAttribute("name")] === prop.getAttribute("value"));
-  }), "Versioned Apex XML preserves all compatible source priorities and properties");
-  assert(omitted.length === catalog.apexPolicyOmissions.length &&
-    omitted.every(node => catalog.apexPolicyOmissions.includes(node.getAttribute("ref").split("/").at(-1))),
-  "Apex preset reports every rule absent from the pinned version");
+  const policyIds = new Set(policy.selections.map(item => item.id));
+  const apexRules = catalog.rules.filter(rule => rule.language === "apex");
+  assert(policyIds.size === apexRules.length && apexRules.every(rule => policyIds.has(rule.id)),
+    "The versioned Apex file loads every Apex rule");
+  assert(policy.selections.every(item => Number.isInteger(item.priority)) &&
+    policy.selections.reduce((count, item) => count + Object.keys(item.properties).length, 0) === 14,
+  "The versioned Apex file preserves priorities and the 14 property overrides");
   assert(generateXml(importXml(xml, catalog), catalog) === xml, "XML round trip preserves all supported values");
   const runtime = document.createElement("pre");
   runtime.id = "runtime-xml";

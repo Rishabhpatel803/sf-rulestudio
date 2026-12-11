@@ -4,7 +4,6 @@ import base64
 import hashlib
 import io
 import json
-from copy import deepcopy
 from pathlib import Path
 import subprocess
 import tempfile
@@ -16,7 +15,6 @@ REPO = ROOT / "repository"
 NS = "http://pmd.sourceforge.net/ruleset/2.0.0"
 XSI = "http://www.w3.org/2001/XMLSchema-instance"
 LANGUAGES = {"apex": "apexpmdruleset.xml", "html": "htmlruleset.xml", "visualforce": "vfruleset.xml"}
-APEX_POLICY = REPO / "pmd/version/apex/apexpmdruleset.xml"
 ET.register_namespace("", NS)
 ET.register_namespace("xsi", XSI)
 
@@ -102,20 +100,20 @@ def build(version, archive):
             refs = [f"{path}/{rule.get('name') or rule.get('ref', '').rsplit('/', 1)[-1]}"
                     for path, root in categories.items() for rule in root.findall(q("rule"))]
             runtime = runtime_metadata(Path(temporary) / prefix, refs)
-    return assemble(version, lock, original, categories, runtime, ET.parse(APEX_POLICY).getroot())
+    policy = REPO / "pmd" / version / "apex" / LANGUAGES["apex"]
+    return assemble(version, lock, original, categories, runtime, ET.parse(policy).getroot())
 
 
-def apex_overrides(policy, rules):
+def validate_apex_policy(policy, rules):
     apex = {rule["ref"]: rule for rule in rules if rule["language"] == "apex"}
-    overrides, missing, seen = {}, [], set()
+    if policy.tag != q("ruleset"):
+        raise ValueError("Invalid Apex policy root")
+    seen = set()
     for entry in policy.findall(q("rule")):
-        ref = entry.attrib["ref"]
-        if not ref.startswith("category/apex/") or ref in seen:
+        ref = entry.get("ref")
+        if ref not in apex or ref in seen:
             raise ValueError(f"Invalid or duplicate Apex policy reference {ref}")
         seen.add(ref)
-        if ref not in apex:
-            missing.append(ref.rsplit("/", 1)[-1])
-            continue
         if set(entry.attrib) != {"ref"} or any(child.tag not in {q("priority"), q("properties")} for child in entry):
             raise ValueError(f"Unsupported Apex policy override at {ref}")
         priorities = entry.findall(q("priority"))
@@ -129,8 +127,8 @@ def apex_overrides(policy, rules):
             if name not in descriptors or name in names:
                 raise ValueError(f"Unavailable or duplicate Apex property {ref}/{name}")
             names.add(name)
-        overrides[ref] = entry
-    return overrides, missing
+    if missing := apex.keys() - seen:
+        raise ValueError(f"Missing Apex policy rules: {sorted(missing)}")
 
 
 def assemble(version, lock, original, categories, runtime, policy=None):
@@ -183,22 +181,18 @@ def assemble(version, lock, original, categories, runtime, policy=None):
     output["sources.json"] = dump({
         "release": lock, "version": version, "files": {name: digest(data) for name, data in sorted(original.items())},
     })
-    overrides, missing = apex_overrides(policy, rules) if policy is not None else ({}, [])
-    output["catalog.json"] = dump({"schema": 1, "engine": "pmd", "version": version,
-                                   "apexPolicyOmissions": missing, "rules": rules})
+    if policy is not None:
+        validate_apex_policy(policy, rules)
+    output["catalog.json"] = dump({"schema": 1, "engine": "pmd", "version": version, "rules": rules})
     for language, filename in LANGUAGES.items():
+        if language == "apex":
+            continue
         root = ET.Element(q("ruleset"), {"name": f"PMD {version} {language} rule catalog",
                                         f"{{{XSI}}}schemaLocation": NS + " https://pmd.sourceforge.io/ruleset_2_0_0.xsd"})
-        ET.SubElement(root, q("description")).text = (
-            "Every Apex rule in this PMD version, with compatible priorities and properties from the supplied Apex ruleset."
-            if language == "apex" and overrides else "Every rule in this pinned language catalog. Catalog input only.")
+        ET.SubElement(root, q("description")).text = "Every rule in this pinned language catalog. Catalog input only."
         for rule in rules:
             if rule["language"] == language:
-                override = overrides.get(rule["ref"])
-                if override is None:
-                    ET.SubElement(root, q("rule"), {"ref": rule["ref"]})
-                else:
-                    root.append(deepcopy(override))
+                ET.SubElement(root, q("rule"), {"ref": rule["ref"]})
         ET.indent(root, space="  ")
         output[f"{language}/{filename}"] = ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n"
     return output

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <ruleset xmlns="http://pmd.sourceforge.net/ruleset/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="PMD 7.25.0 apex rule catalog" xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
-  <description>Every Apex rule in this PMD version, with compatible priorities and properties from the supplied Apex ruleset.</description>
+  <description>Every Apex rule in PMD 7.25.0, with the preset priorities and property overrides.</description>
   <rule ref="category/apex/bestpractices.xml/ApexAssertionsShouldIncludeMessage">
     <priority>3</priority>
   </rule>

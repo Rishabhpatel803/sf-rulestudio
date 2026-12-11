@@ -6,7 +6,7 @@ import re
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
-from build_catalog import LANGUAGES, REPO, ROOT, digest, q
+from build_catalog import LANGUAGES, REPO, ROOT, digest, q, validate_apex_policy
 
 
 class Entry(HTMLParser):
@@ -85,8 +85,11 @@ def validate():
                     check(ref not in refs, f"Duplicate upstream rule {ref}")
                     refs.add(ref)
             master = ET.parse(directory / language / filename).getroot()
-            listed = [node.attrib["ref"] for node in master.findall(q("rule"))]
-            check(len(listed) == len(refs) and set(listed) == refs, f"Master mismatch for {language}")
+            if language == "apex":
+                validate_apex_policy(master, rules.values())
+            else:
+                listed = [node.attrib["ref"] for node in master.findall(q("rule"))]
+                check(len(listed) == len(refs) and set(listed) == refs, f"Master mismatch for {language}")
             check(refs == {ref for ref, rule in rules.items() if rule["language"] == language}, f"Catalog coverage mismatch for {language}")
         for name, refs in presets.get(version, {}).items():
             check(refs and len(set(refs)) == len(refs), f"Duplicate or empty preset {name}")
