@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="./assets/css/base.css">
   <link rel="stylesheet" href="./assets/css/layout.css">
   <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="stylesheet" href="./assets/css/homepage.css">
   <script type="module" src="./assets/js/app.js"></script>
 </head>
 <body>
@@ -21,15 +22,37 @@
       <a class="source-link" href="https://github.com/Rishabhpatel803/sf-rulestudio">Repository</a>
     </div>
   </div></header>
-  <main class="landing" id="landing" tabindex="-1">
-    <div class="landing-intro">
-      <h1 id="landing-title" tabindex="-1">Build a PMD ruleset without writing XML</h1>
-      <p>Writing a ruleset by hand means looking up rule names, checking which settings your PMD version supports, and getting the XML syntax right.</p>
-      <p>SF RuleStudio lets you choose Apex, Visualforce, and HTML rules, set priorities and thresholds, and download XML for local scans or CI.</p>
-      <a class="primary landing-action" id="open-builder" href="#engine">Generate PMD XML</a>
-    </div>
-    <img class="landing-photo" src="./assets/release-workspace.jpg" width="1536" height="1024"
-      alt="Laptop displaying XML beside a printed release checklist" fetchpriority="high">
+  <main class="homepage" id="landing" tabindex="-1">
+    <section class="homepage-overview" aria-labelledby="landing-title">
+      <div class="homepage-intro">
+        <h1 id="landing-title" tabindex="-1">Build a PMD ruleset for Salesforce</h1>
+        <p>Hand-editing a ruleset means checking rule names, supported settings, and XML syntax. Choose rules and configure them in one place, then download the XML for PMD.</p>
+        <a class="primary homepage-action" id="open-builder" href="#engine">Generate PMD XML</a>
+        <p class="homepage-languages">Apex, Visualforce, and HTML</p>
+      </div>
+      <figure class="homepage-example">
+        <figcaption>
+          <strong>Example ruleset</strong>
+          <span>apex-ruleset.xml</span>
+        </figcaption>
+        <pre tabindex="0" aria-label="Example Apex PMD XML"><code><span class="xml-element">&lt;ruleset</span> name=<span class="xml-value">"Apex Review"</span>
+  xmlns=<span class="xml-value">"http://pmd.sourceforge.net/ruleset/2.0.0"</span>&gt;
+  <span class="xml-element">&lt;description&gt;</span>Review Apex methods.<span class="xml-element">&lt;/description&gt;</span>
+  <span class="xml-element">&lt;rule</span>
+    ref=<span class="xml-value">"category/apex/design.xml/ExcessiveParameterList"</span>&gt;
+    <span class="xml-element">&lt;priority&gt;</span>3<span class="xml-element">&lt;/priority&gt;</span>
+    <span class="xml-element">&lt;properties&gt;</span>
+      <span class="xml-element">&lt;property</span> name=<span class="xml-value">"minimum"</span> value=<span class="xml-value">"4"</span>/&gt;
+    <span class="xml-element">&lt;/properties&gt;</span>
+  <span class="xml-element">&lt;/rule&gt;</span>
+<span class="xml-element">&lt;/ruleset&gt;</span></code></pre>
+      </figure>
+    </section>
+    <section class="homepage-guide" aria-label="What you can configure">
+      <div><h2>Start with a preset</h2><p>Apply your Apex ruleset or choose individual rules from the PMD catalog.</p></div>
+      <div><h2>Adjust rule settings</h2><p>Set priorities and thresholds with help text and PMD defaults alongside each field.</p></div>
+      <div><h2>Export for your workflow</h2><p>Preview one combined ruleset or download separate XML files by language.</p></div>
+    </section>
   </main>
   <div class="workbench" id="workbench" hidden>
     <nav class="steps" aria-label="Configuration steps"><p class="rail-title">Ruleset builder</p><ol id="steps"></ol></nav>

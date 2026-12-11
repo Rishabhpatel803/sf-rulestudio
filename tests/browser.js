@@ -102,11 +102,23 @@ async function run() {
   }
   const landing = await until(() => doc().getElementById("open-builder"), "Missing landing page");
   assert(!doc().getElementById("landing").hidden && doc().getElementById("workbench").hidden, "Homepage opens on the landing page");
-  assert(await until(() => doc().querySelector(".landing-photo")?.naturalWidth, "Landing photo did not load"), "Landing photo loads");
+  assert(!doc().getElementById("landing").querySelector("img, picture"), "Homepage has no photograph");
+  const example = doc().querySelector(".homepage-example code");
+  const sample = importXml(example.textContent, catalog);
+  assert(sample.selections[0].id === apex.id && sample.selections[0].properties.minimum === "4",
+    "Homepage shows valid example PMD XML");
   for (const width of widths) {
     frame.style.width = width + "px";
     assert(noOverflow(), "Landing fits " + width + " px");
   }
+  for (const [width, height] of [[1920, 760], [1536, 714], [768, 600], [375, 667], [320, 568]]) {
+    frame.style.width = width + "px";
+    frame.style.height = height + "px";
+    const bounds = landing.getBoundingClientRect();
+    assert(bounds.height >= 44 && bounds.top >= 0 && bounds.bottom <= frame.contentWindow.innerHeight,
+      "Generate PMD XML is visible without scrolling at " + width + " × " + height);
+  }
+  frame.style.height = "800px";
   landing.click();
   await waitTitle("Choose your analysis engines");
   assert(!doc().querySelector('input[type="file"]') &&
