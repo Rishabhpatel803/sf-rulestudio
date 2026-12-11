@@ -1,0 +1,270 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ruleset xmlns="http://pmd.sourceforge.net/ruleset/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Salesforce Apex and Visualforce Rules" xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>
+        Preserves the supplied Apex catalog
+        and explicit properties, with priority and threshold overrides from vscode-apex-pmd.
+        All priorities are explicit; existing overrides are preserved and
+        previously unspecified priorities use official PMD defaults.
+        Unspecified properties inherit PMD defaults.
+    </description>
+    <!-- Exclude Salesforce CLI generated directories -->
+    <exclude-pattern>(^|.*[/\\])\.sfdx[/\\].*</exclude-pattern>
+    <exclude-pattern>(^|.*[/\\])\.sf[/\\].*</exclude-pattern>
+    <!-- Best Practices -->
+    <rule ref="category/apex/bestpractices.xml/ApexAssertionsShouldIncludeMessage">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/bestpractices.xml/ApexUnitTestClassShouldHaveAsserts">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/bestpractices.xml/ApexUnitTestClassShouldHaveRunAs">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/bestpractices.xml/ApexUnitTestClassShouldHaveRunRelevantTestsAnnotation">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/bestpractices.xml/ApexUnitTestMethodShouldHaveIsTestAnnotation">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/bestpractices.xml/ApexUnitTestShouldNotUseSeeAllDataTrue">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/bestpractices.xml/AvoidFutureAnnotation">
+        <priority>4</priority>
+    </rule>
+    <rule ref="category/apex/bestpractices.xml/AvoidGlobalModifier">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/bestpractices.xml/AvoidLogicInTrigger">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/bestpractices.xml/DebugsShouldUseLoggingLevel">
+        <priority>3</priority>
+        <properties>
+            <property name="strictMode" value="false"/>
+        </properties>
+    </rule>
+    <rule ref="category/apex/bestpractices.xml/QueueableWithoutFinalizer">
+        <priority>5</priority>
+    </rule>
+    <rule ref="category/apex/bestpractices.xml/UnusedLocalVariable">
+        <priority>5</priority>
+    </rule>
+    <!-- Code Style -->
+    <rule ref="category/apex/codestyle.xml/AnnotationsNamingConventions">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/codestyle.xml/ClassNamingConventions">
+        <priority>2</priority>
+    </rule>
+    <rule ref="category/apex/codestyle.xml/FieldDeclarationsShouldBeAtStart">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/codestyle.xml/FieldNamingConventions">
+        <priority>2</priority>
+    </rule>
+    <rule ref="category/apex/codestyle.xml/ForLoopsMustUseBraces">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/codestyle.xml/FormalParameterNamingConventions">
+        <priority>2</priority>
+    </rule>
+    <rule ref="category/apex/codestyle.xml/IfElseStmtsMustUseBraces">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/codestyle.xml/IfStmtsMustUseBraces">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/codestyle.xml/LocalVariableNamingConventions">
+        <priority>2</priority>
+    </rule>
+    <rule ref="category/apex/codestyle.xml/MethodNamingConventions">
+        <priority>2</priority>
+    </rule>
+    <rule ref="category/apex/codestyle.xml/OneDeclarationPerLine">
+        <priority>2</priority>
+        <properties>
+            <property name="strictMode" value="false"/>
+            <property name="reportInForLoopInitializer" value="true"/>
+        </properties>
+    </rule>
+    <rule ref="category/apex/codestyle.xml/PropertyNamingConventions">
+        <priority>2</priority>
+    </rule>
+    <rule ref="category/apex/codestyle.xml/WhileLoopsMustUseBraces">
+        <priority>3</priority>
+    </rule>
+    <!-- Design -->
+    <rule ref="category/apex/design.xml/AvoidBooleanMethodParameters">
+        <priority>2</priority>
+    </rule>
+    <rule ref="category/apex/design.xml/AvoidDeeplyNestedIfStmts">
+        <priority>3</priority>
+        <properties>
+            <property name="problemDepth" value="4"/>
+        </properties>
+    </rule>
+    <rule ref="category/apex/design.xml/CognitiveComplexity">
+        <priority>3</priority>
+        <properties>
+            <property name="classReportLevel" value="50"/>
+            <property name="methodReportLevel" value="15"/>
+        </properties>
+    </rule>
+    <rule ref="category/apex/design.xml/CyclomaticComplexity">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/design.xml/ExcessiveClassLength">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/design.xml/ExcessiveParameterList">
+        <priority>3</priority>
+        <properties>
+            <property name="minimum" value="4"/>
+        </properties>
+    </rule>
+    <rule ref="category/apex/design.xml/ExcessivePublicCount">
+        <priority>3</priority>
+        <properties>
+            <property name="minimum" value="25"/>
+        </properties>
+    </rule>
+    <rule ref="category/apex/design.xml/NcssConstructorCount">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/design.xml/NcssCount">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/design.xml/NcssMethodCount">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/design.xml/NcssTypeCount">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/design.xml/StdCyclomaticComplexity">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/design.xml/TooManyFields">
+        <priority>3</priority>
+        <properties>
+            <property name="maxfields" value="20"/>
+        </properties>
+    </rule>
+    <rule ref="category/apex/design.xml/UnusedMethod">
+        <priority>3</priority>
+    </rule>
+    <!-- Documentation -->
+    <rule ref="category/apex/documentation.xml/ApexDoc">
+        <priority>3</priority>
+    </rule>
+    <!-- Error Prone -->
+    <rule ref="category/apex/errorprone.xml/ApexCSRF">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/errorprone.xml/AvoidDirectAccessTriggerMap">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/errorprone.xml/AvoidHardcodingId">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/errorprone.xml/AvoidInterfaceAsMapKey">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/errorprone.xml/AvoidNonExistentAnnotations">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/errorprone.xml/AvoidStatefulDatabaseResult">
+        <priority>2</priority>
+    </rule>
+    <rule ref="category/apex/errorprone.xml/EmptyCatchBlock">
+        <priority>3</priority>
+        <properties>
+            <property name="allowCommentedBlocks" value="false"/>
+            <property name="allowExceptionNameRegex" value="^(ignored|expected)$"/>
+        </properties>
+    </rule>
+    <rule ref="category/apex/errorprone.xml/EmptyIfStmt">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/errorprone.xml/EmptyStatementBlock">
+        <priority>3</priority>
+        <properties>
+            <property name="reportEmptyPrivateNoArgConstructor" value="true"/>
+            <property name="reportEmptyVirtualMethod" value="true"/>
+        </properties>
+    </rule>
+    <rule ref="category/apex/errorprone.xml/EmptyTryOrFinallyBlock">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/errorprone.xml/EmptyWhileStmt">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/errorprone.xml/InaccessibleAuraEnabledGetter">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/errorprone.xml/InvocableClassNoArgConstructor">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/errorprone.xml/MethodWithSameNameAsEnclosingClass">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/errorprone.xml/OverrideBothEqualsAndHashcode">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/errorprone.xml/TestMethodsMustBeInTestClasses">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/errorprone.xml/TypeShadowsBuiltInNamespace">
+        <priority>1</priority>
+    </rule>
+    <!-- Performance -->
+    <rule ref="category/apex/performance.xml/AvoidDebugStatements">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/performance.xml/AvoidNonRestrictiveQueries">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/performance.xml/EagerlyLoadedDescribeSObjectResult">
+        <priority>3</priority>
+        <properties>
+            <property name="noDefault" value="false"/>
+        </properties>
+    </rule>
+    <rule ref="category/apex/performance.xml/OperationWithHighCostInLoop">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/performance.xml/OperationWithLimitsInLoop">
+        <priority>3</priority>
+    </rule>
+    <!-- Apex Security -->
+    <rule ref="category/apex/security.xml/ApexBadCrypto">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/security.xml/ApexCRUDViolation">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/security.xml/ApexDangerousMethods">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/security.xml/ApexInsecureEndpoint">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/security.xml/ApexOpenRedirect">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/security.xml/ApexSharingViolations">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/security.xml/ApexSOQLInjection">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/security.xml/ApexSuggestUsingNamedCred">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/security.xml/ApexXSSFromEscapeFalse">
+        <priority>3</priority>
+    </rule>
+    <rule ref="category/apex/security.xml/ApexXSSFromURLParam">
+        <priority>3</priority>
+    </rule>
+</ruleset>

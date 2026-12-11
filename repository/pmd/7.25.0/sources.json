@@ -1,0 +1,38 @@
+{
+  "release": {
+    "url": "https://github.com/pmd/pmd/releases/download/pmd_releases/7.25.0/pmd-dist-7.25.0-bin.zip",
+    "sha256": "1fceb3005ebfd580cc9afa5242e07df74826eedeb225f239f503083845d77fc2"
+  },
+  "version": "7.25.0",
+  "files": {
+    "LICENSE": "296dae48eae5658f449a89cf512b8e05386c9c5adfb23d74cfb24efa145625db",
+    "upstream/category/apex/bestpractices.xml": "00780a7b97f32b779d935258002e0fd40be61c9d403d5cc970432461477f2d0d",
+    "upstream/category/apex/categories.properties": "a4f20d90274f9d1f3e8eee1c9a3e923e1ba3ad0f5d85e055153f8f472a4876db",
+    "upstream/category/apex/codestyle.xml": "765b30b819ecc924608952bb749965e10e0d8fa895cafd85a61b3ab746c7a0c8",
+    "upstream/category/apex/design.xml": "1544a0ae730a03d583d5425f8bd23e852d272664d9b786ff00b8658791928d7f",
+    "upstream/category/apex/documentation.xml": "297ae4564b37982711e23992abf46d9d69b8ff943e112583087a5ac09a7f58e2",
+    "upstream/category/apex/errorprone.xml": "fe59819a7b6542da1bdb1e6a0bc50a22f7c681be31160ec2a37ae2bba350a919",
+    "upstream/category/apex/multithreading.xml": "7d7fe3a90b5d36bbf702a894ffc80500ff5c4008eb456be4f053654279464d26",
+    "upstream/category/apex/performance.xml": "10784bcb1980a37cb22efc4803f7428a1657b4e03eb0ccafbcc89815cbe384ca",
+    "upstream/category/apex/security.xml": "06afe75640e4e0c9d196e4a6bbcd27924ca0c4bf01689a1bdef683f45a6ac937",
+    "upstream/category/html/bestpractices.xml": "8e586fea08f247e9de86865d51eab55d3275a3c9703e4fd3ff5268f20ce5e587",
+    "upstream/category/html/categories.properties": "62c80aca2f987bfd0a53d106444c03128f511172ffad990daa68c3955515e2f6",
+    "upstream/category/html/codestyle.xml": "f4912e835aeb3e16fef390613f426b0ae4b4b2e45f23bcb474009a91b35b5b20",
+    "upstream/category/html/design.xml": "9e7e3a1207937bfdf8507ff07936a7a9280308338d36c2d6bdba2f6a138cda9a",
+    "upstream/category/html/documentation.xml": "8634fe7d3d0681882e6fac48f0990380d30b6aa2bdfb7cbf8ca730d4eb131b73",
+    "upstream/category/html/errorprone.xml": "14dae5b23ac6e1b57ae6ede80833c1896ae4d2e93c7ecf549610724490657c6a",
+    "upstream/category/html/multithreading.xml": "7d7fe3a90b5d36bbf702a894ffc80500ff5c4008eb456be4f053654279464d26",
+    "upstream/category/html/performance.xml": "51f58470fb3ee713c546bd0eadb3005d31f3429190101823ee24622d33175184",
+    "upstream/category/html/security.xml": "36606048d1e3614ccb4984dbdfa74db0fe12aa061c0da7323cf8dcd9fc689b57",
+    "upstream/category/visualforce/bestpractices.xml": "91b47e7fca4a0deb5ece20715236fcabcd206f039652f8f08904b9bcd44c3e52",
+    "upstream/category/visualforce/categories.properties": "ac2fa6366e6240252691e701993ca54cc18dc3ae6b10cc0639f70c9602513973",
+    "upstream/category/visualforce/codestyle.xml": "f4912e835aeb3e16fef390613f426b0ae4b4b2e45f23bcb474009a91b35b5b20",
+    "upstream/category/visualforce/design.xml": "9e7e3a1207937bfdf8507ff07936a7a9280308338d36c2d6bdba2f6a138cda9a",
+    "upstream/category/visualforce/documentation.xml": "8634fe7d3d0681882e6fac48f0990380d30b6aa2bdfb7cbf8ca730d4eb131b73",
+    "upstream/category/visualforce/errorprone.xml": "ae7b9b7b501ee238463aab9593262261c48ddb004fa6b754df6b86486255ad81",
+    "upstream/category/visualforce/multithreading.xml": "7d7fe3a90b5d36bbf702a894ffc80500ff5c4008eb456be4f053654279464d26",
+    "upstream/category/visualforce/performance.xml": "51f58470fb3ee713c546bd0eadb3005d31f3429190101823ee24622d33175184",
+    "upstream/category/visualforce/security.xml": "72d3a0ab2883987f9c1ad0ffc2f27ba52a5b4ece86903d4640ef0edec1068fe9",
+    "upstream/ruleset_2_0_0.xsd": "b47d7ab342c224b85fc06657c9db555a5e8507eb14f2eeecc2ad03fdd4bb2829"
+  }
+}

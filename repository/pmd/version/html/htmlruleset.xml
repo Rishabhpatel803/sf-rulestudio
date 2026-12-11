@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="HTML Best Practices"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>
+        Includes every rule listed in the PMD HTML best-practices catalog.
+        Rule defaults are inherited from the referenced PMD rule definitions.
+    </description>
+    <rule ref="category/html/bestpractices.xml/AvoidInlineStyles"/>
+    <rule ref="category/html/bestpractices.xml/UnnecessaryTypeAttribute"/>
+    <rule ref="category/html/bestpractices.xml/UseAltAttributeForImages"/>
+</ruleset>

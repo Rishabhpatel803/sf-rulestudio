@@ -1,0 +1,45 @@
+name: Verify SF RuleStudio
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Verify catalog and static assets
+        run: python -m unittest discover -s tests
+      - name: Fetch and verify pinned PMD distribution
+        shell: bash
+        run: |
+          version=$(python -c 'import json; print(json.load(open("repository/manifest.json"))["defaultVersion"])')
+          url=$(python -c 'import json,sys; print(json.load(open("repository/manifest.lock.json"))[sys.argv[1]]["url"])' "$version")
+          curl --fail --location "$url" --output "$RUNNER_TEMP/pmd.zip"
+          python scripts/build_catalog.py "$RUNNER_TEMP/pmd.zip" --check
+          unzip -q "$RUNNER_TEMP/pmd.zip" -d "$RUNNER_TEMP"
+          echo "PMD=$RUNNER_TEMP/pmd-bin-$version/bin/pmd" >> "$GITHUB_ENV"
+          echo "PMD_CATALOG=repository/pmd/$version" >> "$GITHUB_ENV"
+      - name: Run native browser smoke tests
+        run: python scripts/verify_browser.py google-chrome "$RUNNER_TEMP/browser-ruleset.xml"
+      - name: Validate XSD and execute PMD on Apex and Visualforce
+        shell: bash
+        run: |
+          java scripts/ValidatePmdXml.java "$PMD_CATALOG/upstream/ruleset_2_0_0.xsd" \
+            "$RUNNER_TEMP/browser-ruleset.xml" "$PMD_CATALOG/apex/apexpmdruleset.xml" \
+            "$PMD_CATALOG/visualforce/vfruleset.xml" "$PMD_CATALOG/html/htmlruleset.xml"
+          "$PMD" check --dir tests/fixtures --rulesets "$RUNNER_TEMP/browser-ruleset.xml" \
+            --format text --no-cache --no-fail-on-violation
+          "$PMD" check --dir tests/fixtures \
+            --rulesets "$PMD_CATALOG/apex/apexpmdruleset.xml,$PMD_CATALOG/visualforce/vfruleset.xml" \
+            --format text --no-cache --no-fail-on-violation

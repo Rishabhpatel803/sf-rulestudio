@@ -1,0 +1,7 @@
+{
+  "7.25.0": {
+    "Security Baseline": ["category/apex/security.xml/ApexCRUDViolation", "category/apex/security.xml/ApexSOQLInjection", "category/visualforce/security.xml/VfUnescapeEl"],
+    "Release Quality": ["category/apex/bestpractices.xml/ApexUnitTestClassShouldHaveAsserts", "category/apex/performance.xml/OperationWithLimitsInLoop", "category/apex/security.xml/ApexCRUDViolation", "category/visualforce/security.xml/VfUnescapeEl"],
+    "Strict Review": ["category/apex/design.xml/CognitiveComplexity", "category/apex/design.xml/CyclomaticComplexity", "category/apex/design.xml/ExcessiveParameterList", "category/apex/performance.xml/OperationWithLimitsInLoop", "category/apex/security.xml/ApexCRUDViolation", "category/apex/security.xml/ApexSOQLInjection", "category/visualforce/security.xml/VfUnescapeEl"]
+  }
+}

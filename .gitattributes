@@ -1,0 +1,4 @@
+repository/pmd/*/upstream/** -text
+repository/pmd/*/LICENSE -text
+repository/pmd/*/*.json text eol=lf
+repository/pmd/*/*/*.xml text eol=lf

@@ -1,0 +1,63 @@
+.rail-title { font-weight:700; margin:0 0 10px 8px; }
+.steps ol { padding:0; margin:0; list-style:none; display:grid; gap:4px; }
+.steps a { min-height:40px; padding:6px 8px; display:flex; gap:9px; align-items:center; border:1px solid transparent; border-radius:6px; color:var(--muted); font-weight:650; text-decoration:none; }
+.steps a:hover { background:var(--surface); }
+.steps [aria-current=step] { background:var(--soft); color:var(--deep); border-color:#b9d6d0; }
+.step-number { font-variant-numeric:tabular-nums; min-width:18px; }
+.step-meta { font-size:.82rem; color:var(--deep); font-weight:650; margin-bottom:8px; }
+.inspector details { border:1px solid var(--line); border-radius:8px; background:var(--surface); }
+.inspector summary { padding:12px 14px; font-weight:700; }
+#summary { padding:0 14px 14px; }
+.summary-grid { margin:0; }
+.summary-grid div { border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:8px; padding:9px 0; }
+.summary-grid dt { color:var(--muted); }
+.summary-grid dd { margin:0; text-align:right; overflow-wrap:anywhere; font-weight:650; }
+progress { width:100%; height:7px; accent-color:var(--accent); }
+.primary { background:var(--accent); color:white; border-color:var(--accent); }
+.primary:hover:not(:disabled) { background:var(--deep); }
+.button-row,.filters,.row-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.button-row { margin-top:8px; }
+.choice-list { display:grid; gap:8px; }
+.choice { padding:12px; border:1px solid var(--line); border-radius:6px; display:flex; gap:10px; align-items:flex-start; }
+.choice:has(input:checked) { border-color:var(--accent); background:var(--soft); }
+.choice strong,.choice small { display:block; }
+.choice small { color:var(--muted); margin-top:4px; }
+.field { display:grid; gap:5px; min-width:0; }
+.field > label { font-weight:650; }
+.field small,.row-count { color:var(--muted); }
+.field input:not([type=checkbox]),.field select,.field textarea { width:100%; }
+textarea { resize:vertical; }
+.rules,.categories { border:1px solid var(--line); border-radius:6px; }
+.entry { padding:10px 12px; min-width:0; }
+.entry + .entry { border-top:1px solid var(--line); }
+.rule-top,.category-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.rule-name { display:inline-flex; align-items:center; gap:6px; min-width:0; }
+.rule-name code,.rule-id { overflow-wrap:anywhere; font-weight:650; }
+.rule-description { color:var(--muted); margin:4px 0 4px 29px; }
+.rule-details { margin:8px 0 0 29px; }
+.rule-details summary { width:fit-content; color:var(--deep); }
+.rule-details p,.rule-details pre,.rule-details a { margin-top:6px; }
+pre { max-width:100%; overflow:auto; background:#f4f6f7; padding:12px; border:1px solid var(--line); border-radius:6px; margin:6px 0 0; }
+.xml-preview { max-height:400px; }
+.xml-preview .tag { color:#005e58; }
+.xml-preview .attribute { color:#6c4000; }
+.xml-preview .value { color:#793447; }
+.notice,.warning,.error { padding:8px 10px; border-radius:6px; overflow-wrap:anywhere; }
+.notice { margin:12px 12px 0; }
+.warning { background:var(--warn-bg); color:var(--warn); }
+.error { background:var(--error-bg); color:var(--error); }
+.empty { padding:14px; background:var(--canvas); border-radius:6px; }
+.config-rule { border:1px solid var(--line); border-radius:6px; padding:12px; min-width:0; }
+.config-rule > summary { font-weight:650; }
+.config-rule > .stack { margin-top:12px; }
+.config-rule .field + .field { border-top:1px solid var(--line); padding-top:12px; }
+dialog { max-width:min(92vw,520px); border:1px solid var(--control); border-radius:8px; padding:20px; }
+dialog::backdrop { background:rgb(24 35 45 / .42); }
+dialog p { white-space:pre-wrap; margin:10px 0; }
+@media (max-width:620px) {
+  .steps ol { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .steps a { padding-inline:4px; gap:4px; font-size:.82rem; }
+  .step-number { min-width:13px; }
+}
+.success { background:var(--soft); color:var(--deep); } .reset-property { justify-self:start; } .notice { white-space:pre-wrap; } .view-title .step-meta { margin-top:0; color:var(--deep); }
+.source-link { padding:6px 0 6px 4px; font-size:.87rem; font-weight:650; }

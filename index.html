@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SF RuleStudio</title>
+  <link rel="icon" href="./assets/studio.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/layout.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <script type="module" src="./assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <header class="masthead"><div class="masthead-inner">
+    <a class="wordmark" href="#engine"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg>SF RuleStudio</a>
+    <div class="masthead-tools">
+      <label for="version">PMD version</label><select id="version" disabled><option>Loading…</option></select>
+      <button id="import-button" type="button" disabled>Import</button><input id="import-file" type="file" accept=".xml,.json" hidden>
+      <a class="source-link" href="https://github.com/Rishabhpatel803/sf-rulestudio">Repository</a>
+    </div>
+  </div></header>
+  <div class="workbench">
+    <nav class="steps" aria-label="Configuration steps"><p class="rail-title">Ruleset builder</p><ol id="steps"></ol></nav>
+    <main id="workspace" tabindex="-1">
+      <div id="notice" role="alert" class="notice" hidden></div>
+      <div id="view" aria-busy="true"><h1>Loading rule catalog</h1><p>Reading the pinned PMD metadata.</p></div>
+      <div class="actions" id="actions" hidden><button type="button" id="back">Back</button><span id="selection-count"></span><button type="button" id="next" class="primary">Continue</button></div>
+    </main>
+    <aside class="inspector" aria-label="Ruleset context"><details id="context" open><summary>Ruleset summary</summary><div id="summary"></div></details></aside>
+  </div>
+  <footer class="footer"><span>SF RuleStudio</span><span>Local workspace · <span id="save-status">Loading</span></span></footer>
+  <div id="status" class="visually-hidden" role="status"></div>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-message"></p>
+      <div class="button-row"><button value="cancel" autofocus>Cancel</button><button value="accept" class="primary" id="confirm-action">Confirm</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

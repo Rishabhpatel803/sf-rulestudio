@@ -1,0 +1,4 @@
+.sf/
+__pycache__/
+*.pyc
+.pmd/

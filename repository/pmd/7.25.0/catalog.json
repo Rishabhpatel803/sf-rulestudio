@@ -1,0 +1,3361 @@
+{
+  "schema": 1,
+  "engine": "pmd",
+  "version": "7.25.0",
+  "rules": [
+    {
+      "id": "pmd:apex:7.25.0:category/apex/bestpractices.xml/ApexAssertionsShouldIncludeMessage",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "bestpractices",
+      "categoryName": "Best Practices",
+      "name": "ApexAssertionsShouldIncludeMessage",
+      "ref": "category/apex/bestpractices.xml/ApexAssertionsShouldIncludeMessage",
+      "description": "The second parameter of System.assert/third parameter of System.assertEquals/System.assertNotEquals is a message.\nHaving a second/third parameter provides more information and makes it easier to debug the test failure and\nimproves the readability of test output.",
+      "message": "Apex test assert statement should make use of the message parameter.",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_bestpractices.html#apexassertionsshouldincludemessage",
+      "examples": [
+        "@isTest\npublic class Foo {\n    @isTest\n    static void methodATest() {\n        System.assertNotEquals('123', o.StageName); // not good\n        System.assertEquals('123', o.StageName, 'Opportunity stageName is wrong.'); // good\n        System.assert(o.isClosed); // not good\n        System.assert(o.isClosed, 'Opportunity is not closed.'); // good\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/bestpractices.xml/ApexUnitTestClassShouldHaveAsserts",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "bestpractices",
+      "categoryName": "Best Practices",
+      "name": "ApexUnitTestClassShouldHaveAsserts",
+      "ref": "category/apex/bestpractices.xml/ApexUnitTestClassShouldHaveAsserts",
+      "description": "Apex unit tests should include at least one assertion.  This makes the tests more robust, and using assert\nwith messages provide the developer a clearer idea of what the test does.  Custom assert method invocation\npatterns can be specified using the 'additionalAssertMethodPattern' property if required.",
+      "message": "Apex unit tests should System.assert() or assertEquals() or assertNotEquals()",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaveasserts",
+      "examples": [
+        "@isTest\npublic class Foo {\n    public static testMethod void testSomething() {\n        Account a = null;\n        // This is better than having a NullPointerException\n        // System.assertNotEquals(a, null, 'account not found');\n        a.toString();\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "additionalAssertMethodPattern",
+          "description": "A regular expression for one or more custom test assertion method patterns.",
+          "type": "string",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/bestpractices.xml/ApexUnitTestClassShouldHaveRunAs",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "bestpractices",
+      "categoryName": "Best Practices",
+      "name": "ApexUnitTestClassShouldHaveRunAs",
+      "ref": "category/apex/bestpractices.xml/ApexUnitTestClassShouldHaveRunAs",
+      "description": "Apex unit tests should include at least one runAs method.  This makes the tests more robust, and independent from the \nuser running it.",
+      "message": "Apex unit test classes should have at least one System.runAs() call",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas",
+      "examples": [
+        "@isTest\nprivate class TestRunAs {\n   public static testMethod void testRunAs() {\n        // Setup test data\n        // Create a unique UserName\n        String uniqueUserName = 'standarduser' + DateTime.now().getTime() + '@testorg.com';\n        // This code runs as the system user\n        Profile p = [SELECT Id FROM Profile WHERE Name='Standard User'];\n        User u = new User(Alias = 'standt', Email='standarduser@testorg.com',\n        EmailEncodingKey='UTF-8', LastName='Testing', LanguageLocaleKey='en_US',\n        LocaleSidKey='en_US', ProfileId = p.Id,\n        TimeZoneSidKey='America/Los_Angeles',\n         UserName=uniqueUserName);\n\n        System.runAs(u) {\n              // The following code runs as user 'u'\n              System.debug('Current User: ' + UserInfo.getUserName());\n              System.debug('Current Profile: ' + UserInfo.getProfileId());\n          }\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/bestpractices.xml/ApexUnitTestMethodShouldHaveIsTestAnnotation",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "bestpractices",
+      "categoryName": "Best Practices",
+      "name": "ApexUnitTestMethodShouldHaveIsTestAnnotation",
+      "ref": "category/apex/bestpractices.xml/ApexUnitTestMethodShouldHaveIsTestAnnotation",
+      "description": "Apex test methods should have `@isTest` annotation instead of the `testMethod` keyword,\nas `testMethod` is deprecated.\nSalesforce advises to use [@isTest](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_annotation_isTest.htm)\nannotation for test classes and methods.",
+      "message": "Apex test methods should have @isTest annotation.",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_bestpractices.html#apexunittestmethodshouldhaveistestannotation",
+      "examples": [
+        "@isTest\nprivate class ATest {\n    @isTest\n    static void methodATest() {\n    }\n    static void methodBTest() {\n    }\n    @isTest static void methodCTest() {\n        System.assert(1==2);\n    }\n    static testmethod void methodCTest() {\n        System.debug('I am a debug statement');\n    }\n    private void fetchData() {\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//Method[ModifierNode[@DeprecatedTestMethod = true()]]",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/bestpractices.xml/ApexUnitTestShouldNotUseSeeAllDataTrue",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "bestpractices",
+      "categoryName": "Best Practices",
+      "name": "ApexUnitTestShouldNotUseSeeAllDataTrue",
+      "ref": "category/apex/bestpractices.xml/ApexUnitTestShouldNotUseSeeAllDataTrue",
+      "description": "Apex unit tests should not use @isTest(seeAllData=true) because it opens up the existing database data for unexpected modification by tests.",
+      "message": "Apex unit tests should not use @isTest(seeAllData = true)",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_bestpractices.html#apexunittestshouldnotuseseealldatatrue",
+      "examples": [
+        "@isTest(seeAllData = true)\npublic class Foo {\n    public static testMethod void testSomething() {\n        Account a = null;\n        // This is better than having a NullPointerException\n        // System.assertNotEquals(a, null, 'account not found');\n        a.toString();\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/bestpractices.xml/AvoidFutureAnnotation",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "bestpractices",
+      "categoryName": "Best Practices",
+      "name": "AvoidFutureAnnotation",
+      "ref": "category/apex/bestpractices.xml/AvoidFutureAnnotation",
+      "description": "Usage of the `@Future` annotation should be limited. The `@Future` annotation is a legacy way to execute asynchronous Apex code, but it has several limitations:\n- Methods must be static\n- Only primitive data types, primitive arrays, or collections of primitive data types can be parameters\n- No way to monitor job status or handle failures\n- No support for chaining jobs\n\nConsider implementing the `Queueable` interface instead, which provides:\n- Better error handling and monitoring capabilities\n- Support for more complex data types\n- Ability to chain jobs\n\nSee more here: <https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_queueing_jobs.htm>",
+      "message": "Usage of @Future annotation should be limited. Consider implementing the Queueable interface instead.",
+      "priority": 4,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_bestpractices.html#avoidfutureannotation",
+      "examples": [
+        "// Not recommended: Using @Future annotation\npublic class FutureExample {\n    @Future\n    public static void futureMethod(String accountId) {\n        // Process account asynchronously\n        Account acc = [SELECT Id, Name FROM Account WHERE Id = :accountId];\n        // ... process account\n    }\n}\n\n// Recommended: Using Queueable interface with Finalizer to detect and handle job failure\npublic class QueueableExample implements Queueable, Finalizer {\n    private String accountId;\n    \n    public QueueableExample(String accountId) {\n        this.accountId = accountId;\n    }\n    \n    public void execute(QueueableContext context) {\n        System.attachFinalizer(this);\n        Account acc = [SELECT Id, Name FROM Account WHERE Id = :accountId];\n        // ... process account\n    }\n\n    public void execute(FinalizerContext ctx) {\n        if (ctx.getResult() == ParentJobResult.SUCCESS) {\n            // Handle success\n        } else {\n            // Handle failure\n        }\n    }\n}\n\n// Usage:\n// System.enqueueJob(new QueueableExample(accountId));"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//Method/ModifierNode/Annotation[lower-case(@Name) = 'future']",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/bestpractices.xml/AvoidGlobalModifier",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "bestpractices",
+      "categoryName": "Best Practices",
+      "name": "AvoidGlobalModifier",
+      "ref": "category/apex/bestpractices.xml/AvoidGlobalModifier",
+      "description": "Global classes should be avoided (especially in managed packages) as they can never be deleted or changed in signature. Always check twice if something needs to be global.\nMany interfaces (e.g. Batch) required global modifiers in the past but don't require this anymore. Don't lock yourself in.",
+      "message": "Avoid using global modifier",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_bestpractices.html#avoidglobalmodifier",
+      "examples": [
+        "global class Unchangeable {\n    global UndeletableType unchangeable(UndeletableType param) {\n        // ...\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/bestpractices.xml/AvoidLogicInTrigger",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "bestpractices",
+      "categoryName": "Best Practices",
+      "name": "AvoidLogicInTrigger",
+      "ref": "category/apex/bestpractices.xml/AvoidLogicInTrigger",
+      "description": "As triggers do not allow methods like regular classes they are less flexible and suited to apply good encapsulation style.\nTherefore delegate the triggers work to a regular class (often called Trigger handler class).\n\nSee more here: <https://developer.salesforce.com/page/Trigger_Frameworks_and_Apex_Trigger_Best_Practices>",
+      "message": "Avoid logic in triggers",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_bestpractices.html#avoidlogicintrigger",
+      "examples": [
+        "trigger Accounts on Account (before insert, before update, before delete, after insert, after update, after delete, after undelete) {\n    for(Account acc : Trigger.new) {\n        if(Trigger.isInsert) {\n            // ...\n        }\n\n        // ...\n\n        if(Trigger.isDelete) {\n            // ...\n        }\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/bestpractices.xml/DebugsShouldUseLoggingLevel",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "bestpractices",
+      "categoryName": "Best Practices",
+      "name": "DebugsShouldUseLoggingLevel",
+      "ref": "category/apex/bestpractices.xml/DebugsShouldUseLoggingLevel",
+      "description": "The first parameter of System.debug, when using the signature with two parameters, is a LoggingLevel enum.\n\nHaving the Logging Level specified provides a cleaner log, and improves readability of it.",
+      "message": "Calls to System.debug should specify a logging level.",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_bestpractices.html#debugsshoulduselogginglevel",
+      "examples": [
+        "@isTest\npublic class Foo {\n    @isTest\n    static void bar() {\n        System.debug('Hey this code executed.'); // not good\n        System.debug(LoggingLevel.WARN, 'Hey, something might be wrong.'); // good\n        System.debug(LoggingLevel.DEBUG, 'Hey, something happened.'); // not good when on strict mode\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//MethodCallExpression[lower-case(@FullMethodName)='system.debug'][count(*)=2\n    or ($strictMode=true() and count(*)=3 and lower-case(VariableExpression/@Image)='debug')]",
+          "serialization": "attribute"
+        },
+        {
+          "name": "strictMode",
+          "description": "If true, mark statements that use the DEBUG enum of LoggingLevel.",
+          "type": "boolean",
+          "defaultValue": "false",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/bestpractices.xml/QueueableWithoutFinalizer",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "bestpractices",
+      "categoryName": "Best Practices",
+      "name": "QueueableWithoutFinalizer",
+      "ref": "category/apex/bestpractices.xml/QueueableWithoutFinalizer",
+      "description": "Detects when the Queueable interface is used but a Finalizer is not attached.\n            It is best practice to call the `System.attachFinalizer(Finalizer f)` method within the `execute` method of a class which implements the `Queueable` interface.\n            Without attaching a Finalizer, there is no way of designing error recovery actions should the Queueable action fail.",
+      "message": "This Queueable doesn't attach a Finalizer",
+      "priority": 5,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_bestpractices.html#queueablewithoutfinalizer",
+      "examples": [
+        "// Incorrect code, does not attach a finalizer.\npublic class UserUpdater implements Queueable {\n    public List<User> usersToUpdate;\n\n    public UserUpdater(List<User> usersToUpdate) {\n        this.usersToUpdate = usersToUpdate;\n    }\n\n    public void execute(QueueableContext context) { // no Finalizer is attached\n        update usersToUpdate;\n    }\n}\n\n// Proper code, attaches a finalizer.\npublic class UserUpdater implements Queueable, Finalizer {\n    public List<User> usersToUpdate;\n\n    public UserUpdater(List<User> usersToUpdate) {\n        this.usersToUpdate = usersToUpdate;\n    }\n\n    public void execute(QueueableContext context) {\n        System.attachFinalizer(this);\n        update usersToUpdate;\n    }\n\n    public void execute(FinalizerContext ctx) {\n        if (ctx.getResult() == ParentJobResult.SUCCESS) {\n            // Handle success\n        } else {\n            // Handle failure\n        }\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/bestpractices.xml/UnusedLocalVariable",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "bestpractices",
+      "categoryName": "Best Practices",
+      "name": "UnusedLocalVariable",
+      "ref": "category/apex/bestpractices.xml/UnusedLocalVariable",
+      "description": "Detects when a local variable is declared and/or assigned but not used.",
+      "message": "Variable ''{0}'' defined but not used",
+      "priority": 5,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_bestpractices.html#unusedlocalvariable",
+      "examples": [
+        "public Boolean bar(String z) {\n        String x = 'some string'; // not used\n\n        String y = 'some other string'; // used in the next line\n        return z.equals(y);\n    }"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/codestyle.xml/AnnotationsNamingConventions",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "codestyle",
+      "categoryName": "Code Style",
+      "name": "AnnotationsNamingConventions",
+      "ref": "category/apex/codestyle.xml/AnnotationsNamingConventions",
+      "description": "Apex, while case-insensitive, benefits from a consistent code style to improve readability and maintainability.\n            Enforcing PascalCase for annotations aligns with the established conventions and reduces ambiguity - promoting a unified coding standard.",
+      "message": "The annotation @{0} should be in PascalCase: @{1}",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_codestyle.html#annotationsnamingconventions",
+      "examples": [
+        "// Incorrect:\n@istest\nprivate static void fooShouldBar() {\n  //...\n}\n\n// Correct:\n@IsTest\nprivate static void fooShouldBar() {\n  //...\n}\n\n//Incorrect:\n@testvisible\nprivate boolean doSomething = false;\n\n\n//Correct:\n@TestVisible\nprivate boolean doSomething = false;"
+      ],
+      "tags": [
+        "Naming"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/codestyle.xml/ClassNamingConventions",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "codestyle",
+      "categoryName": "Code Style",
+      "name": "ClassNamingConventions",
+      "ref": "category/apex/codestyle.xml/ClassNamingConventions",
+      "description": "Configurable naming conventions for type declarations. This rule reports\n            type declarations which do not match the regex that applies to their\n            specific kind (e.g. enum or interface). Each regex can be configured through\n            properties.\n\n            By default this rule uses the standard Apex naming convention (Pascal case).",
+      "message": "The {0} name ''{1}'' doesn''t match ''{2}''",
+      "priority": 1,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_codestyle.html#classnamingconventions",
+      "examples": [
+        "public class FooClass { } // This is in pascal case, so it's ok\n\npublic class fooClass { } // This will be reported unless you change the regex"
+      ],
+      "tags": [
+        "Naming"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "testClassPattern",
+          "description": "Regex which applies to test class names",
+          "type": "regex",
+          "defaultValue": "[A-Z][a-zA-Z0-9_]*",
+          "serialization": "attribute"
+        },
+        {
+          "name": "innerClassPattern",
+          "description": "Regex which applies to inner class names",
+          "type": "regex",
+          "defaultValue": "[A-Z][a-zA-Z0-9_]*",
+          "serialization": "attribute"
+        },
+        {
+          "name": "innerInterfacePattern",
+          "description": "Regex which applies to inner interface names",
+          "type": "regex",
+          "defaultValue": "[A-Z][a-zA-Z0-9_]*",
+          "serialization": "attribute"
+        },
+        {
+          "name": "abstractClassPattern",
+          "description": "Regex which applies to abstract class names",
+          "type": "regex",
+          "defaultValue": "[A-Z][a-zA-Z0-9_]*",
+          "serialization": "attribute"
+        },
+        {
+          "name": "classPattern",
+          "description": "Regex which applies to class names",
+          "type": "regex",
+          "defaultValue": "[A-Z][a-zA-Z0-9_]*",
+          "serialization": "attribute"
+        },
+        {
+          "name": "interfacePattern",
+          "description": "Regex which applies to interface names",
+          "type": "regex",
+          "defaultValue": "[A-Z][a-zA-Z0-9_]*",
+          "serialization": "attribute"
+        },
+        {
+          "name": "enumPattern",
+          "description": "Regex which applies to enum names",
+          "type": "regex",
+          "defaultValue": "[A-Z][a-zA-Z0-9_]*",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/codestyle.xml/FieldDeclarationsShouldBeAtStart",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "codestyle",
+      "categoryName": "Code Style",
+      "name": "FieldDeclarationsShouldBeAtStart",
+      "ref": "category/apex/codestyle.xml/FieldDeclarationsShouldBeAtStart",
+      "description": "Field declarations should appear before method declarations within a class.\n\nNote: Since PMD 7.21.0, properties are ignored. This means that fields can appear before\nor after properties (or fields and properties can be mixed) as long as all fields are placed\nbefore the first method declaration.",
+      "message": "Field declaration for ''{0}'' should be before method declarations in its class",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_codestyle.html#fielddeclarationsshouldbeatstart",
+      "examples": [
+        "class Foo {\n    public Integer someProperty { get; set; } // good\n    public Integer someField; // good\n\n    public void someMethod() {\n    }\n\n    public Integer anotherField; // bad\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/codestyle.xml/FieldNamingConventions",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "codestyle",
+      "categoryName": "Code Style",
+      "name": "FieldNamingConventions",
+      "ref": "category/apex/codestyle.xml/FieldNamingConventions",
+      "description": "Configurable naming conventions for field declarations. This rule reports variable declarations\n            which do not match the regex that applies to their specific kind ---e.g. constants (static final),\n            static field, final field. Each regex can be configured through properties.\n\n            By default this rule uses the standard Apex naming convention (Camel case).",
+      "message": "The {0} name ''{1}'' doesn''t match ''{2}''",
+      "priority": 1,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_codestyle.html#fieldnamingconventions",
+      "examples": [
+        "public class Foo {\n    Integer instanceField; // This is in camel case, so it's ok\n\n    Integer INSTANCE_FIELD; // This will be reported unless you change the regex\n}"
+      ],
+      "tags": [
+        "Naming"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "enumConstantPattern",
+          "description": "Regex which applies to enum constant field names",
+          "type": "regex",
+          "defaultValue": "[A-Z][A-Z0-9_]*",
+          "serialization": "attribute"
+        },
+        {
+          "name": "constantPattern",
+          "description": "Regex which applies to constant field names",
+          "type": "regex",
+          "defaultValue": "[A-Z][A-Z0-9_]*",
+          "serialization": "attribute"
+        },
+        {
+          "name": "finalPattern",
+          "description": "Regex which applies to final field names",
+          "type": "regex",
+          "defaultValue": "[a-z][a-zA-Z0-9]*",
+          "serialization": "attribute"
+        },
+        {
+          "name": "staticPattern",
+          "description": "Regex which applies to static field names",
+          "type": "regex",
+          "defaultValue": "[a-z][a-zA-Z0-9]*",
+          "serialization": "attribute"
+        },
+        {
+          "name": "instancePattern",
+          "description": "Regex which applies to instance field names",
+          "type": "regex",
+          "defaultValue": "[a-z][a-zA-Z0-9]*",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/codestyle.xml/ForLoopsMustUseBraces",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "codestyle",
+      "categoryName": "Code Style",
+      "name": "ForLoopsMustUseBraces",
+      "ref": "category/apex/codestyle.xml/ForLoopsMustUseBraces",
+      "description": "Avoid using 'for' statements without using surrounding braces. If the code formatting or\nindentation is lost then it becomes difficult to separate the code being controlled\nfrom the rest.",
+      "message": "Avoid using 'for' statements without curly braces",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_codestyle.html#forloopsmustusebraces",
+      "examples": [
+        "for (int i = 0; i < 42; i++) // not recommended\n    foo();\n\nfor (int i = 0; i < 42; i++) { // preferred approach\n    foo();\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//ForLoopStatement/BlockStatement[@CurlyBrace= false()]\n|\n//ForEachStatement/BlockStatement[@CurlyBrace= false()]",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/codestyle.xml/FormalParameterNamingConventions",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "codestyle",
+      "categoryName": "Code Style",
+      "name": "FormalParameterNamingConventions",
+      "ref": "category/apex/codestyle.xml/FormalParameterNamingConventions",
+      "description": "Configurable naming conventions for formal parameters of methods.\n            This rule reports formal parameters which do not match the regex that applies to their\n            specific kind (e.g. method parameter, or final method parameter). Each regex can be\n            configured through properties.\n\n            By default this rule uses the standard Apex naming convention (Camel case).",
+      "message": "The {0} name ''{1}'' doesn''t match ''{2}''",
+      "priority": 1,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_codestyle.html#formalparameternamingconventions",
+      "examples": [
+        "public class Foo {\n    public bar(Integer methodParameter) { } // This is in camel case, so it's ok\n\n    public baz(Integer METHOD_PARAMETER) { } // This will be reported unless you change the regex\n}"
+      ],
+      "tags": [
+        "Naming"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "finalMethodParameterPattern",
+          "description": "Regex which applies to final method parameter names",
+          "type": "regex",
+          "defaultValue": "[a-z][a-zA-Z0-9]*",
+          "serialization": "attribute"
+        },
+        {
+          "name": "methodParameterPattern",
+          "description": "Regex which applies to method parameter names",
+          "type": "regex",
+          "defaultValue": "[a-z][a-zA-Z0-9]*",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/codestyle.xml/IfElseStmtsMustUseBraces",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "codestyle",
+      "categoryName": "Code Style",
+      "name": "IfElseStmtsMustUseBraces",
+      "ref": "category/apex/codestyle.xml/IfElseStmtsMustUseBraces",
+      "description": "Avoid using if..else statements without using surrounding braces. If the code formatting\n            or indentation is lost then it becomes difficult to separate the code being controlled\n            from the rest.",
+      "message": "Avoid using 'if...else' statements without curly braces",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_codestyle.html#ifelsestmtsmustusebraces",
+      "examples": [
+        "// this is OK\nif (foo) x++;\n\n// but this is not\nif (foo)\n    x = x+1;\nelse\n    x = x-1;"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//IfBlockStatement/BlockStatement[@CurlyBrace= false()][count(child::*) > 0]\n|\n//IfElseBlockStatement/BlockStatement[@CurlyBrace= false()][count(child::*) > 0]",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/codestyle.xml/IfStmtsMustUseBraces",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "codestyle",
+      "categoryName": "Code Style",
+      "name": "IfStmtsMustUseBraces",
+      "ref": "category/apex/codestyle.xml/IfStmtsMustUseBraces",
+      "description": "Avoid using if statements without using braces to surround the code block. If the code\n            formatting or indentation is lost then it becomes difficult to separate the code being\n            controlled from the rest.",
+      "message": "Avoid using if statements without curly braces",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_codestyle.html#ifstmtsmustusebraces",
+      "examples": [
+        "if (foo)    // not recommended\n    x++;\n\nif (foo) {  // preferred approach\n    x++;\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//IfBlockStatement/BlockStatement[@CurlyBrace= false()]",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/codestyle.xml/LocalVariableNamingConventions",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "codestyle",
+      "categoryName": "Code Style",
+      "name": "LocalVariableNamingConventions",
+      "ref": "category/apex/codestyle.xml/LocalVariableNamingConventions",
+      "description": "Configurable naming conventions for local variable declarations.\n            This rule reports variable declarations which do not match the regex that applies to their\n            specific kind (e.g. local variable, or final local variable). Each regex can be configured through\n            properties.\n\n            By default this rule uses the standard Apex naming convention (Camel case).",
+      "message": "The {0} name ''{1}'' doesn''t match ''{2}''",
+      "priority": 1,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_codestyle.html#localvariablenamingconventions",
+      "examples": [
+        "public class Foo {\n    public Foo() {\n        Integer localVariable; // This is in camel case, so it's ok\n\n        Integer LOCAL_VARIABLE; // This will be reported unless you change the regex\n    }\n}"
+      ],
+      "tags": [
+        "Naming"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "finalLocalPattern",
+          "description": "Regex which applies to final local variable names",
+          "type": "regex",
+          "defaultValue": "[a-z][a-zA-Z0-9]*",
+          "serialization": "attribute"
+        },
+        {
+          "name": "localPattern",
+          "description": "Regex which applies to local variable names",
+          "type": "regex",
+          "defaultValue": "[a-z][a-zA-Z0-9]*",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/codestyle.xml/MethodNamingConventions",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "codestyle",
+      "categoryName": "Code Style",
+      "name": "MethodNamingConventions",
+      "ref": "category/apex/codestyle.xml/MethodNamingConventions",
+      "description": "Configurable naming conventions for method declarations. This rule reports\n            method declarations which do not match the regex that applies to their\n            specific kind (e.g. static method, or test method). Each regex can be\n            configured through properties.\n\n            By default this rule uses the standard Apex naming convention (Camel case).",
+      "message": "The {0} name ''{1}'' doesn''t match ''{2}''",
+      "priority": 1,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_codestyle.html#methodnamingconventions",
+      "examples": [
+        "public class Foo {\n    public void instanceMethod() { } // This is in camel case, so it's ok\n\n    public void INSTANCE_METHOD() { } // This will be reported unless you change the regex"
+      ],
+      "tags": [
+        "Naming"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "testPattern",
+          "description": "Regex which applies to test method names",
+          "type": "regex",
+          "defaultValue": "[a-z][a-zA-Z0-9]*",
+          "serialization": "attribute"
+        },
+        {
+          "name": "staticPattern",
+          "description": "Regex which applies to static method names",
+          "type": "regex",
+          "defaultValue": "[a-z][a-zA-Z0-9]*",
+          "serialization": "attribute"
+        },
+        {
+          "name": "instancePattern",
+          "description": "Regex which applies to instance method names",
+          "type": "regex",
+          "defaultValue": "[a-z][a-zA-Z0-9]*",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/codestyle.xml/OneDeclarationPerLine",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "codestyle",
+      "categoryName": "Code Style",
+      "name": "OneDeclarationPerLine",
+      "ref": "category/apex/codestyle.xml/OneDeclarationPerLine",
+      "description": "Apex allows the use of several variables declaration of the same type on one line. However, it\ncan lead to quite messy code. This rule looks for several declarations on the same line.",
+      "message": "Use one statement for each line, it enhances code readability.",
+      "priority": 1,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_codestyle.html#onedeclarationperline",
+      "examples": [
+        "Integer a, b;   // not recommended\n\nInteger a,\n        b;      // ok by default, can be flagged setting the strictMode property\n\nInteger a;      // preferred approach\nInteger b;"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//VariableDeclarationStatements\n  [count(VariableDeclaration) > 1 and ($reportInForLoopInitializer = true() or name(parent::*) != 'ForLoopStatement')]\n  [$strictMode or count(distinct-values(VariableDeclaration/@BeginLine)) != count(VariableDeclaration)]\n|\n//FieldDeclarationStatements\n  [count(FieldDeclaration) > 1]\n  [$strictMode or count(distinct-values(FieldDeclaration/VariableExpression/@BeginLine)) != count(FieldDeclaration/VariableExpression)]",
+          "serialization": "attribute"
+        },
+        {
+          "name": "strictMode",
+          "description": "If true, mark combined declaration even if the declarations are on separate lines.",
+          "type": "boolean",
+          "defaultValue": "false",
+          "serialization": "attribute"
+        },
+        {
+          "name": "reportInForLoopInitializer",
+          "description": "If false, multiple declarations in a for loop initializer are not flagged.",
+          "type": "boolean",
+          "defaultValue": "true",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/codestyle.xml/PropertyNamingConventions",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "codestyle",
+      "categoryName": "Code Style",
+      "name": "PropertyNamingConventions",
+      "ref": "category/apex/codestyle.xml/PropertyNamingConventions",
+      "description": "Configurable naming conventions for property declarations. This rule reports\n            property declarations which do not match the regex that applies to their\n            specific kind (e.g. static property, or instance property). Each regex can be\n            configured through properties.\n\n            By default this rule uses the standard Apex naming convention (Camel case).",
+      "message": "The {0} name ''{1}'' doesn''t match ''{2}''",
+      "priority": 1,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_codestyle.html#propertynamingconventions",
+      "examples": [
+        "public class Foo {\n    public Integer instanceProperty { get; set; } // This is in camel case, so it's ok\n\n    public Integer INSTANCE_PROPERTY { get; set; } // This will be reported unless you change the regex\n}"
+      ],
+      "tags": [
+        "Naming"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "staticPattern",
+          "description": "Regex which applies to static property names",
+          "type": "regex",
+          "defaultValue": "[a-z][a-zA-Z0-9]*",
+          "serialization": "attribute"
+        },
+        {
+          "name": "instancePattern",
+          "description": "Regex which applies to instance property names",
+          "type": "regex",
+          "defaultValue": "[a-z][a-zA-Z0-9]*",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/codestyle.xml/WhileLoopsMustUseBraces",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "codestyle",
+      "categoryName": "Code Style",
+      "name": "WhileLoopsMustUseBraces",
+      "ref": "category/apex/codestyle.xml/WhileLoopsMustUseBraces",
+      "description": "Avoid using 'while' statements without using braces to surround the code block. If the code\nformatting or indentation is lost then it becomes difficult to separate the code being\ncontrolled from the rest.",
+      "message": "Avoid using 'while' statements without curly braces",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_codestyle.html#whileloopsmustusebraces",
+      "examples": [
+        "while (true)    // not recommended\n    x++;\n\nwhile (true) {  // preferred approach\n    x++;\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//WhileLoopStatement/BlockStatement[@CurlyBrace= false()]",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/design.xml/AvoidBooleanMethodParameters",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "design",
+      "categoryName": "Design",
+      "name": "AvoidBooleanMethodParameters",
+      "ref": "category/apex/design.xml/AvoidBooleanMethodParameters",
+      "description": "Boolean parameters in a system's API can make method calls difficult to understand and\n            maintain. They often indicate that a method is doing more than one thing and\n            could benefit from being split into separate methods with more descriptive\n            names.\n\n            This rule flags any boolean parameters found in public or global methods,\n            encouraging developers to use more expressive alternatives such as enums,\n            separate methods, or configuration objects.",
+      "message": "Avoid Boolean method parameters",
+      "priority": 2,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_design.html#avoidbooleanmethodparameters",
+      "examples": [
+        "// Violates the rule: Uses a Boolean parameter\npublic class MyClass {\n  public static void doSomething(Boolean isSomething) {\n    if (isSomething == true) {\n      // Do something\n    } else {\n      // Do something else, or maybe do nothing if isSomething is null?\n    }\n  }\n}\n\n// Compliant code: Two separate methods\npublic class MyClass {\n  public static void doSomething() {\n    // Do something\n  }\n\n  public static void doSomethingElse() {\n    // Do something else\n  }\n}",
+        "public void setFlag(Boolean strict) { ... } // violation\n\n// compliant\npublic void enableStrictChecking() { ... }\npublic void disableStrictChecking() { ... }"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/design.xml/AvoidDeeplyNestedIfStmts",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "design",
+      "categoryName": "Design",
+      "name": "AvoidDeeplyNestedIfStmts",
+      "ref": "category/apex/design.xml/AvoidDeeplyNestedIfStmts",
+      "description": "Avoid creating deeply nested if-then statements since they are harder to read and error-prone to maintain.",
+      "message": "Deeply nested if..then statements are hard to read",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_design.html#avoiddeeplynestedifstmts",
+      "examples": [
+        "public class Foo {\n    public void bar(Integer x, Integer y, Integer z) {\n        if (x>y) {\n            if (y>z) {\n                if (z==x) {\n                    // !! too deep\n                }\n            }\n        }\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "problemDepth",
+          "description": "The if statement depth reporting threshold",
+          "type": "integer",
+          "defaultValue": "3",
+          "serialization": "attribute",
+          "constraints": [
+            "Should be positive"
+          ],
+          "min": 1,
+          "max": 2147483647
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/design.xml/CognitiveComplexity",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "design",
+      "categoryName": "Design",
+      "name": "CognitiveComplexity",
+      "ref": "category/apex/design.xml/CognitiveComplexity",
+      "description": "Methods that are highly complex are difficult to read and more costly to maintain. If you include too much decisional\nlogic within a single method, you make its behavior hard to understand and more difficult to modify.\n\nCognitive complexity is a measure of how difficult it is for humans to read and understand a method. Code that contains\na break in the control flow is more complex, whereas the use of language shorthands doesn't increase the level of\ncomplexity. Nested control flows can make a method more difficult to understand, with each additional nesting of the\ncontrol flow leading to an increase in cognitive complexity.\n\nInformation about Cognitive complexity can be found in the original paper here:\n<https://www.sonarsource.com/docs/CognitiveComplexity.pdf>\n\nBy default, this rule reports methods with a complexity of 15 or more. Reported methods should be broken down into less\ncomplex components.",
+      "message": "The {0} ''{1}'' has a{2} cognitive complexity of {3}, current threshold is {4}",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_design.html#cognitivecomplexity",
+      "examples": [
+        "public class Foo {\n    // Has a cognitive complexity of 0\n    public void createAccount() {\n        Account account = new Account(Name = 'PMD');\n        insert account;\n    }\n\n    // Has a cognitive complexity of 1\n    public Boolean setPhoneNumberIfNotExisting(Account a, String phone) {\n        if (a.Phone == null) {                          // +1\n            a.Phone = phone;\n            update a;\n            return true;\n        }\n\n        return false;\n    }\n\n    // Has a cognitive complexity of 4\n    public void updateContacts(List<Contact> contacts) {\n        List<Contact> contactsToUpdate = new List<Contact>();\n\n        for (Contact contact : contacts) {                           // +1\n            if (contact.Department == 'Finance') {                   // +2 (nesting = 1)\n                contact.Title = 'Finance Specialist';\n                contactsToUpdate.add(contact);\n            } else if (contact.Department == 'Sales') {              // +1\n                contact.Title = 'Sales Specialist';\n                contactsToUpdate.add(contact);\n            }\n        }\n\n        update contactsToUpdate;\n    }\n}"
+      ],
+      "tags": [
+        "Length and complexity"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "classReportLevel",
+          "description": "Total class cognitive complexity reporting threshold",
+          "type": "integer",
+          "defaultValue": "50",
+          "serialization": "attribute",
+          "constraints": [
+            "Should be positive"
+          ],
+          "min": 1,
+          "max": 2147483647
+        },
+        {
+          "name": "methodReportLevel",
+          "description": "Cognitive complexity reporting threshold",
+          "type": "integer",
+          "defaultValue": "15",
+          "serialization": "attribute",
+          "constraints": [
+            "Should be positive"
+          ],
+          "min": 1,
+          "max": 2147483647
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/design.xml/CyclomaticComplexity",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "design",
+      "categoryName": "Design",
+      "name": "CyclomaticComplexity",
+      "ref": "category/apex/design.xml/CyclomaticComplexity",
+      "description": "The complexity of methods directly affects maintenance costs and readability. Concentrating too much decisional logic\nin a single method makes its behaviour hard to read and change.\n\nCyclomatic complexity assesses the complexity of a method by counting the number of decision points in a method,\nplus one for the method entry. Decision points are places where the control flow jumps to another place in the\nprogram. As such, they include all control flow statements, such as 'if', 'while', 'for', and 'case'.\n\nGenerally, numbers ranging from 1-4 denote low complexity, 5-7 denote moderate complexity, 8-10 denote\nhigh complexity, and 11+ is very high complexity. By default, this rule reports methods with a complexity >= 10.\nAdditionally, classes with many methods of moderate complexity get reported as well once the total of their\nmethods' complexities reaches 40, even if none of the methods was directly reported.\n\nReported methods should be broken down into several smaller methods. Reported classes should probably be broken down\ninto subcomponents.",
+      "message": "The {0} ''{1}'' has a{2} cyclomatic complexity of {3}.",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_design.html#cyclomaticcomplexity",
+      "examples": [
+        "public class Complicated {\n  public void example() { // This method has a cyclomatic complexity of 12\n    int x = 0, y = 1, z = 2, t = 2;\n    boolean a = false, b = true, c = false, d = true;\n    if (a && b || b && d) {\n      if (y == z) {\n        x = 2;\n      } else if (y == t && !d) {\n        x = 2;\n      } else {\n        x = 2;\n      }\n    } else if (c && d) {\n      while (z < y) {\n        x = 2;\n      }\n    } else {\n      for (int n = 0; n < t; n++) {\n        x = 2;\n      }\n    }\n  }\n}"
+      ],
+      "tags": [
+        "Length and complexity"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "classReportLevel",
+          "description": "Total class complexity reporting threshold",
+          "type": "integer",
+          "defaultValue": "40",
+          "serialization": "attribute",
+          "constraints": [
+            "Should be positive"
+          ],
+          "min": 1,
+          "max": 2147483647
+        },
+        {
+          "name": "methodReportLevel",
+          "description": "Cyclomatic complexity reporting threshold",
+          "type": "integer",
+          "defaultValue": "10",
+          "serialization": "attribute",
+          "constraints": [
+            "Should be positive"
+          ],
+          "min": 1,
+          "max": 2147483647
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/design.xml/ExcessiveClassLength",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "design",
+      "categoryName": "Design",
+      "name": "ExcessiveClassLength",
+      "ref": "category/apex/design.xml/ExcessiveClassLength",
+      "description": "Excessive class file lengths are usually indications that the class may be burdened with excessive\nresponsibilities that could be provided by external classes or functions. In breaking these methods\napart the code becomes more manageable and ripe for reuse.\n\n**Deprecated:** This rule is deprecated since PMD 7.19.0 and will be removed with PMD 8.0.0. Use {%rule NcssCount %} to find big classes.",
+      "message": "Avoid really long classes ({0} lines - threshold is {1}).",
+      "priority": 3,
+      "deprecated": true,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_design.html#excessiveclasslength",
+      "examples": [
+        "public class Foo {\n    public void bar1() {\n        // 1000 lines of code\n    }\n    public void bar2() {\n        // 1000 lines of code\n    }\n    public void bar3() {\n        // 1000 lines of code\n    }\n    public void barN() {\n        // 1000 lines of code\n    }\n}"
+      ],
+      "tags": [
+        "Length and complexity"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "minimum",
+          "description": "Threshold at or above which a node is reported",
+          "type": "integer",
+          "defaultValue": "1000",
+          "serialization": "attribute",
+          "constraints": [
+            "Should be positive"
+          ],
+          "min": 1,
+          "max": 2147483647
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/design.xml/ExcessiveParameterList",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "design",
+      "categoryName": "Design",
+      "name": "ExcessiveParameterList",
+      "ref": "category/apex/design.xml/ExcessiveParameterList",
+      "description": "Methods with numerous parameters are a challenge to maintain, especially if most of them share the\nsame datatype. These situations usually denote the need for new objects to wrap the numerous parameters.",
+      "message": "Avoid long parameter lists ({0} parameters - threshold is {1}).",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_design.html#excessiveparameterlist",
+      "examples": [
+        "// too many arguments liable to be mixed up\npublic void addPerson(Integer birthYear, Integer birthMonth, Integer birthDate, Integer height, Integer weight, Integer ssn) {\n    // ...\n}\n// preferred approach\npublic void addPerson(Date birthdate, BodyMeasurements measurements, int ssn) {\n    // ...\n}"
+      ],
+      "tags": [
+        "Length and complexity"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "minimum",
+          "description": "Threshold at or above which a node is reported",
+          "type": "integer",
+          "defaultValue": "4",
+          "serialization": "attribute",
+          "constraints": [
+            "Should be positive"
+          ],
+          "min": 1,
+          "max": 2147483647
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/design.xml/ExcessivePublicCount",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "design",
+      "categoryName": "Design",
+      "name": "ExcessivePublicCount",
+      "ref": "category/apex/design.xml/ExcessivePublicCount",
+      "description": "Classes with large numbers of public methods, attributes, and properties require disproportionate testing efforts\nsince combinatorial side effects grow rapidly and increase risk. Refactoring these classes into\nsmaller ones not only increases testability and reliability but also allows new variations to be\ndeveloped easily.",
+      "message": "The class {0} has {1} public methods, attributes, and properties (limit: {2})",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_design.html#excessivepubliccount",
+      "examples": [
+        "public class Foo {\n    public String value;\n    public Bar something;\n    public Variable var;\n    // [... more more public attributes ...]\n\n    public void doWork() {}\n    public void doMoreWork() {}\n    public void doWorkAgain() {}\n    // [... more more public methods ...]\n\n    public String property1 { get; set; }\n    // [... more more public properties ...]\n}"
+      ],
+      "tags": [
+        "Length and complexity"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "minimum",
+          "description": "Threshold at or above which a node is reported",
+          "type": "integer",
+          "defaultValue": "20",
+          "serialization": "attribute",
+          "constraints": [
+            "Should be positive"
+          ],
+          "min": 1,
+          "max": 2147483647
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/design.xml/NcssConstructorCount",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "design",
+      "categoryName": "Design",
+      "name": "NcssConstructorCount",
+      "ref": "category/apex/design.xml/NcssConstructorCount",
+      "description": "This rule uses the NCSS (Non-Commenting Source Statements) algorithm to determine the number of lines\nof code for a given constructor. NCSS ignores comments, and counts actual statements. Using this algorithm,\nlines of code that are split are counted as one.\n\n**Deprecated:** This rule is deprecated since PMD 7.19.0 and will be removed with PMD 8.0.0. Use {% rule NcssCount %} instead.",
+      "message": "The constructor has an NCSS line count of {0}; current threshold is {1}.",
+      "priority": 3,
+      "deprecated": true,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_design.html#ncssconstructorcount",
+      "examples": [
+        "public class Foo extends Bar {\n    //this constructor only has 1 NCSS lines\n    public Foo() {\n        super();\n\n\n\n\n        super.foo();\n}\n}"
+      ],
+      "tags": [
+        "Length and complexity"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "minimum",
+          "description": "Threshold at or above which a node is reported",
+          "type": "integer",
+          "defaultValue": "20",
+          "serialization": "attribute",
+          "constraints": [
+            "Should be positive"
+          ],
+          "min": 1,
+          "max": 2147483647
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/design.xml/NcssCount",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "design",
+      "categoryName": "Design",
+      "name": "NcssCount",
+      "ref": "category/apex/design.xml/NcssCount",
+      "description": "This rule uses the NCSS (Non-Commenting Source Statements) metric to determine the number of lines\n            of code in a class, method or constructor. NCSS ignores comments, blank lines, and only counts actual\n            statements. For more details on the calculation, see the documentation\n            {% jdoc apex::lang.apex.metrics.ApexMetrics#NCSS %}.",
+      "message": "The {0} ''{1}'' has a NCSS line count of {2} (limit: {3}).",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_design.html#ncsscount",
+      "examples": [
+        "class Foo {                         // +1, total Ncss = 12\n\n  public void bigMethod()           // +1\n  {\n    int x = 0, y = 2;               // +1\n    boolean a = false, b = true;    // +1\n\n    if (a || b) {                   // +1\n      try {                         // +1\n        do {                        // +1\n          x += 2;                   // +1\n        } while (x < 12);\n\n        System.exit(0);             // +1\n      } catch (IOException ioe) {   // +1\n        throw new PatheticFailException(ioe); // +1\n      }\n    } else {\n      System.out.println('false');  // +1\n    }\n  }\n}"
+      ],
+      "tags": [
+        "Length and complexity"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "methodReportLevel",
+          "description": "NCSS reporting threshold for methods",
+          "type": "integer",
+          "defaultValue": "40",
+          "serialization": "attribute",
+          "constraints": [
+            "Should be positive"
+          ],
+          "min": 1,
+          "max": 2147483647
+        },
+        {
+          "name": "classReportLevel",
+          "description": "NCSS reporting threshold for classes",
+          "type": "integer",
+          "defaultValue": "500",
+          "serialization": "attribute",
+          "constraints": [
+            "Should be positive"
+          ],
+          "min": 1,
+          "max": 2147483647
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/design.xml/NcssMethodCount",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "design",
+      "categoryName": "Design",
+      "name": "NcssMethodCount",
+      "ref": "category/apex/design.xml/NcssMethodCount",
+      "description": "This rule uses the NCSS (Non-Commenting Source Statements) algorithm to determine the number of lines\nof code for a given method. NCSS ignores comments, and counts actual statements. Using this algorithm,\nlines of code that are split are counted as one.\n\n**Deprecated:** This rule is deprecated since PMD 7.19.0 and will be removed with PMD 8.0.0. Use {% rule NcssCount %} instead.",
+      "message": "The method ''{0}()'' has an NCSS line count of {1} (limit: {2})",
+      "priority": 3,
+      "deprecated": true,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_design.html#ncssmethodcount",
+      "examples": [
+        "public class Foo extends Bar {\n    //this method only has 1 NCSS lines\n    public Integer method() {\n        super.method();\n\n\n\n        return 1;\n    }\n}"
+      ],
+      "tags": [
+        "Length and complexity"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "minimum",
+          "description": "Threshold at or above which a node is reported",
+          "type": "integer",
+          "defaultValue": "40",
+          "serialization": "attribute",
+          "constraints": [
+            "Should be positive"
+          ],
+          "min": 1,
+          "max": 2147483647
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/design.xml/NcssTypeCount",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "design",
+      "categoryName": "Design",
+      "name": "NcssTypeCount",
+      "ref": "category/apex/design.xml/NcssTypeCount",
+      "description": "This rule uses the NCSS (Non-Commenting Source Statements) algorithm to determine the number of lines\nof code for a given type. NCSS ignores comments, and counts actual statements. Using this algorithm,\nlines of code that are split are counted as one.\n\n**Deprecated:** This rule is deprecated since PMD 7.19.0 and will be removed with PMD 8.0.0. Use {% rule NcssCount %} instead.",
+      "message": "The type has an NCSS line count of {0}; current threshold is {1}.",
+      "priority": 3,
+      "deprecated": true,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_design.html#ncsstypecount",
+      "examples": [
+        "//this class only has 6 NCSS lines\npublic class Foo extends Bar {\n    public Foo() {\n        super();\n\n\n\n\n\n        super.foo();\n    }\n}"
+      ],
+      "tags": [
+        "Length and complexity"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "minimum",
+          "description": "Threshold at or above which a node is reported",
+          "type": "integer",
+          "defaultValue": "500",
+          "serialization": "attribute",
+          "constraints": [
+            "Should be positive"
+          ],
+          "min": 1,
+          "max": 2147483647
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/design.xml/StdCyclomaticComplexity",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "design",
+      "categoryName": "Design",
+      "name": "StdCyclomaticComplexity",
+      "ref": "category/apex/design.xml/StdCyclomaticComplexity",
+      "description": "Complexity directly affects maintenance costs is determined by the number of decision points in a method\nplus one for the method entry.  The decision points include 'if', 'while', 'for', and 'case labels' calls.\nGenerally, numbers ranging from 1-4 denote low complexity, 5-7 denote moderate complexity, 8-10 denote\nhigh complexity, and 11+ is very high complexity.",
+      "message": "The {0} ''{1}'' has a Standard Cyclomatic Complexity of {2}.",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_design.html#stdcyclomaticcomplexity",
+      "examples": [
+        "// This has a Cyclomatic Complexity = 12\npublic class Foo {\n1   public void example() {\n2   if (a == b || (c == d && e == f)) {\n3       if (a1 == b1) {\n            fiddle();\n4       } else if a2 == b2) {\n            fiddle();\n        }  else {\n            fiddle();\n        }\n5   } else if (c == d) {\n6       while (c == d) {\n            fiddle();\n        }\n7   } else if (e == f) {\n8       for (int n = 0; n < h; n++) {\n            fiddle();\n        }\n    } else {\n        switch (z) {\n9           case 1:\n                fiddle();\n                break;\n10          case 2:\n                fiddle();\n                break;\n11          case 3:\n                fiddle();\n                break;\n12          default:\n                fiddle();\n                break;\n        }\n    }\n}"
+      ],
+      "tags": [
+        "Length and complexity"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "reportLevel",
+          "description": "Cyclomatic Complexity reporting threshold",
+          "type": "integer",
+          "defaultValue": "10",
+          "serialization": "attribute",
+          "constraints": [
+            "Should be between 1 and 30"
+          ],
+          "max": 30,
+          "min": 1
+        },
+        {
+          "name": "showClassesComplexity",
+          "description": "Add class average violations to the report",
+          "type": "boolean",
+          "defaultValue": "true",
+          "serialization": "attribute"
+        },
+        {
+          "name": "showMethodsComplexity",
+          "description": "Add method average violations to the report",
+          "type": "boolean",
+          "defaultValue": "true",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/design.xml/TooManyFields",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "design",
+      "categoryName": "Design",
+      "name": "TooManyFields",
+      "ref": "category/apex/design.xml/TooManyFields",
+      "description": "Classes that have too many fields can become unwieldy and could be redesigned to have fewer fields,\npossibly through grouping related fields in new objects.  For example, a class with individual\ncity/state/zip fields could park them within a single Address field.",
+      "message": "Too many fields",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_design.html#toomanyfields",
+      "examples": [
+        "public class Person {\n    // too many separate fields\n    Integer birthYear;\n    Integer birthMonth;\n    Integer birthDate;\n    Double height;\n    Double weight;\n}\n\npublic class Person {\n    // this is more manageable\n    Date birthDate;\n    BodyMeasurements measurements;\n}"
+      ],
+      "tags": [
+        "Length and complexity"
+      ],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "maxfields",
+          "description": "Max allowable fields",
+          "type": "integer",
+          "defaultValue": "15",
+          "serialization": "attribute",
+          "constraints": [
+            "Should be positive"
+          ],
+          "min": 1,
+          "max": 2147483647
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/design.xml/UnusedMethod",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "design",
+      "categoryName": "Design",
+      "name": "UnusedMethod",
+      "ref": "category/apex/design.xml/UnusedMethod",
+      "description": "Avoid having unused methods since they make understanding and maintaining code harder.\n\nThis rule finds not only unused private methods, but public methods as well, as long as\nthe class itself is not entirely unused. A class is considered used, if it contains at\nleast one other method/variable declaration that is used, as shown in the\n[test project file Foo.cls](https://github.com/pmd/pmd/blob/469b2a67ae375bde52bb33ccd4fb69e3c2993948/pmd-apex/src/test/resources/net/sourceforge/pmd/lang/apex/rule/design/UnusedMethod/project1/src/Foo.cls#L6-L8).\n\n[Apex Language Server](https://github.com/apex-dev-tools/apex-ls) is used to make this possible and this needs\nadditional configuration. The environment variable `PMD_APEX_ROOT_DIRECTORY` needs to be set prior to executing\nPMD. With this variable the root directory of the Salesforce metadata, where `sfdx-project.json` resides, is\nspecified. Apex Language Server can then load all the classes in the project and figure out, whether a method is used or not.\n\nFor an accurate analysis it is important that the `PMD_APEX_ROOT_DIRECTORY` contains a complete set of metadata that\nmay be referenced from the Apex source code, such as Custom Objects, Visualforce Pages, Flows and Labels. The\n`PMD_APEX_ROOT_DIRECTORY` directory must contain a `sfdx-project.json`, but metadata may be either in the\n[SFDX Source format](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_source_file_format.htm)\nor the older MDAPI format. The `packageDirectories` entries in `sfdx-project.json` are used to determine which\ndirectories to search for metadata, if a `.forceignore` file is present it will be respected.\n\nIf the Apex code references external packages via namespace(s) you should declare these in your `sfdx-project.json`\nfile using the 'plugins' syntax shown in the example below to avoid errors. Here's an example of a\nwell-formed `sfdx-project.json`:\n```json\n{\n    \"packageDirectories\": [\n      {\n        \"path\": \"src\",\n        \"default\": true\n      }\n    ],\n    \"namespace\": \"my_namespace\",\n    \"sfdcLoginUrl\": \"https://login.salesforce.com\",\n    \"sourceApiVersion\": \"52.0\",\n    \"plugins\": {\n        \"dependencies\": [\n            {\"namespace\": \"aa\"}\n        ]\n    }\n}\n```",
+      "message": "Unused methods make understanding code harder",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_design.html#unusedmethod",
+      "examples": [
+        "public class Triangle {\n    private Double side1;\n    private Double side2;\n    private Double side3;\n\n    public Triangle(Double side1, Double side2, Double side3) {\n        this.side1 = side1;\n        this.side2 = side2;\n        this.side3 = side3;\n    }\n\n    // Method is not invoked so can be removed\n    public Double area() {\n        return (side1 + side2 + side3)/2;\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/documentation.xml/ApexDoc",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "documentation",
+      "categoryName": "Documentation",
+      "name": "ApexDoc",
+      "ref": "category/apex/documentation.xml/ApexDoc",
+      "description": "This rule validates that:\n\n*   ApexDoc comments are present for classes, methods, and properties that are public or global, excluding\n    overrides and test classes (as well as the contents of test classes).\n*   ApexDoc comments are present for classes, methods, and properties that are protected or private, depending\n    on the properties `reportPrivate` and `reportProtected`.\n*   ApexDoc comments should contain a main description depending on the property `reportMissingDescription`.\n*   ApexDoc comments on non-void, non-constructor methods should contain @return.\n*   ApexDoc comments on void or constructor methods should not contain @return.\n*   ApexDoc comments on methods with parameters should contain @param for each parameter, in the same\n    order as the method signature.\n*   ApexDoc comments are present on properties is only validated, if the property `reportProperty` is enabled.\n    By setting `reportProperty` to false, you can ignore missing comments on properties.\n\nMethod overrides and tests are both exempted from having ApexDoc.",
+      "message": "ApexDoc comment is missing or incorrect",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_documentation.html#apexdoc",
+      "examples": [
+        "/**\n * Hello World\n */\npublic class HelloWorld {\n    /**\n     * Bar\n     * @return Bar\n     */\n    public Object bar() { return null; }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "reportPrivate",
+          "description": "Report private classes, methods and properties",
+          "type": "boolean",
+          "defaultValue": "false",
+          "serialization": "attribute"
+        },
+        {
+          "name": "reportProtected",
+          "description": "Report protected classes, methods and properties",
+          "type": "boolean",
+          "defaultValue": "false",
+          "serialization": "attribute"
+        },
+        {
+          "name": "reportMissingDescription",
+          "description": "Report missing main description",
+          "type": "boolean",
+          "defaultValue": "true",
+          "serialization": "attribute"
+        },
+        {
+          "name": "reportProperty",
+          "description": "Report properties without comments",
+          "type": "boolean",
+          "defaultValue": "true",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/errorprone.xml/ApexCSRF",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "errorprone",
+      "categoryName": "Error Prone",
+      "name": "ApexCSRF",
+      "ref": "category/apex/errorprone.xml/ApexCSRF",
+      "description": "Having DML operations in Apex class constructor or initializers can have unexpected side effects:\n      By just accessing a page, the DML statements would be executed and the database would be modified.\n      Just querying the database is permitted.\n      \n      In addition to constructors and initializers, any method called `init` is checked as well.\n      \n      Salesforce Apex already protects against this scenario and raises a runtime exception.\n      \n      Note: This rule has been moved from category \"Security\" to \"Error Prone\" with PMD 6.21.0, since\n      using DML in constructors is not a security problem, but crashes the application.",
+      "message": "Avoid making DML operations in Apex class constructor or initializers",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_errorprone.html#apexcsrf",
+      "examples": [
+        "public class Foo {\n    // initializer\n    {\n        insert data;\n    }\n\n    // static initializer\n    static {\n        insert data;\n    }\n\n    // constructor\n    public Foo() {\n        insert data;\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/errorprone.xml/AvoidDirectAccessTriggerMap",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "errorprone",
+      "categoryName": "Error Prone",
+      "name": "AvoidDirectAccessTriggerMap",
+      "ref": "category/apex/errorprone.xml/AvoidDirectAccessTriggerMap",
+      "description": "Avoid directly accessing Trigger.old and Trigger.new as it can lead to a bug. Triggers should be bulkified and iterate through the map to handle the actions for each item separately.",
+      "message": "Avoid directly accessing Trigger.old and Trigger.new",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_errorprone.html#avoiddirectaccesstriggermap",
+      "examples": [
+        "trigger AccountTrigger on Account (before insert, before update) {\n   Account a = Trigger.new[0]; //Bad: Accessing the trigger array directly is not recommended.\n\n   for ( Account a : Trigger.new ) {\n        //Good: Iterate through the trigger.new array instead.\n   }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//ArrayLoadExpression[TriggerVariableExpression and LiteralExpression]",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/errorprone.xml/AvoidHardcodingId",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "errorprone",
+      "categoryName": "Error Prone",
+      "name": "AvoidHardcodingId",
+      "ref": "category/apex/errorprone.xml/AvoidHardcodingId",
+      "description": "When deploying Apex code between sandbox and production environments, or installing Force.com AppExchange packages,\n      it is essential to avoid hardcoding IDs in the Apex code. By doing so, if the record IDs change between environments,\n      the logic can dynamically identify the proper data to operate against and not fail.",
+      "message": "Hardcoding Id's is bound to break when changing environments.",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_errorprone.html#avoidhardcodingid",
+      "examples": [
+        "public without sharing class Foo {\n    void foo() {\n        //Error - hardcoded the record type id\n        if (a.RecordTypeId == '012500000009WAr') {\n            //do some logic here.....\n        } else if (a.RecordTypeId == '0123000000095Km') {\n            //do some logic here for a different record type...\n        }\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/errorprone.xml/AvoidInterfaceAsMapKey",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "errorprone",
+      "categoryName": "Error Prone",
+      "name": "AvoidInterfaceAsMapKey",
+      "ref": "category/apex/errorprone.xml/AvoidInterfaceAsMapKey",
+      "description": "In Apex, when a `Map` uses an interface as key and an abstract class implements that interface\nand defines `equals`/`hashCode`, methods like `containsKey` do not dispatch to the correct implementation.\nThis results in potentially duplicated map entries or not being able to get entries by key.\n\nThis rule reports `Map` declarations (fields, variables, parameters) whose key type is an interface that\nhas at least one abstract implementing class defining `equals` or `hashCode`.\n\n[Apex Language Server](https://github.com/apex-dev-tools/apex-ls) is used to make this possible and this needs\nadditional configuration. The environment variable `PMD_APEX_ROOT_DIRECTORY` needs to be set prior to executing\nPMD. With this variable the root directory of the Salesforce metadata, where `sfdx-project.json` resides, is\nspecified. Apex Language Server can then load all the types in the project and figure out the type hierarchy.",
+      "message": "Avoid using an interface as Map key when an abstract implementing class defines equals or hashCode",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_errorprone.html#avoidinterfaceasmapkey",
+      "examples": [
+        "public class Outer {\n    public interface IKey {\n        Boolean equals(Object obj);\n        Integer hashCode();\n    }\n    public abstract class AbstractKey implements IKey {\n        protected abstract String getKeyValue();\n        public Boolean equals(Object obj) {\n            if (obj instanceof AbstractKey) {\n                return ((AbstractKey) obj).getKeyValue() == this.getKeyValue();\n            }\n            return false;\n        }\n        public Integer hashCode() {\n            String v = getKeyValue();\n            return v != null ? System.hashCode(v) : 0;\n        }\n    }\n    public class StringKey extends AbstractKey {\n        private String value;\n        public StringKey(String value) {\n            this.value = value;\n        }\n        protected override String getKeyValue() {\n            return value;\n        }\n    }\n\n    public void method() {\n        Map<IKey, String> m = new Map<IKey, String>(); // violation: IKey has abstract implementor with equals/hashCode\n\n        m.put(new StringKey('hello'), 'value');\n        Boolean exists = m.containsKey(new StringKey('hello')); // might return false\n        m.put(new StringKey('hello'), 'other value'); // might add a second entry instead of replacing the existing one\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/errorprone.xml/AvoidNonExistentAnnotations",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "errorprone",
+      "categoryName": "Error Prone",
+      "name": "AvoidNonExistentAnnotations",
+      "ref": "category/apex/errorprone.xml/AvoidNonExistentAnnotations",
+      "description": "Apex supported non existent annotations for legacy reasons.\n      In the future, use of such non-existent annotations could result in broken apex code that will not compile.\n      This will prevent users of garbage annotations from being able to use legitimate annotations added to Apex in the future.\n      A full list of supported annotations can be found at https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_annotation.htm",
+      "message": "Use of non existent annotations will lead to broken Apex code which will not compile in the future.",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_errorprone.html#avoidnonexistentannotations",
+      "examples": [
+        "@NonExistentAnnotation public class ClassWithNonexistentAnnotation {\n    @NonExistentAnnotation public void methodWithNonExistentAnnotation() {\n        // ...\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/errorprone.xml/AvoidStatefulDatabaseResult",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "errorprone",
+      "categoryName": "Error Prone",
+      "name": "AvoidStatefulDatabaseResult",
+      "ref": "category/apex/errorprone.xml/AvoidStatefulDatabaseResult",
+      "description": "Using instance variables of the following types (or collections of these types) within a stateful batch class can cause serialization errors between batch iterations:\n\n      - `Database.DeleteResult`\n      - `Database.EmptyRecycleBinResult`\n      - `Database.MergeResult`\n      - `Database.SaveResult`\n      - `Database.UndeleteResult`\n      - `Database.UpsertResult`\n\n      This error occurs inconsistently and asynchronously with an obscure error message - making it particularly challenging to troubleshoot.\n      See [this issue](https://issues.salesforce.com/issue/a028c00000qPwlqAAC/stateful-batch-job-that-stores-databasesaveresult-failed-after-validation-errors-throws-error-during-deserialization) for more details.\n\n      These errors can be avoided by marking the variable as static, transient, or using a different\n      data type that is safe to serialize.",
+      "message": "Using stateful `Database.[x]Result` instance variables can cause serialization errors between successive batch iterations.",
+      "priority": 2,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_errorprone.html#avoidstatefuldatabaseresult",
+      "examples": [
+        "// Violating\npublic class Example implements Database.Batchable<SObject>, Database.Stateful {\n  List<Database.SaveResult> results = new List<Database.SaveResult>(); // This can cause failures\n\n  public Database.Querylocator start(Database.BatchableContext context) {\n    return Database.getQueryLocator('SELECT Id FROM Account');\n  }\n\n  public void execute(Database.BatchableContext context, List<SObject> scope) {\n    Database.SaveResult[] saveResults = Database.update(scope, false);\n    results.addAll(saveResults);\n  }\n\n  public void finish(database.BatchableContext context) {\n  }\n}\n\n// Compliant\npublic class Example implements Database.Batchable<SObject>, Database.Stateful {\n  List<StatefulResult> results = new List<StatefulResult>(); // Use a different custom type to persist state\n\n  public Database.Querylocator start(Database.BatchableContext context) {\n    return Database.getQueryLocator('SELECT Id FROM Account');\n  }\n\n  public void execute(Database.BatchableContext context, List<SObject> scope) {\n    Database.SaveResult[] saveResults = Database.update(scope, false);\n    for (Database.SaveResult result : saveResults) {\n      results.add(new StatefulResult(result));\n    }\n  }\n\n  public void finish(database.BatchableContext context) {\n  }\n\n}\n\npublic class StatefulResult {\n  private Boolean isSuccess;\n  private Id id;\n  private Database.Error[] errors;\n\n  public StatefulResult(Database.SaveResult result) {\n    isSuccess = result.isSuccess();\n    id = result.getId();\n    errors = result.getErrors();\n  }\n\n  public Boolean isSuccess() {\n    return isSuccess;\n  }\n\n  public Id getId() {\n    return id;\n  }\n\n  public Database.Error[] getErrors() {\n    return errors;\n  }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/errorprone.xml/EmptyCatchBlock",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "errorprone",
+      "categoryName": "Error Prone",
+      "name": "EmptyCatchBlock",
+      "ref": "category/apex/errorprone.xml/EmptyCatchBlock",
+      "description": "Empty Catch Block finds instances where an exception is caught, but nothing is done.\n      In most circumstances, this swallows an exception which should either be acted on\n      or reported.",
+      "message": "Avoid empty catch blocks",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_errorprone.html#emptycatchblock",
+      "examples": [
+        "public void doSomething() {\n    ...\n    try {\n        insert accounts;\n    } catch (DmlException dmle) {\n        // not good\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//CatchBlockStatement[./BlockStatement[count(*) = 0] and\n    not(matches(@VariableName, $allowExceptionNameRegex)) and\n    ($allowCommentedBlocks = false() or @ContainsComment = false())]",
+          "serialization": "attribute"
+        },
+        {
+          "name": "allowCommentedBlocks",
+          "description": "Empty blocks containing comments will be skipped",
+          "type": "boolean",
+          "defaultValue": "false",
+          "serialization": "attribute"
+        },
+        {
+          "name": "allowExceptionNameRegex",
+          "description": "Empty blocks catching exceptions with names matching this regular expression will be skipped",
+          "type": "regex",
+          "defaultValue": "^(ignored|expected)$",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/errorprone.xml/EmptyIfStmt",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "errorprone",
+      "categoryName": "Error Prone",
+      "name": "EmptyIfStmt",
+      "ref": "category/apex/errorprone.xml/EmptyIfStmt",
+      "description": "Empty If Statement finds instances where a condition is checked but nothing is done about it.",
+      "message": "Avoid empty 'if' statements",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_errorprone.html#emptyifstmt",
+      "examples": [
+        "public class Foo {\n    public void bar(Integer x) {\n        if (x == 0) {\n            // empty!\n        }\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//IfBlockStatement\n          [BlockStatement[count(*) = 0]]",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/errorprone.xml/EmptyStatementBlock",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "errorprone",
+      "categoryName": "Error Prone",
+      "name": "EmptyStatementBlock",
+      "ref": "category/apex/errorprone.xml/EmptyStatementBlock",
+      "description": "Empty block statements serve no purpose and should be removed.",
+      "message": "Avoid empty block statements.",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_errorprone.html#emptystatementblock",
+      "examples": [
+        "public class Foo {\n\n   private Integer _bar;\n\n   public void setBar(Integer bar) {\n        // empty\n   }\n\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//Method[$reportEmptyPrivateNoArgConstructor = true()\n    or (@Constructor != true()\n    or ./ModifierNode[@Private != true()]\n    or ./Parameter[count(*) > 0])]/ModifierNode[@Abstract != true()\n        and ($reportEmptyVirtualMethod = true() or @Virtual != true())\n        and ../BlockStatement[count(*) = 0]\n    ]\n| //Method/BlockStatement//BlockStatement\n    [not(parent::CatchBlockStatement)]\n    [count(*) = 0]\n    [@RealLoc = true()]",
+          "serialization": "attribute"
+        },
+        {
+          "name": "reportEmptyPrivateNoArgConstructor",
+          "description": "If false, empty private no-arg constructors are not flagged. This supports a common idiom used by singleton pattern implementations, utility classes, etc.",
+          "type": "boolean",
+          "defaultValue": "true",
+          "serialization": "attribute"
+        },
+        {
+          "name": "reportEmptyVirtualMethod",
+          "description": "If false, empty virtual methods are not flagged. This supports abstract base classes with default no-op implementations.",
+          "type": "boolean",
+          "defaultValue": "true",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/errorprone.xml/EmptyTryOrFinallyBlock",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "errorprone",
+      "categoryName": "Error Prone",
+      "name": "EmptyTryOrFinallyBlock",
+      "ref": "category/apex/errorprone.xml/EmptyTryOrFinallyBlock",
+      "description": "Avoid empty try or finally blocks - what's the point?",
+      "message": "Avoid empty try or finally blocks",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_errorprone.html#emptytryorfinallyblock",
+      "examples": [
+        "public class Foo {\n    public void bar() {\n        try {\n          // empty !\n        } catch (Exception e) {\n            e.printStackTrace();\n        }\n    }\n}\n\npublic class Foo {\n    public void bar() {\n        try {\n            Integer x=2;\n        } finally {\n            // empty!\n        }\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//TryCatchFinallyBlockStatement[./BlockStatement[count(*) = 0]]",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/errorprone.xml/EmptyWhileStmt",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "errorprone",
+      "categoryName": "Error Prone",
+      "name": "EmptyWhileStmt",
+      "ref": "category/apex/errorprone.xml/EmptyWhileStmt",
+      "description": "Empty While Statement finds all instances where a while statement does nothing.\n      If it is a timing loop, then you should use Thread.sleep() for it; if it is\n      a while loop that does a lot in the exit expression, rewrite it to make it clearer.",
+      "message": "Avoid empty 'while' statements",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_errorprone.html#emptywhilestmt",
+      "examples": [
+        "public void bar(Integer a, Integer b) {\n  while (a == b) {\n    // empty!\n  }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//WhileLoopStatement[./BlockStatement[count(*) = 0]]",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/errorprone.xml/InaccessibleAuraEnabledGetter",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "errorprone",
+      "categoryName": "Error Prone",
+      "name": "InaccessibleAuraEnabledGetter",
+      "ref": "category/apex/errorprone.xml/InaccessibleAuraEnabledGetter",
+      "description": "In the Summer '21 release, a mandatory security update enforces access modifiers on Apex properties in\n      Lightning component markup. The update prevents access to private or protected Apex getters from Aura\n      and Lightning Web Components.",
+      "message": "AuraEnabled getter must be public or global if is referenced in Lightning components",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_errorprone.html#inaccessibleauraenabledgetter",
+      "examples": [
+        "public class Foo {\n    @AuraEnabled\n    public Integer counter { private get; set; } // Violating - Private getter is inaccessible to Lightning components\n\n    @AuraEnabled\n    public static Foo bar()\n    {\n        Foo foo = new Foo();\n        foo.counter = 2; \n        return foo;\n    }\n}",
+        "public class Foo {\n    @AuraEnabled\n    public Integer counter { protected get; set; } // Violating - Protected getter is inaccessible to Lightning components\n\n    @AuraEnabled\n    public static Foo bar()\n    {\n        Foo foo = new Foo();\n        foo.counter = 2; \n        return foo;\n    }\n}",
+        "public class Foo {\n    @AuraEnabled\n    public Integer counter { get; set; } // Compliant - Public getter is accessible to Lightning components\n\n    @AuraEnabled\n    public static Foo bar()\n    {\n        Foo foo = new Foo();\n        foo.counter = 2; \n        return foo;\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/errorprone.xml/MethodWithSameNameAsEnclosingClass",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "errorprone",
+      "categoryName": "Error Prone",
+      "name": "MethodWithSameNameAsEnclosingClass",
+      "ref": "category/apex/errorprone.xml/MethodWithSameNameAsEnclosingClass",
+      "description": "Non-constructor methods should not have the same name as the enclosing class.",
+      "message": "Classes should not have non-constructor methods with the same name as the class",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_errorprone.html#methodwithsamenameasenclosingclass",
+      "examples": [
+        "public class MyClass {\n    // this is OK because it is a constructor\n    public MyClass() {}\n    // this is bad because it is a method\n    public void MyClass() {}\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/errorprone.xml/OverrideBothEqualsAndHashcode",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "errorprone",
+      "categoryName": "Error Prone",
+      "name": "OverrideBothEqualsAndHashcode",
+      "ref": "category/apex/errorprone.xml/OverrideBothEqualsAndHashcode",
+      "description": "Override both `public Boolean equals(Object obj)`, and `public Integer hashCode()`, or override neither.\n      Even if you are inheriting a hashCode() from a parent class, consider implementing hashCode and explicitly\n      delegating to your superclass.\n      \n      This is especially important when [Using Custom Types in Map Keys and Sets](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/langCon_apex_collections_maps_keys_userdefined.htm).",
+      "message": "Ensure you override both equals() and hashCode()",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_errorprone.html#overridebothequalsandhashcode",
+      "examples": [
+        "public class Bar {        // poor, missing a hashCode() method\n    public Boolean equals(Object o) {\n      // do some comparison\n    }\n}\npublic class Baz {        // poor, missing an equals() method\n    public Integer hashCode() {\n      // return some hash value\n    }\n}\npublic class Foo {        // perfect, both methods provided\n    public Boolean equals(Object other) {\n      // do some comparison\n    }\n    public Integer hashCode() {\n      // return some hash value\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/errorprone.xml/TestMethodsMustBeInTestClasses",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "errorprone",
+      "categoryName": "Error Prone",
+      "name": "TestMethodsMustBeInTestClasses",
+      "ref": "category/apex/errorprone.xml/TestMethodsMustBeInTestClasses",
+      "description": "Test methods marked as a testMethod or annotated with @IsTest,\n      but not residing in a test class should be moved to a proper\n      class or have the @IsTest annotation added to the class.\n      \n      Support for tests inside functional classes was removed in Spring-13 (API Version 27.0),\n      making classes that violate this rule fail compile-time. This rule is mostly usable when\n      dealing with legacy code.",
+      "message": "Test methods must be in test classes",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_errorprone.html#testmethodsmustbeintestclasses",
+      "examples": [
+        "// Violating\nprivate class TestClass {\n  @IsTest static void myTest() {\n    // Code here\n  }\n}\n\nprivate class TestClass {\n  static testMethod void myTest() {\n    // Code here\n  }\n}\n\n// Compliant\n@IsTest\nprivate class TestClass {\n  @IsTest static void myTest() {\n    // Code here\n  }\n}\n\n@IsTest\nprivate class TestClass {\n  static testMethod void myTest() {\n    // Code here\n  }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//UserClass[\n      not(./ModifierNode/Annotation[lower-case(@Name) = 'istest']) and\n      (\n        (./Method/ModifierNode/Annotation[lower-case(@Name) = 'istest']) or\n        (./Method/ModifierNode[@Test = true()])\n      )\n    ]",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/errorprone.xml/TypeShadowsBuiltInNamespace",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "errorprone",
+      "categoryName": "Error Prone",
+      "name": "TypeShadowsBuiltInNamespace",
+      "ref": "category/apex/errorprone.xml/TypeShadowsBuiltInNamespace",
+      "description": "This rule finds Apex classes, enums, and interfaces that have the same name as a class, enum, or interface in the `System`\n            or `Schema` namespace.\n            Shadowing these namespaces in this way can lead to confusion and unexpected behavior.\n            Code that intends to reference a `System` or `Schema` class, enum, or interface may inadvertently reference the locally defined type instead.\n            This can result in ambiguous code and unexpected runtime behavior.\n            It is best to avoid naming your types the same as those in the `System` or `Schema` namespace to prevent these issues.\n\n            Note that the list of classes, enums, and interfaces in the `System` and `Schema` namespaces are determined through\n            [io.github.apex-dev-tools:standard-types](https://github.com/apex-dev-tools/standard-types). It is based on the contents of\n            Salesforce's [Apex Reference Guide / System Namespace](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_namespace_System.htm)\n            and [Apex Reference Guide / Schema Namespace](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_namespace_Schema.htm).\n            As Salesforce introduces new types into the `System` and `Schema` namespaces, the rule might not always recognize\n            the new types and produce false-negatives und the standard types are updated.",
+      "message": "This name causes a collision with a class, enum, or interface used in the `{0}` namespace. Please choose a different name.",
+      "priority": 1,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_errorprone.html#typeshadowsbuiltinnamespace",
+      "examples": [
+        "// Violation: Causes a collision with the `System.Database` class.\npublic class Database {\n    public static String query() {\n        return 'Hello World';\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/performance.xml/AvoidDebugStatements",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "performance",
+      "categoryName": "Performance",
+      "name": "AvoidDebugStatements",
+      "ref": "category/apex/performance.xml/AvoidDebugStatements",
+      "description": "Debug statements contribute to longer transactions and consume Apex CPU time even when debug logs are not being captured.\n\nWhen possible make use of other debugging techniques such as the Apex Replay Debugger and Checkpoints that could cover *most* use cases.\n\nFor other valid use cases that the statement is in fact valid make use of the `@SuppressWarnings` annotation or the `//NOPMD` comment.",
+      "message": "Avoid debug statements since they impact on performance",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_performance.html#avoiddebugstatements",
+      "examples": [
+        "public class Foo {\n    public void bar() {\n        Account acc = [SELECT Name, Owner.Name FROM Account LIMIT 1];\n        System.debug(accs); // will get reported\n    }\n\n    @SuppressWarnings('PMD.AvoidDebugStatements')\n    public void baz() {\n        try {\n            Account myAccount = bar();\n        } catch (Exception e) {\n            System.debug(LoggingLevel.ERROR, e.getMessage()); // good to go\n        }\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//MethodCallExpression[lower-case(@FullMethodName)='system.debug']",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/performance.xml/AvoidNonRestrictiveQueries",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "performance",
+      "categoryName": "Performance",
+      "name": "AvoidNonRestrictiveQueries",
+      "ref": "category/apex/performance.xml/AvoidNonRestrictiveQueries",
+      "description": "When working with very large amounts of data, unfiltered SOQL or SOSL queries can quickly cause\n            [governor limit](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm)\n            exceptions.",
+      "message": "Avoid {0} queries without a where or limit statement",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_performance.html#avoidnonrestrictivequeries",
+      "examples": [
+        "public class Something {\n    public static void main( String[] as ) {\n        Account[] accs1 = [ select id from account ];  // Bad\n        Account[] accs2 = [ select id from account limit 10 ];  // better\n\n        List<List<SObject>> searchList = [FIND 'map*' IN ALL FIELDS RETURNING Account (Id, Name), Contact, Opportunity, Lead]; // bad\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/performance.xml/EagerlyLoadedDescribeSObjectResult",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "performance",
+      "categoryName": "Performance",
+      "name": "EagerlyLoadedDescribeSObjectResult",
+      "ref": "category/apex/performance.xml/EagerlyLoadedDescribeSObjectResult",
+      "description": "This rule finds `DescribeSObjectResult`s which could have been loaded eagerly via `SObjectType.getDescribe()`.\n\nWhen using `SObjectType.getDescribe()` or `Schema.describeSObjects()` without supplying a `SObjectDescribeOptions`,\nimplicitly it will be using `SObjectDescribeOptions.DEFAULT` and then all\nchild relationships will be loaded eagerly regardless whether this information is needed or not.\nThis has a potential negative performance impact. Instead [`SObjectType.getDescribe(options)`](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_class_Schema_SObjectType.htm#unique_346834793)\nor [`Schema.describeSObjects(SObjectTypes, options)`](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_schema.htm#apex_System_Schema_describeSObjects)\nshould be used and a `SObjectDescribeOptions` should be supplied. By using\n`SObjectDescribeOptions.DEFERRED` the describe attributes will be lazily initialized at first use.\n\nLazy loading `DescribeSObjectResult` on picklist fields is not always recommended. The lazy loaded\ndescribe objects might not be 100% accurate. It might be safer to explicitly use\n`SObjectDescribeOptions.FULL` in such a case. The same applies when you need the same `DescribeSObjectResult`\nto be consistent across different contexts and API versions.\n\nProperties:\n\n* `noDefault`: The behavior of `SObjectDescribeOptions.DEFAULT` changes from API Version 43 to 44:\n    With API Version 43, the attributes are loaded eagerly. With API Version 44, they are loaded lazily.\n    Simply using `SObjectDescribeOptions.DEFAULT` doesn't automatically make use of lazy loading.\n    (unless \"Use Improved Schema Caching\" critical update is applied, `SObjectDescribeOptions.DEFAULT` does fallback\n    to lazy loading)\n    With this property enabled, such usages are found.\n    You might ignore this, if you can make sure, that you don't run a mix of API Versions.",
+      "message": "DescribeSObjectResult could be being loaded eagerly with all child relationships.",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_performance.html#eagerlyloadeddescribesobjectresult",
+      "examples": [
+        "public class Foo {\n    public static void bar(List<Account> accounts) {\n        if (Account.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).isCreateable()) {\n            insert accounts;\n        }\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//MethodCallExpression\n    [\n        lower-case(@MethodName) = \"getdescribe\" and ReferenceExpression[@SObjectType = true()]\n        or lower-case(@MethodName) = \"describesobjects\"\n    ]\n    [not(VariableExpression/ReferenceExpression\n            [lower-case(@Image) = (\"sobjectdescribeoptions\", \"fielddescribeoptions\")]\n         )\n    ]\n|\n//ReferenceExpression\n    [$noDefault = true()]\n    [lower-case(@Image) = \"sobjectdescribeoptions\"]\n    [parent::VariableExpression[lower-case(@Image) = \"default\"]]",
+          "serialization": "attribute"
+        },
+        {
+          "name": "noDefault",
+          "description": "Do not allow SObjectDescribeOptions.DEFAULT option to ensure consistent results no matter where getDescribe is called",
+          "type": "boolean",
+          "defaultValue": "false",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/performance.xml/OperationWithHighCostInLoop",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "performance",
+      "categoryName": "Performance",
+      "name": "OperationWithHighCostInLoop",
+      "ref": "category/apex/performance.xml/OperationWithHighCostInLoop",
+      "description": "This rule finds method calls inside loops that are known to be likely a performance issue. These methods should be\ncalled only once before the loop.\n\nSchema class methods like [Schema.getGlobalDescribe()](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_schema.htm#apex_System_Schema_getGlobalDescribe)\nand [Schema.describeSObjects()](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_schema.htm#apex_System_Schema_describeSObjects)\nmight be slow depending on the size of your organization. Calling these methods repeatedly inside a loop creates\na potential performance issue.",
+      "message": "Avoid operations in loops that may impact performances",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_performance.html#operationwithhighcostinloop",
+      "examples": [
+        "public class GlobalDescribeExample {\n    // incorrect example\n    public void getGlobalDescribeInLoop() {\n        Set<String> fieldNameSet = new Set<String> {'Id'};\n        for (String fieldNameOrDefaultValue : fieldNameOrDefaultValueList) {\n            // Schema.getGlobalDescribe() should be called only once before the for-loop\n            if (Schema.getGlobalDescribe().get(objectName).getDescribe().fields.getMap().containsKey(fieldNameOrDefaultValue.trim())) {\n                fieldNameSet.add(fieldNameOrDefaultValue);\n            }\n        }\n    }\n\n    // corrected example\n    public void getGlobalDescribeInLoopCorrected() {\n        Map<String, Schema.SObjectField> fieldMap = Schema.getGlobalDescribe().get(objectName).getDescribe().fields.getMap();\n        Set<String> fieldNameSet = new Set<String> {'Id'};\n        for (String fieldNameOrDefaultValue : fieldNameOrDefaultValueList) {\n            if (fieldMap.containsKey(fieldNameOrDefaultValue.trim())) {\n                fieldNameSet.add(fieldNameOrDefaultValue);\n            }\n        }\n    }\n}",
+        "public class DescribeSObjectsExample {\n    // incorrect example\n    public void describeSObjectsInLoop() {\n        Set<String> fieldNameSet = new Set<String> {'Id'};\n        for (String fieldNameOrDefaultValue : fieldNameOrDefaultValueList) {\n            Schema.DescribeSObjectResult dsr = Account.sObjectType.getDescribe();\n            if (Schema.describeSObjects(new List<String> { sObjectType })[0].fields.getMap().containsKey(fieldNameOrDefaultValue.trim())) {\n                fieldNameSet.add(fieldNameOrDefaultValue);\n            }\n        }\n    }\n\n    // corrected example\n    public void describeSObjectsInLoop() {\n        Map<String, Schema.SObjectField> fieldMap = Schema.describeSObjects(new List<String> { 'Account' })[0].fields.getMap();\n        Set<String> fieldNameSet = new Set<String> {'Id'};\n        for (String fieldNameOrDefaultValue : fieldNameOrDefaultValueList) {\n            if (fieldMap.containsKey(fieldNameOrDefaultValue.trim())) {\n                fieldNameSet.add(fieldNameOrDefaultValue);\n            }\n        }\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/performance.xml/OperationWithLimitsInLoop",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "performance",
+      "categoryName": "Performance",
+      "name": "OperationWithLimitsInLoop",
+      "ref": "category/apex/performance.xml/OperationWithLimitsInLoop",
+      "description": "Database class methods, DML operations, SOQL queries, SOSL queries, Approval class methods, Email sending, async scheduling or queueing within loops can cause governor limit exceptions. Instead, try to batch up the data into a list and invoke the operation once on that list of data outside the loop.",
+      "message": "Avoid operations in loops that may hit governor limits",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_performance.html#operationwithlimitsinloop",
+      "examples": [
+        "public class Something {\n    public void databaseMethodInsideOfLoop(List<Account> accounts) {\n        for (Account a : accounts) {\n            Database.insert(a);\n        }\n    }\n\n    public void dmlInsideOfLoop() {\n        for (Integer i = 0; i < 151; i++) {\n            Account account;\n            // ...\n            insert account;\n        }\n    }\n\n    public void soqlInsideOfLoop() {\n        for (Integer i = 0; i < 10; i++) {\n            List<Account> accounts = [SELECT Id FROM Account];\n        }\n    }\n\n    public void soslInsideOfLoop() {\n        for (Integer i = 0; i < 10; i++) {\n            List<List<SObject>> searchList = [FIND 'map*' IN ALL FIELDS RETURNING Account (Id, Name), Contact, Opportunity, Lead];\n        }\n    }\n\n    public void messageInsideOfLoop() {\n        for (Integer i = 0; i < 10; i++) {\n            Messaging.SingleEmailMessage email = new Messaging.SingleEmailMessage();\n            Messaging.sendEmail(new Messaging.SingleEmailMessage[]{email});\n        }\n    }\n\n    public void approvalInsideOfLoop(Account[] accs) {\n        for (Integer i = 0; i < 10; i++) {\n            Account acc = accs[i];\n            Approval.ProcessSubmitRequest req = new Approval.ProcessSubmitRequest();\n            req.setObjectId(acc.Id);\n            Approval.process(req);\n            Approval.lock(acc);\n            Approval.unlock(acc);\n        }\n    }\n\n    public void asyncInsideOfLoop() {\n        for (Integer i = 0; i < 10; i++) {\n            System.enqueueJob(new MyQueueable());\n            System.schedule('x', '0 0 0 1 1 ?', new MySchedule());\n            System.scheduleBatch(new MyBatch(), 'x', 1);\n        }\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/security.xml/ApexBadCrypto",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "security",
+      "categoryName": "Security",
+      "name": "ApexBadCrypto",
+      "ref": "category/apex/security.xml/ApexBadCrypto",
+      "description": "The rule makes sure you are using randomly generated IVs and keys for `Crypto` calls.\nHard-wiring these values greatly compromises the security of encrypted data.",
+      "message": "Apex classes should use random IV/key",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_security.html#apexbadcrypto",
+      "examples": [
+        "public without sharing class Foo {\n    Blob hardCodedIV = Blob.valueOf('Hardcoded IV 123');\n    Blob hardCodedKey = Blob.valueOf('0000000000000000');\n    Blob data = Blob.valueOf('Data to be encrypted');\n    Blob encrypted = Crypto.encrypt('AES128', hardCodedKey, hardCodedIV, data);\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/security.xml/ApexCRUDViolation",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "security",
+      "categoryName": "Security",
+      "name": "ApexCRUDViolation",
+      "ref": "category/apex/security.xml/ApexCRUDViolation",
+      "description": "The rule validates you are checking for access permissions before a SOQL/SOSL/DML operation.\nSince Apex runs by default in system mode not having proper permissions checks results in escalation of\nprivilege and may produce runtime errors. This check forces you to handle such scenarios.\n\nSince Winter '23 (API Version 56) you can enforce user mode for database operations by using\n`WITH USER_MODE` in SOQL. This makes Apex to respect Field-level security (FLS) and object\npermissions of the running user. When using user mode, no violation is reported by this rule.\n\nBy default, the rule allows access checks can be performed using system Apex provisions such as\n`DescribeSObjectResult.isAccessible/Createable/etc.`, the SOQL `WITH SECURITY_ENFORCED` clause,\nor using the open source [Force.com ESAPI](https://github.com/forcedotcom/force-dot-com-esapi)\nclass library. Because it is common to use authorization facades to assist with this task, the\nrule also allows configuration of regular expression-based patterns for the methods used to\nauthorize each type of CRUD operation. These pattern are configured via the following properties:\n\n* `createAuthMethodPattern`/`createAuthMethodTypeParamIndex` - a pattern for the method used\n  for create authorization and an optional 0-based index of the parameter passed to that method\n  that denotes the `SObjectType` being authorized for create.\n* `readAuthMethodPattern`/`readAuthMethodTypeParamIndex` - a pattern for the method used\n  for read authorization and an optional 0-based index of the parameter passed to that method\n  that denotes the `SObjectType` being authorized for read.\n* `updateAuthMethodPattern`/`updateAuthMethodTypeParamIndex` - a pattern for the method used\n  for update authorization and an optional 0-based index of the parameter passed to that method\n  that denotes the `SObjectType` being authorized for update.\n* `deleteAuthMethodPattern`/`deleteAuthMethodTypeParamIndex` - a pattern for the method used\n  for delete authorization and an optional 0-based index of the parameter passed to that method\n  that denotes the `SObjectType` being authorized for delete.\n* `undeleteAuthMethodPattern`/`undeleteAuthMethodTypeParamIndex` - a pattern for the method used\n  for undelete authorization and an optional 0-based index of the parameter passed to that method\n  that denotes the `SObjectType` being authorized for undelete.\n* `mergeAuthMethodPattern`/`mergeAuthMethodTypeParamIndex` - a pattern for the method used\n  for merge authorization and an optional 0-based index of the parameter passed to that method\n  that denotes the `SObjectType` being authorized for merge.\n\nThe following example shows how the rule can be configured for the\n[sirono-common](https://github.com/SCWells72/sirono-common)\n[`AuthorizationUtil`](https://github.com/SCWells72/sirono-common#authorization-utilities) class:\n\n```xml\n<rule ref=\"category/apex/security.xml/ApexCRUDViolation\" message=\"Validate CRUD permission before SOQL/DML operation\">\n    <priority>3</priority>\n    <properties>\n        <property name=\"createAuthMethodPattern\" value=\"AuthorizationUtil\\.(is|assert)(Createable|Upsertable)\"/>\n        <property name=\"readAuthMethodPattern\" value=\"AuthorizationUtil\\.(is|assert)Accessible\"/>\n        <property name=\"updateAuthMethodPattern\" value=\"AuthorizationUtil\\.(is|assert)(Updateable|Upsertable)\"/>\n        <property name=\"deleteAuthMethodPattern\" value=\"AuthorizationUtil\\.(is|assert)Deletable\"/>\n        <property name=\"undeleteAuthMethodPattern\" value=\"AuthorizationUtil\\.(is|assert)Undeletable\"/>\n        <property name=\"mergeAuthMethodPattern\" value=\"AuthorizationUtil\\.(is|assert)Mergeable\"/>\n    </properties>\n</rule>\n```\n\nNote: This rule will produce false positives for VF getter methods. In VF getters the access permission\ncheck happens automatically and is not needed explicitly. However, the rule can't reliably determine\nwhether a getter is a VF getter or not and reports a violation in any case. In such cases, the violation\nshould be [suppressed](pmd_userdocs_suppressing_warnings.html).",
+      "message": "Validate CRUD permission before SOQL/DML operation or enforce user mode",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_security.html#apexcrudviolation",
+      "examples": [
+        "public class Foo {\n    public Contact foo(String status, String ID) {\n\n        // validate you can actually query what you intend to retrieve\n        Contact c = [SELECT Status__c FROM Contact WHERE Id=:ID WITH SECURITY_ENFORCED];\n\n        // Make sure we can update the database before even trying\n        if (!Schema.sObjectType.Contact.fields.Status__c.isUpdateable()) {\n            return null;\n        }\n\n        c.Status__c = status;\n        update c;\n        return c;\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "readAuthMethodPattern",
+          "description": "A regular expression for one or more custom read authorization method name patterns.",
+          "type": "string",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "readAuthMethodTypeParamIndex",
+          "description": "The 0-based index of the sObjectType parameter for the custom read authorization method. Defaults to 0.",
+          "type": "integer",
+          "defaultValue": "0",
+          "serialization": "attribute",
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        {
+          "name": "mergeAuthMethodPattern",
+          "description": "A regular expression for one or more custom merge authorization method name patterns.",
+          "type": "string",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "mergeAuthMethodTypeParamIndex",
+          "description": "The 0-based index of the sObjectType parameter for the custom merge authorization method. Defaults to 0.",
+          "type": "integer",
+          "defaultValue": "0",
+          "serialization": "attribute",
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        {
+          "name": "updateAuthMethodPattern",
+          "description": "A regular expression for one or more custom update authorization method name patterns.",
+          "type": "string",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "updateAuthMethodTypeParamIndex",
+          "description": "The 0-based index of the sObjectType parameter for the custom update authorization method. Defaults to 0.",
+          "type": "integer",
+          "defaultValue": "0",
+          "serialization": "attribute",
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        {
+          "name": "createAuthMethodPattern",
+          "description": "A regular expression for one or more custom create authorization method name patterns.",
+          "type": "string",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "createAuthMethodTypeParamIndex",
+          "description": "The 0-based index of the sObjectType parameter for the custom create authorization method. Defaults to 0.",
+          "type": "integer",
+          "defaultValue": "0",
+          "serialization": "attribute",
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        {
+          "name": "deleteAuthMethodPattern",
+          "description": "A regular expression for one or more custom delete authorization method name patterns.",
+          "type": "string",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "deleteAuthMethodTypeParamIndex",
+          "description": "The 0-based index of the sObjectType parameter for the custom delete authorization method. Defaults to 0.",
+          "type": "integer",
+          "defaultValue": "0",
+          "serialization": "attribute",
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        {
+          "name": "undeleteAuthMethodPattern",
+          "description": "A regular expression for one or more custom undelete authorization method name patterns.",
+          "type": "string",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "undeleteAuthMethodTypeParamIndex",
+          "description": "The 0-based index of the sObjectType parameter for the custom undelete authorization method. Defaults to 0.",
+          "type": "integer",
+          "defaultValue": "0",
+          "serialization": "attribute",
+          "min": -2147483648,
+          "max": 2147483647
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/security.xml/ApexDangerousMethods",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "security",
+      "categoryName": "Security",
+      "name": "ApexDangerousMethods",
+      "ref": "category/apex/security.xml/ApexDangerousMethods",
+      "description": "Checks against calling dangerous methods.\n\nFor the time being, it reports:\n\n* Against `FinancialForce`'s `Configuration.disableTriggerCRUDSecurity()`. Disabling CRUD security\nopens the door to several attacks and requires manual validation, which is unreliable.\n* Calling `System.debug` passing sensitive data as parameter, which could lead to exposure\nof private data.",
+      "message": "Calling potentially dangerous method",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_security.html#apexdangerousmethods",
+      "examples": [
+        "public class Foo {\n    public Foo() {\n        Configuration.disableTriggerCRUDSecurity();\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/security.xml/ApexInsecureEndpoint",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "security",
+      "categoryName": "Security",
+      "name": "ApexInsecureEndpoint",
+      "ref": "category/apex/security.xml/ApexInsecureEndpoint",
+      "description": "Checks against accessing endpoints under plain **http**. You should always use\n**https** for security.",
+      "message": "Apex callouts should use encrypted communication channels",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_security.html#apexinsecureendpoint",
+      "examples": [
+        "public without sharing class Foo {\n    void foo() {\n        HttpRequest req = new HttpRequest();\n        req.setEndpoint('http://localhost:com');\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/security.xml/ApexOpenRedirect",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "security",
+      "categoryName": "Security",
+      "name": "ApexOpenRedirect",
+      "ref": "category/apex/security.xml/ApexOpenRedirect",
+      "description": "Checks against redirects to user-controlled locations. This prevents attackers from\nredirecting users to phishing sites.",
+      "message": "Apex classes should safely redirect to a known location",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_security.html#apexopenredirect",
+      "examples": [
+        "public without sharing class Foo {\n    String unsafeLocation = ApexPage.getCurrentPage().getParameters.get('url_param');\n    PageReference page() {\n       return new PageReference(unsafeLocation);\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/security.xml/ApexSOQLInjection",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "security",
+      "categoryName": "Security",
+      "name": "ApexSOQLInjection",
+      "ref": "category/apex/security.xml/ApexSOQLInjection",
+      "description": "Detects the usage of untrusted / unescaped variables in DML queries.",
+      "message": "Avoid untrusted/unescaped variables in DML query",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_security.html#apexsoqlinjection",
+      "examples": [
+        "public class Foo {\n    public void test1(String t1) {\n        Database.query('SELECT Id FROM Account' + t1);\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/security.xml/ApexSharingViolations",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "security",
+      "categoryName": "Security",
+      "name": "ApexSharingViolations",
+      "ref": "category/apex/security.xml/ApexSharingViolations",
+      "description": "Detect classes declared without explicit sharing mode if DML methods are used. This\nforces the developer to take access restrictions into account before modifying objects.",
+      "message": "Apex classes should declare a sharing model if DML or SOQL/SOSL is used",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_security.html#apexsharingviolations",
+      "examples": [
+        "public without sharing class Foo {\n    // DML operation here\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/security.xml/ApexSuggestUsingNamedCred",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "security",
+      "categoryName": "Security",
+      "name": "ApexSuggestUsingNamedCred",
+      "ref": "category/apex/security.xml/ApexSuggestUsingNamedCred",
+      "description": "Detects hardcoded credentials used in requests to an endpoint.\n\nYou should refrain from hardcoding credentials:\n  * They are hard to maintain by being mixed in application code\n  * Particularly hard to update them when used from different classes\n  * Granting a developer access to the codebase means granting knowledge\n     of credentials, keeping a two-level access is not possible.\n  * Using different credentials for different environments is troublesome\n     and error-prone.\n\nInstead, you should use *Named Credentials* and a callout endpoint.\n\nFor more information, you can check [this](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_callouts_named_credentials.htm)",
+      "message": "Suggest named credentials for authentication",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_security.html#apexsuggestusingnamedcred",
+      "examples": [
+        "public class Foo {\n    public void foo(String username, String password) {\n        Blob headerValue = Blob.valueOf(username + ':' + password);\n        String authorizationHeader = 'BASIC ' + EncodingUtil.base64Encode(headerValue);\n        req.setHeader('Authorization', authorizationHeader);\n    }\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/security.xml/ApexXSSFromEscapeFalse",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "security",
+      "categoryName": "Security",
+      "name": "ApexXSSFromEscapeFalse",
+      "ref": "category/apex/security.xml/ApexXSSFromEscapeFalse",
+      "description": "Reports on calls to `addError` with disabled escaping. The message passed to `addError`\nwill be displayed directly to the user in the UI, making it prime ground for XSS\nattacks if unescaped.",
+      "message": "Apex classes should escape Strings in error messages",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_security.html#apexxssfromescapefalse",
+      "examples": [
+        "public without sharing class Foo {\n    Trigger.new[0].addError(vulnerableHTMLGoesHere, false);\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:apex:7.25.0:category/apex/security.xml/ApexXSSFromURLParam",
+      "engine": "pmd",
+      "language": "apex",
+      "version": "7.25.0",
+      "category": "security",
+      "categoryName": "Security",
+      "name": "ApexXSSFromURLParam",
+      "ref": "category/apex/security.xml/ApexXSSFromURLParam",
+      "description": "Makes sure that all values obtained from URL parameters are properly escaped / sanitized\nto avoid XSS attacks.",
+      "message": "Apex classes should escape/sanitize Strings obtained from URL parameters",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_apex_security.html#apexxssfromurlparam",
+      "examples": [
+        "public without sharing class Foo {\n    String unescapedstring = ApexPage.getCurrentPage().getParameters.get('url_param');\n    String usedLater = unescapedstring;\n}"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:html:7.25.0:category/html/bestpractices.xml/AvoidInlineStyles",
+      "engine": "pmd",
+      "language": "html",
+      "version": "7.25.0",
+      "category": "bestpractices",
+      "categoryName": "Best Practices",
+      "name": "AvoidInlineStyles",
+      "ref": "category/html/bestpractices.xml/AvoidInlineStyles",
+      "description": "Don't mix content and style. Use separate CSS-files for the style and introduce classes.\nThis helps to reuse common styles.",
+      "message": "Avoid inline styles",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_html_bestpractices.html#avoidinlinestyles",
+      "examples": [
+        "<div style=\"font-size: 12pt;\"></div>"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "xpath",
+          "description": "XPath expression",
+          "type": "string",
+          "defaultValue": "//*[@style]",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:html:7.25.0:category/html/bestpractices.xml/UnnecessaryTypeAttribute",
+      "engine": "pmd",
+      "language": "html",
+      "version": "7.25.0",
+      "category": "bestpractices",
+      "categoryName": "Best Practices",
+      "name": "UnnecessaryTypeAttribute",
+      "ref": "category/html/bestpractices.xml/UnnecessaryTypeAttribute",
+      "description": "In HTML5 the explicit type attribute for link and script elements is not needed. Modern browsers expect\n            stylesheets to be in CSS and scripts to use JavaScript.",
+      "message": "Type attribute for link and script elements is not needed.",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_html_bestpractices.html#unnecessarytypeattribute",
+      "examples": [
+        "<!-- Instead of -->\n<link type=\"text/css\" rel=\"stylesheet\" href=\"css/styles.css\" />\n<script type=\"text/javascript\" src=\"js/scripts.js\"></script>\n\n<!-- Just use -->\n<link rel=\"stylesheet\" href=\"css/styles.css\" />\n<script src=\"js/scripts.js\"></script>"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:html:7.25.0:category/html/bestpractices.xml/UseAltAttributeForImages",
+      "engine": "pmd",
+      "language": "html",
+      "version": "7.25.0",
+      "category": "bestpractices",
+      "categoryName": "Best Practices",
+      "name": "UseAltAttributeForImages",
+      "ref": "category/html/bestpractices.xml/UseAltAttributeForImages",
+      "description": "Always use an \"alt\" attribute for images. This provides an alternative text and is extensively used\n            by screen readers.",
+      "message": "The image is missing an alternate text.",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_html_bestpractices.html#usealtattributeforimages",
+      "examples": [
+        "<!-- instead of -->\n<img src=\"house.jpeg\">\n\n<!-- use this -->\n<img src=\"house.jpeg\" alt=\"A house from the 18th century\">"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:visualforce:7.25.0:category/visualforce/security.xml/VfCsrf",
+      "engine": "pmd",
+      "language": "visualforce",
+      "version": "7.25.0",
+      "category": "security",
+      "categoryName": "Security",
+      "name": "VfCsrf",
+      "ref": "category/visualforce/security.xml/VfCsrf",
+      "description": "Avoid calling VF action upon page load as the action becomes vulnerable to CSRF.",
+      "message": "Avoid calling VF action upon page load",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_visualforce_security.html#vfcsrf",
+      "examples": [
+        "<apex:page controller=\"AcRestActionsController\" action=\"{!csrfInitMethod}\" >"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:visualforce:7.25.0:category/visualforce/security.xml/VfHtmlStyleTagXss",
+      "engine": "pmd",
+      "language": "visualforce",
+      "version": "7.25.0",
+      "category": "security",
+      "categoryName": "Security",
+      "name": "VfHtmlStyleTagXss",
+      "ref": "category/visualforce/security.xml/VfHtmlStyleTagXss",
+      "description": "Checks for the correct encoding in `<style/>` tags in Visualforce pages.\n\nThe rule is based on Salesforce Security's recommendation to prevent XSS in Visualforce as mentioned\non [Secure Coding Cross Site Scripting](https://developer.salesforce.com/docs/atlas.en-us.secure_coding_guide.meta/secure_coding_guide/secure_coding_cross_site_scripting.htm).\n\nIn order to avoid cross site scripting, the relevant encoding must be used in HTML tags. The rule expects\n`URLENCODING` or `JSINHTMLENCODING` for URL-based style values and any kind of encoding\n(e.g. `HTMLENCODING`) for non-url style values.\n\nSee also {% rule \"VfUnescapeEl\" %} to check escaping in other places on Visualforce pages.",
+      "message": "Use correct encoding for expressions within Style tag",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_visualforce_security.html#vfhtmlstyletagxss",
+      "examples": [
+        "<apex:page>\n    <style>\n        div {\n            background: url('{!XSSHere}'); // Potential XSS\n        }\n        div {\n            background: url('{!URLENCODE(XSSHere)}'); // correct encoding\n        }\n    </style>\n</apex:page>"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    },
+    {
+      "id": "pmd:visualforce:7.25.0:category/visualforce/security.xml/VfUnescapeEl",
+      "engine": "pmd",
+      "language": "visualforce",
+      "version": "7.25.0",
+      "category": "security",
+      "categoryName": "Security",
+      "name": "VfUnescapeEl",
+      "ref": "category/visualforce/security.xml/VfUnescapeEl",
+      "description": "Avoid unescaped user controlled content in EL as it results in XSS.",
+      "message": "Avoid unescaped user controlled content in EL",
+      "priority": 3,
+      "deprecated": false,
+      "documentation": "https://docs.pmd-code.org/snapshot/pmd_rules_visualforce_security.html#vfunescapeel",
+      "examples": [
+        "<apex:outputText value=\"Potential XSS is {! here }\" escape=\"false\" />"
+      ],
+      "tags": [],
+      "properties": [
+        {
+          "name": "violationSuppressRegex",
+          "description": "Suppress violations with messages matching a regular expression",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        },
+        {
+          "name": "violationSuppressXPath",
+          "description": "Suppress violations on nodes which match a given relative XPath expression.",
+          "type": "unknown",
+          "defaultValue": "",
+          "serialization": "attribute"
+        }
+      ]
+    }
+  ]
+}
