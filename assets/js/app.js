@@ -30,9 +30,27 @@ function confirm(title, message, action) {
   $("confirm-title").textContent = title;
   $("confirm-message").textContent = message;
   $("confirm-action").textContent = action;
-  dialog.returnValue = "cancel";
-  dialog.showModal();
-  return new Promise(resolve => dialog.addEventListener("close", () => resolve(dialog.returnValue === "accept"), {once: true}));
+  return new Promise(resolve => {
+    const listeners = new AbortController();
+    const options = {signal: listeners.signal};
+    function finish(accepted) {
+      listeners.abort();
+      if (dialog.open) dialog.close(accepted ? "accept" : "cancel");
+      resolve(accepted);
+    }
+    dialog.addEventListener("click", event => {
+      const actionButton = event.target.closest("button");
+      if (actionButton) finish(actionButton.value === "accept");
+    }, options);
+    dialog.addEventListener("cancel", event => {
+      event.preventDefault();
+      finish(false);
+    }, options);
+    dialog.addEventListener("close", () => {
+      if (!dialog.open) finish(false);
+    }, options);
+    dialog.showModal();
+  });
 }
 
 function updateControls() {
