@@ -32,3 +32,7 @@ PMD **7.25.0** includes 70 Apex rules, 3 Visualforce rules, and 3 HTML rules in 
 **Apply Apex ruleset** loads compatible Apex priorities and properties from the supplied XML into the editable draft. The versioned Apex XML carries those overrides. Configure shows PMD defaults and property help so you can edit the supplied values or reset to PMD defaults. PMD 7.25.0 omits two supplied rule names, `ApexUnitTestClassShouldHaveRunRelevantTestsAnnotation` and `InvocableClassNoArgConstructor`. [Supplied Apex ruleset](./repository/pmd/version/apex/apexpmdruleset.xml) · [Versioned Apex ruleset](./repository/pmd/7.25.0/apex/apexpmdruleset.xml)
 
 The wizard stores its draft in the browser. Optional JSON downloads include the pinned PMD version and selected settings. Browser checks cover rule compatibility, property metadata, and XML structure. The pinned PMD runtime checks Java pattern syntax and reports violations when it runs against your project.
+
+## Publishing
+
+GitHub Pages publishes the root of `main`. The [`.nojekyll` file](./.nojekyll) tells Pages to serve the static site directly. The catalog builder reads the [supplied Apex ruleset](./repository/pmd/version/apex/apexpmdruleset.xml) to reproduce the preset's priorities and properties.
