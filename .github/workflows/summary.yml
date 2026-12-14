@@ -7,12 +7,17 @@ on:
 permissions:
   contents: read
   issues: write
-  models: read
 
 jobs:
   summary:
     runs-on: ubuntu-latest
     steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+
+      - name: Install Copilot CLI
+        run: npm install -g @github/copilot
+
       - name: Generate an issue summary
         id: inference
         uses: actions/ai-inference@v1
@@ -29,7 +34,9 @@ jobs:
 
             Issue body:
             ${{ github.event.issue.body }}
-          max-tokens: 400
+          model: gpt-4.1
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_PAT }}
 
       - name: Post summary as an issue comment
         env:
