@@ -1,0 +1,59 @@
+name: Accessibility issue
+description: Report an accessibility barrier in SF RuleStudio.
+title: "[Accessibility]: "
+labels:
+  - accessibility
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve accessibility. Share only information you are comfortable making public; do not include medical or other sensitive personal details.
+  - type: textarea
+    id: barrier
+    attributes:
+      label: Describe the accessibility barrier
+      description: What were you trying to do, and what prevented you from completing it?
+    validations:
+      required: true
+  - type: textarea
+    id: location
+    attributes:
+      label: Page or component
+      description: Provide the page URL or describe the affected control or workflow.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps that demonstrate the barrier.
+    validations:
+      required: true
+  - type: dropdown
+    id: access_method
+    attributes:
+      label: How were you using the site?
+      multiple: true
+      options:
+        - Keyboard only
+        - Screen reader
+        - Screen magnification or zoom
+        - Voice control
+        - Mobile or touch input
+        - Other
+        - Prefer not to say
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, operating system, and assistive technology (if applicable)
+      placeholder: e.g. Firefox on Windows with NVDA
+  - type: textarea
+    id: expected
+    attributes:
+      label: What would an accessible experience look like?
+      description: Describe the outcome or improvement that would help.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Additional context
+      description: Add a screenshot or recording only if useful and safe to share. Avoid personal or sensitive information.

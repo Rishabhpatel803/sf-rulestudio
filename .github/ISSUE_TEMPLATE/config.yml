@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/rishabhpatel803/sf-rulestudio/security/advisories/new
+    about: Report a security vulnerability privately. Do not create a public issue.
+  - name: Accessibility commitment
+    url: https://github.com/rishabhpatel803/sf-rulestudio/blob/main/ACCESSIBILITY.md
+    about: Read how to report an accessibility barrier.
