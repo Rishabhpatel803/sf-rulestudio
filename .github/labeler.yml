@@ -1,0 +1,37 @@
+# Labels are applied to pull requests when files matching these paths change.
+# Create these labels in the repository before enabling the workflow.
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "**/*.md"
+          - "docs/**"
+
+github-actions:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/workflows/**"
+          - ".github/labeler.yml"
+
+accessibility:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "ACCESSIBILITY.md"
+          - "src/**"
+          - "assets/**"
+
+tests:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "tests/**"
+          - "**/*test*"
+          - "**/*spec*"
+
+configuration:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "*.json"
+          - "*.yml"
+          - "*.yaml"
+          - "*.xml"
+          - "repository/**"
