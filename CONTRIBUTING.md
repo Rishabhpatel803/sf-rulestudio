@@ -28,7 +28,7 @@ SF RuleStudio helps developers create and configure PMD rulesets for Salesforce 
 4. Check that the generated PMD XML is valid and that existing configuration options continue to work.
 5. Update documentation or examples when behaviour changes.
 6. Commit your changes with a clear, descriptive message.
-7. Open a pull request against the default branch.
+7. Open a pull request against the SIT branch.
 
 Suggested branch names:
 
