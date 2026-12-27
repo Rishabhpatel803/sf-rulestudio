@@ -1,6 +1,7 @@
 import {loadManifest, loadCatalog, readApexPolicy} from "../assets/js/catalog.js";
 import {importXml} from "../assets/js/import.js";
 import {generateXml} from "../assets/js/pmd-xml.js";
+import {compareStates} from "../assets/js/compare.js";
 import {choose, fresh, storageKey, validateState} from "../assets/js/state.js";
 
 const out = document.getElementById("results");
@@ -39,6 +40,21 @@ async function run() {
   state.selections.find(item => item.id === apex.id).priority = 1;
   state.exclude = ["^generated/.*"];
   state.include = [".*"];
+  const baseline = fresh(catalog.version);
+  choose(baseline, [vf, apex], true);
+  baseline.name = "Team baseline";
+  baseline.selections.find(item => item.id === apex.id).properties.minimum = "4";
+  baseline.selections.find(item => item.id === apex.id).priority = 2;
+  const diff = compareStates(state, baseline, catalog);
+  assert(diff.removed === 1 && diff.rules.some(change => change.kind === "removed"),
+    "Ruleset comparison reports removed rules");
+  assert(diff.rules.find(change => change.rule.id === apex.id)?.changes.some(change =>
+    change.name === "minimum" && change.before === "9" && change.after === "4"),
+  "Ruleset comparison reports property value changes");
+  assert(diff.rules.find(change => change.rule.id === apex.id)?.changes.some(change =>
+    change.name === "Priority" && change.before === "1" && change.after === "2") &&
+    diff.metadata.some(change => change.name === "Ruleset name"),
+  "Ruleset comparison reports priority and metadata changes");
   const xml = generateXml(state, catalog);
   assert(xml === generateXml(state, catalog), "Stable XML output");
   assert(xml.includes("&amp;") && xml.includes("&quot;") && xml.includes("&lt;") && xml.includes("Café"), "Escaped markup and Unicode");
@@ -164,6 +180,10 @@ async function run() {
   const reviewXml = reviewPreview.querySelector(".xml-preview");
   assert(reviewXml.scrollWidth > reviewXml.clientWidth && noOverflow(), "Long XML lines scroll inside the preview");
   next();
+  await waitTitle("Compare rulesets");
+  assert(doc().querySelector(".compare-empty")?.textContent.includes("Choose a ruleset to compare"),
+    "Compare step keeps the draft and prompts for a comparison file");
+  next();
   await waitTitle("Export your ruleset");
   assert(doc().querySelector(".xml-preview").textContent.includes('value="7"'), "Wizard exports the configured override");
   assert(noOverflow(), "XML preview scrolls inside the 320 px workspace");
@@ -211,6 +231,43 @@ async function run() {
   priority.dispatchEvent(new frame.contentWindow.Event("change"));
   assert(JSON.parse(localStorage.getItem(storageKey)).selections.some(item => item.id.endsWith("/ExcessivePublicCount") &&
     item.properties.minimum === "26" && item.priority === 2), "Editing a supplied priority and property updates the draft");
+
+  doc().querySelector('#steps a[href="#review"]').click();
+  await waitTitle("Review your ruleset");
+  const beforeReset = JSON.parse(localStorage.getItem(storageKey));
+  findButton("Reset all rule settings to PMD defaults").click();
+  await until(() => doc().querySelector("dialog[open]"), "Missing rule settings reset confirmation");
+  doc().querySelector('dialog button[value="cancel"]').click();
+  assert(JSON.parse(localStorage.getItem(storageKey)).selections.some(item => item.priority !== undefined || Object.keys(item.properties).length),
+    "Cancel keeps customized rule settings");
+  findButton("Reset all rule settings to PMD defaults").click();
+  await until(() => doc().querySelector("dialog[open]"), "Missing rule settings reset confirmation");
+  doc().querySelector('dialog button[value="accept"]').click();
+  await until(() => findButton("Reset all rule settings to PMD defaults").disabled, "Rule settings reset did not render");
+  const afterReset = JSON.parse(localStorage.getItem(storageKey));
+  assert(afterReset.selections.length === beforeReset.selections.length &&
+    afterReset.selections.every(item => item.priority === undefined && Object.keys(item.properties).length === 0) &&
+    afterReset.name === beforeReset.name && afterReset.description === beforeReset.description,
+  "Resetting rule settings preserves selections and ruleset details");
+  doc().querySelector('#steps a[href="#compare"]').click();
+  await waitTitle("Compare rulesets");
+  const comparison = JSON.parse(localStorage.getItem(storageKey));
+  choose(comparison, [html], true);
+  comparison.name = "Team baseline";
+  const fileTransfer = new frame.contentWindow.DataTransfer();
+  fileTransfer.items.add(new frame.contentWindow.File([JSON.stringify(comparison)], "team-baseline.json", {type: "application/json"}));
+  const compareInput = doc().getElementById("compare-file");
+  compareInput.files = fileTransfer.files;
+  compareInput.dispatchEvent(new frame.contentWindow.Event("change"));
+  await until(() => doc().querySelector(".diff-chip.added")?.textContent.includes("rules added"), "JSON comparison did not load");
+  assert(doc().querySelector(".compare-sources")?.textContent.includes("team-baseline.json") &&
+    doc().querySelector(".diff-chip.added")?.textContent.startsWith("+ 1"), "Compare step loads and summarizes a JSON ruleset");
+  findButton("Apply comparison").click();
+  await until(() => doc().querySelector("dialog[open]"), "Missing comparison confirmation");
+  doc().querySelector('dialog button[value="accept"]').click();
+  await waitTitle("Review your ruleset");
+  assert(JSON.parse(localStorage.getItem(storageKey)).selections.some(item => item.id === html.id),
+    "Confirmed comparison replaces the draft with the selected JSON ruleset");
 }
 
 try {

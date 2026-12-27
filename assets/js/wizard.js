@@ -1,6 +1,7 @@
 import {documentationUrl, enabledLanguages, languages, readApexPolicy} from "./catalog.js";
 import {copyXml, download, highlightXml} from "./export.js";
 import {importXml} from "./import.js";
+import {compareStates} from "./compare.js";
 import {generateXml, outputPlans} from "./pmd-xml.js";
 import {patternError, propertyError} from "./properties.js";
 import {selectLabel, stepInfo} from "./words.js";
@@ -334,7 +335,7 @@ function renderConfiguration(ctx) {
 }
 
 function renderReview(ctx) {
-  const {state, catalog, update} = ctx;
+  const {state, catalog, confirm, update, render, status} = ctx;
   const title = h("input", {id: "ruleset-name", value: state.name});
   const description = h("textarea", {id: "ruleset-description", rows: 3});
   description.value = state.description;
@@ -379,13 +380,85 @@ function renderReview(ctx) {
   const deprecated = selected(state, catalog).filter(rule => rule.deprecated).length;
   const javaPatterns = state.include.length || state.exclude.length || state.selections.some(item =>
     Object.keys(item.properties).some(name => catalog.byId.get(item.id)?.properties.some(prop => prop.name === name && prop.type === "regex")));
+  const overridden = state.selections.filter(item => item.priority !== undefined || Object.keys(item.properties).length);
+  const resetSettings = button("Reset all rule settings to PMD defaults", async () => {
+    if (!overridden.length || !await confirm("Reset rule settings?",
+      "This clears custom priorities and property overrides for " + overridden.length + " selected rules and returns them to PMD defaults. Rule selections and other ruleset settings will be kept.",
+      "Reset rule settings")) return;
+    for (const item of state.selections) {
+      delete item.priority;
+      item.properties = {};
+    }
+    status("Rule settings reset to PMD defaults for " + overridden.length + " rules.");
+    render();
+  }, {disabled: !overridden.length});
+  const resetPanel = h("section", {class: "config-rule stack"}, h("h2", {}, "Rule settings"),
+    muted(overridden.length ? overridden.length + " selected " + (overridden.length === 1 ? "rule has" : "rules have") + " custom settings. Reset them together to the PMD catalog defaults."
+      : "All selected rules are already using PMD defaults."), resetSettings);
   refresh();
   return h("div", {class: "stack"},
     muted("PMD " + state.version + " · " + (state.languages.map(key => languages[key]).join(", ") || "No languages enabled")),
+    resetPanel,
     field("Ruleset name", title), field("Description", description), field("Output format", format), filenames,
     deprecated ? h("p", {class: "warning"}, deprecated + " deprecated rules selected. They may be removed in a later PMD release.") : null,
     javaPatterns ? h("p", {class: "warning"}, "Java patterns need a runtime check with the pinned PMD version.") : null,
     errors, ...groups, preview);
+}
+
+function renderCompare(ctx) {
+  const {state, catalog, comparison, compareRuleset, applyComparison, keepDraft} = ctx;
+  const current = h("section", {class: "compare-source"},
+    h("div", {}, h("p", {class: "eyebrow"}, "CURRENT DRAFT"),
+      h("strong", {}, state.name || "Unnamed ruleset"),
+      h("p", {class: "muted"}, "PMD " + state.version + " · " + state.selections.length + " rules")));
+  if (!comparison) {
+    return h("div", {class: "stack"}, current,
+      h("section", {class: "compare-empty"}, h("h2", {}, "Choose a ruleset to compare"),
+        muted("Compare a PMD XML ruleset or a RuleStudio configuration JSON file with your current draft. The draft stays unchanged while you review differences."),
+        button("Choose ruleset file", compareRuleset, {class: "primary"})));
+  }
+
+  const candidate = comparison.state;
+  const diff = compareStates(state, candidate, catalog);
+  const other = h("section", {class: "compare-source"},
+    h("div", {}, h("p", {class: "eyebrow"}, "COMPARE WITH"),
+      h("strong", {}, comparison.filename),
+      h("p", {class: "muted"}, (candidate.name || "Unnamed ruleset") + " · PMD " + candidate.version + " · " + candidate.selections.length + " rules")),
+    button("Choose another file", compareRuleset));
+  const summary = h("section", {class: "compare-summary", "aria-label": "Difference summary"},
+    h("h2", {}, "Difference summary"),
+    h("div", {class: "compare-chips"},
+      h("span", {class: "diff-chip added"}, "+ " + diff.added + " rules added"),
+      h("span", {class: "diff-chip removed"}, "− " + diff.removed + " rules removed"),
+      h("span", {class: "diff-chip changed"}, diff.settings + " settings changed"),
+      diff.metadata.length ? h("span", {class: "diff-chip changed"}, diff.metadata.length + " ruleset settings changed") : null));
+
+  const ruleRows = diff.rules.map(change => {
+    const label = change.kind === "added" ? "ADDED" : change.kind === "removed" ? "REMOVED" : "SETTING";
+    const kind = change.kind === "added" ? "added" : change.kind === "removed" ? "removed" : "changed";
+    const before = change.before ? "Selected" + (change.before.priority !== undefined ? " · priority " + change.before.priority : "") : "Not selected";
+    const after = change.after ? "Selected" + (change.after.priority !== undefined ? " · priority " + change.after.priority : "") : "Not selected";
+    return h("article", {class: "diff-row"},
+      h("div", {class: "diff-rule"}, h("strong", {}, languages[change.rule.language] + " · " + change.rule.name),
+        h("span", {class: "diff-chip " + kind}, label)),
+      h("div", {class: "diff-value"}, h("span", {class: "diff-label"}, "Current draft"), h("span", {}, before)),
+      h("div", {class: "diff-value"}, h("span", {class: "diff-label"}, "Comparison file"), h("span", {}, after)),
+      change.changes.length ? h("ul", {class: "diff-settings"}, ...change.changes.map(setting =>
+        h("li", {}, h("strong", {}, setting.name + ": "), setting.before + " → " + setting.after))) : null);
+  });
+  const ruleSection = h("section", {class: "stack"}, h("h2", {}, "Rule changes"),
+    ruleRows.length ? h("div", {class: "diff-list"}, ...ruleRows) : empty("No rule selections or rule settings differ."));
+  const metadataRows = diff.metadata.map(item => h("article", {class: "metadata-row"},
+    h("strong", {}, item.name), h("div", {}, h("span", {class: "diff-label"}, "Current draft"), h("span", {}, item.before)),
+    h("div", {}, h("span", {class: "diff-label"}, "Comparison file"), h("span", {}, item.after))));
+  const metadataSection = diff.metadata.length ? h("section", {class: "stack"}, h("h2", {}, "Other settings"),
+    h("div", {class: "diff-list"}, ...metadataRows)) : null;
+  const actions = h("div", {class: "compare-actions"},
+    button("Keep my draft", keepDraft),
+    button("Apply comparison", applyComparison, {class: "primary"}));
+  return h("div", {class: "stack"}, h("div", {class: "compare-sources"}, current, other), summary,
+    h("p", {class: "muted", role: "status"}, diff.total ? diff.total + " differences found. Review the values before applying the comparison." : "These rulesets match."),
+    ruleSection, metadataSection, actions);
 }
 
 function xmlPreview(xml, filename) {
@@ -422,7 +495,7 @@ function renderExport(ctx) {
     ...cards, h("div", {class: "button-row"}, ...options));
 }
 
-const renderers = [renderEngine, renderCategories, renderRules, renderConfiguration, renderReview, renderExport];
+const renderers = [renderEngine, renderCategories, renderRules, renderConfiguration, renderReview, renderCompare, renderExport];
 
 export function renderStep(ctx) {
   const index = steps.indexOf(ctx.state.step);
