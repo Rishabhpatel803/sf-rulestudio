@@ -3,7 +3,7 @@ export const stepInfo = [
   ["Categories", "Select rule categories", "Add or clear every rule in a category, then refine your choices."],
   ["Rules", "Choose individual rules", "Filter rules and inspect their descriptions, priorities and examples."],
   ["Configure", "Configure selected rules", "Change individual priorities and properties as needed."],
-  ["Review", "Review your ruleset", "Check rule selections, overrides and the XML output format."],
+  ["Review", "Review your ruleset", "Check selections, restore PMD rule defaults and review the XML output format."],
   ["Compare", "Compare rulesets", "Review rule and settings differences before applying another ruleset."],
   ["Export", "Export your ruleset", "Preview and download PMD XML or save your editable configuration."],
 ];
