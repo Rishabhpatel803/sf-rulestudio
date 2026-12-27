@@ -9,9 +9,9 @@ const versionControl = $("version");
 const view = $("view");
 const notice = $("notice");
 const dialog = $("confirm-dialog");
-const nextLabels = ["Choose categories", "Choose rules", "Configure rules", "Review ruleset", "Preview XML"];
+const nextLabels = ["Choose categories", "Choose rules", "Configure rules", "Review ruleset", "Compare rulesets", "Preview XML"];
 const filters = {query: "", Category: "", Priority: "", Tag: "", Selection: ""};
-let manifest, presets, catalog, state;
+let manifest, presets, catalog, state, comparison = null;
 let busy = false;
 
 function status(message) {
@@ -103,11 +103,28 @@ function render(focus = false) {
       }}, h("span", {class: "step-number", "aria-hidden": "true"}, String(i + 1)), stepInfo[i][0]))));
   const ctx = {
     state, catalog, filters, confirm, status, render, showNotice,
+    comparison,
     importRuleset: () => $("ruleset-file").click(),
+    compareRuleset: () => $("compare-file").click(),
+    applyComparison: async () => {
+      if (!comparison || !await confirm("Apply comparison ruleset?",
+        "This replaces the current draft with " + comparison.filename + ", including its rule selections and settings.", "Apply comparison")) return;
+      state = JSON.parse(JSON.stringify(comparison.state));
+      comparison = null;
+      go("review");
+      showNotice("Applied the comparison ruleset. Review it before exporting.", "success");
+      status("Comparison ruleset applied.");
+    },
+    keepDraft: () => {
+      comparison = null;
+      go("review");
+      status("Kept the current draft.");
+    },
     presets: presets[state.version] ?? {},
     update: (repaint = false) => repaint ? render() : updateSummary(),
     reset: () => {
       state = fresh(catalog.version);
+      comparison = null;
       Object.assign(filters, {query: "", Category: "", Priority: "", Tag: "", Selection: ""});
       showNotice("");
       go("engine");
@@ -122,6 +139,36 @@ function render(focus = false) {
     [...$("steps").querySelectorAll("a")].find(link => link.getAttribute("href") === activeLink)?.focus();
   }
   updateSummary();
+}
+
+async function compareFile(event) {
+  const file = event.target.files?.[0];
+  event.target.value = "";
+  if (!file) return;
+  showNotice("");
+  try {
+    if (file.size > 1024 * 1024) throw new Error("The comparison file exceeds the 1 MB size limit.");
+    const text = await file.text();
+    let candidate;
+    if (file.name.toLowerCase().endsWith(".json") || text.trimStart().startsWith("{")) {
+      try { candidate = JSON.parse(text); }
+      catch { throw new Error("The configuration JSON is not valid."); }
+      if (candidate?.version !== catalog.version) {
+        throw new Error("The comparison file uses PMD " + String(candidate?.version ?? "unknown") + ". Select PMD " + catalog.version + " or use a matching ruleset.");
+      }
+      const errors = validateState(candidate, catalog, {allowEmpty: true});
+      if (errors.length) throw new Error("The configuration JSON is invalid: " + errors.join(" "));
+    } else {
+      candidate = importXml(text, catalog);
+    }
+    comparison = {filename: file.name, state: candidate};
+    showNotice("Loaded " + file.name + ". Review the differences before applying it.", "success");
+    status("Comparison ruleset loaded.");
+    if (state.step !== "compare") go("compare");
+    else render();
+  } catch (error) {
+    showNotice(error.message || "The ruleset could not be compared.");
+  }
 }
 
 async function importFile(event) {
@@ -156,6 +203,7 @@ async function changeVersion(event) {
       losses.join("\n") + "\nOnly choices supported by PMD " + requested + " carry over.", "Change version")) return;
     state = next;
     catalog = target;
+    comparison = null;
     go(losses.length ? "review" : state.step);
     if (losses.length) showNotice(losses.join(" "), "warning");
   } catch (error) {
@@ -190,6 +238,7 @@ async function initialize() {
     versionControl.value = state.version;
     versionControl.addEventListener("change", changeVersion);
     $("ruleset-file").addEventListener("change", importFile);
+    $("compare-file").addEventListener("change", compareFile);
     $("back").addEventListener("click", () => go(steps[steps.indexOf(state.step) - 1]));
     $("next").addEventListener("click", () => go(steps[steps.indexOf(state.step) + 1]));
     if (matchMedia("(max-width: 620px)").matches) $("context").open = false;
