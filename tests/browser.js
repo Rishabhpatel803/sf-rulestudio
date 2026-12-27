@@ -126,8 +126,8 @@ async function run() {
   frame.style.height = "800px";
   landing.click();
   await waitTitle("Choose your analysis engines");
-  assert(!doc().querySelector('input[type="file"]') &&
-    ![...doc().querySelectorAll("button")].some(node => node.textContent === "Import"), "Builder has no file import control");
+  assert(doc().querySelector('#ruleset-file[accept*=".xml"]') &&
+    [...doc().querySelectorAll("button")].some(node => node.textContent === "Import PMD XML"), "Builder offers PMD XML import");
   assert([...doc().querySelectorAll(".choice strong")].map(node => node.textContent).join(", ") ===
     "Apex PMD, Visualforce PMD, HTML PMD", "Engine step shows exactly the three PMD engines");
   for (const width of widths) {
