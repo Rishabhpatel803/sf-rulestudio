@@ -2,6 +2,7 @@ import {languages, loadCatalog, loadManifest, loadPresets} from "./catalog.js";
 import {fresh, migrate, readState, saveState, steps, validateState} from "./state.js";
 import {element as h, renderStep} from "./wizard.js";
 import {stepInfo} from "./words.js";
+import {importXml} from "./import.js";
 
 const $ = id => document.getElementById(id);
 const versionControl = $("version");
@@ -102,6 +103,7 @@ function render(focus = false) {
       }}, h("span", {class: "step-number", "aria-hidden": "true"}, String(i + 1)), stepInfo[i][0]))));
   const ctx = {
     state, catalog, filters, confirm, status, render, showNotice,
+    importRuleset: () => $("ruleset-file").click(),
     presets: presets[state.version] ?? {},
     update: (repaint = false) => repaint ? render() : updateSummary(),
     reset: () => {
@@ -120,6 +122,26 @@ function render(focus = false) {
     [...$("steps").querySelectorAll("a")].find(link => link.getAttribute("href") === activeLink)?.focus();
   }
   updateSummary();
+}
+
+async function importFile(event) {
+  const file = event.target.files?.[0];
+  event.target.value = "";
+  if (!file) return;
+  showNotice("");
+  try {
+    if (file.size > 1024 * 1024) throw new Error("The ruleset XML exceeds the 1 MB size limit.");
+    const imported = importXml(await file.text(), catalog);
+    if (state.selections.length && !await confirm("Replace current ruleset?",
+      "Importing " + file.name + " replaces the current draft, including its rules and settings.", "Import ruleset")) return;
+    state = imported;
+    Object.assign(filters, {query: "", Category: "", Priority: "", Tag: "", Selection: ""});
+    go("review");
+    showNotice("Imported " + file.name + " for PMD " + catalog.version + ". Review the rules and settings before exporting.", "success");
+    status("PMD ruleset imported.");
+  } catch (error) {
+    showNotice(error.message || "The PMD ruleset could not be imported.");
+  }
 }
 
 async function changeVersion(event) {
@@ -167,6 +189,7 @@ async function initialize() {
     versionControl.replaceChildren(...manifest.pmd.map(version => h("option", {}, version)));
     versionControl.value = state.version;
     versionControl.addEventListener("change", changeVersion);
+    $("ruleset-file").addEventListener("change", importFile);
     $("back").addEventListener("click", () => go(steps[steps.indexOf(state.step) - 1]));
     $("next").addEventListener("click", () => go(steps[steps.indexOf(state.step) + 1]));
     if (matchMedia("(max-width: 620px)").matches) $("context").open = false;
