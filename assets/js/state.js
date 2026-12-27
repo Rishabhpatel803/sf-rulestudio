@@ -2,7 +2,7 @@ import {enabledLanguages, plain} from "./catalog.js";
 import {patternError, propertyError, xmlSafe} from "./properties.js";
 
 export const storageKey = "sf-rulestudio:state:v1";
-export const steps = ["engine", "categories", "rules", "configure", "review", "export"];
+export const steps = ["engine", "categories", "rules", "configure", "review", "compare", "export"];
 
 /** @typedef {{id:string,priority?:number,properties:Record<string,string>}} Selection */
 /** @typedef {{schema:1,version:string,languages:string[],name:string,description:string,include:string[],exclude:string[],selections:Selection[],split:boolean,step:string}} StudioState */
