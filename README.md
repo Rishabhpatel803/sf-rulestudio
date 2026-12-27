@@ -14,7 +14,7 @@ Writing a PMD ruleset by hand means looking up rule references, checking which s
 
 ## How it fits a release workflow
 
-Start with the supplied Apex ruleset, a curated preset, or individual rules. Adjust thresholds and priorities to match your team's review policy. Export a combined ruleset or separate XML files per language, then commit the files alongside your Salesforce source. Local scans and CI can use the same version-controlled ruleset with the pinned PMD version.
+Start with the supplied Apex ruleset, a curated preset, an existing PMD XML ruleset, or individual rules. Adjust thresholds and priorities to match your team's review policy. Export a combined ruleset or separate XML files per language, then commit the files alongside your Salesforce source. Local scans and CI can use the same version-controlled ruleset with the pinned PMD version.
 
 1. Open the homepage and select **Generate PMD XML**.
 2. Choose languages and rules. Select **Apply Apex ruleset** to start from the supplied Apex settings.
@@ -30,5 +30,7 @@ pmd check --dir force-app --rulesets salesforce-ruleset.xml --format text
 PMD **7.25.0** includes 70 Apex rules, 3 Visualforce rules, and 3 HTML rules in the app. The catalog includes deprecated rules where present in PMD. Salesforce Graph Engine is planned for a later release. [PMD 7.25.0 release](https://github.com/pmd/pmd/releases/tag/pmd_releases/7.25.0)
 
 **Apply Apex ruleset** loads the priorities and properties from the pinned Apex XML into the editable draft. Configure shows property help and lets you edit the preset values or reset them to PMD defaults. [PMD 7.25.0 Apex ruleset](./repository/pmd/7.25.0/apex/apexpmdruleset.xml)
+
+To continue editing your own ruleset, open the builder, choose **Import PMD XML**, and select a PMD 2.0 ruleset file. RuleStudio resolves references against the selected PMD version and opens the imported configuration in Review. Import replaces the current draft after confirmation when it contains selected rules; unsupported or unknown references are reported for correction or use with a compatible PMD version.
 
 The wizard stores its draft in the browser. Optional JSON downloads include the pinned PMD version and selected settings. Browser checks cover rule compatibility, property metadata, and XML structure. The pinned PMD runtime checks Java pattern syntax and reports violations when it runs against your project.

@@ -59,7 +59,7 @@ function choice(title, description, checked, onChange) {
 }
 
 function renderEngine(ctx) {
-  const {state, catalog, presets, update, confirm} = ctx;
+  const {state, catalog, presets, update, confirm, importRuleset} = ctx;
   const engineChoices = enabledLanguages.map(language => {
     const count = catalog.rules.filter(rule => rule.language === language).length;
     return choice(languages[language] + " PMD", count + " rules · PMD ruleset XML",
@@ -110,6 +110,9 @@ function renderEngine(ctx) {
     h("fieldset", {}, h("legend", {}, "Starting preset"),
       muted("Use a curated starting point or build a custom selection."), h("div", {class: "button-row"},
         h("label", {class: "visually-hidden", for: "preset"}, "Starting preset"), Object.assign(preset, {id: "preset"}), apply)),
+    h("fieldset", {}, h("legend", {}, "Import an existing ruleset"),
+      muted("Load a PMD ruleset XML file. References must be available in the selected PMD version."),
+      h("div", {class: "button-row"}, button("Import PMD XML", importRuleset))),
     h("fieldset", {}, h("legend", {}, "Your Apex ruleset"),
       muted("Loads the priorities and properties from your supplied Apex ruleset for this PMD version."),
       catalog.apexPolicyOmissions.length ? h("p", {class: "compatibility-note"},
