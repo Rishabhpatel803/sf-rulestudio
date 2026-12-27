@@ -334,7 +334,7 @@ function renderConfiguration(ctx) {
 }
 
 function renderReview(ctx) {
-  const {state, catalog, update} = ctx;
+  const {state, catalog, confirm, update, render, status} = ctx;
   const title = h("input", {id: "ruleset-name", value: state.name});
   const description = h("textarea", {id: "ruleset-description", rows: 3});
   description.value = state.description;
@@ -379,9 +379,25 @@ function renderReview(ctx) {
   const deprecated = selected(state, catalog).filter(rule => rule.deprecated).length;
   const javaPatterns = state.include.length || state.exclude.length || state.selections.some(item =>
     Object.keys(item.properties).some(name => catalog.byId.get(item.id)?.properties.some(prop => prop.name === name && prop.type === "regex")));
+  const overridden = state.selections.filter(item => item.priority !== undefined || Object.keys(item.properties).length);
+  const resetSettings = button("Reset all rule settings to PMD defaults", async () => {
+    if (!overridden.length || !await confirm("Reset rule settings?",
+      "This clears custom priorities and property overrides for " + overridden.length + " selected rules and returns them to PMD defaults. Rule selections and other ruleset settings will be kept.",
+      "Reset rule settings")) return;
+    for (const item of state.selections) {
+      delete item.priority;
+      item.properties = {};
+    }
+    status("Rule settings reset to PMD defaults for " + overridden.length + " rules.");
+    render();
+  }, {disabled: !overridden.length});
+  const resetPanel = h("section", {class: "config-rule stack"}, h("h2", {}, "Rule settings"),
+    muted(overridden.length ? overridden.length + " selected " + (overridden.length === 1 ? "rule has" : "rules have") + " custom settings. Reset them together to the PMD catalog defaults."
+      : "All selected rules are already using PMD defaults."), resetSettings);
   refresh();
   return h("div", {class: "stack"},
     muted("PMD " + state.version + " · " + (state.languages.map(key => languages[key]).join(", ") || "No languages enabled")),
+    resetPanel,
     field("Ruleset name", title), field("Description", description), field("Output format", format), filenames,
     deprecated ? h("p", {class: "warning"}, deprecated + " deprecated rules selected. They may be removed in a later PMD release.") : null,
     javaPatterns ? h("p", {class: "warning"}, "Java patterns need a runtime check with the pinned PMD version.") : null,

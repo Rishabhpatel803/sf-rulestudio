@@ -211,6 +211,24 @@ async function run() {
   priority.dispatchEvent(new frame.contentWindow.Event("change"));
   assert(JSON.parse(localStorage.getItem(storageKey)).selections.some(item => item.id.endsWith("/ExcessivePublicCount") &&
     item.properties.minimum === "26" && item.priority === 2), "Editing a supplied priority and property updates the draft");
+
+  doc().querySelector('#steps a[href="#review"]').click();
+  await waitTitle("Review your ruleset");
+  const beforeReset = JSON.parse(localStorage.getItem(storageKey));
+  findButton("Reset all rule settings to PMD defaults").click();
+  await until(() => doc().querySelector("dialog[open]"), "Missing rule settings reset confirmation");
+  doc().querySelector('dialog button[value="cancel"]').click();
+  assert(JSON.parse(localStorage.getItem(storageKey)).selections.some(item => item.priority !== undefined || Object.keys(item.properties).length),
+    "Cancel keeps customized rule settings");
+  findButton("Reset all rule settings to PMD defaults").click();
+  await until(() => doc().querySelector("dialog[open]"), "Missing rule settings reset confirmation");
+  doc().querySelector('dialog button[value="accept"]').click();
+  await until(() => findButton("Reset all rule settings to PMD defaults").disabled, "Rule settings reset did not render");
+  const afterReset = JSON.parse(localStorage.getItem(storageKey));
+  assert(afterReset.selections.length === beforeReset.selections.length &&
+    afterReset.selections.every(item => item.priority === undefined && Object.keys(item.properties).length === 0) &&
+    afterReset.name === beforeReset.name && afterReset.description === beforeReset.description,
+  "Resetting rule settings preserves selections and ruleset details");
 }
 
 try {
