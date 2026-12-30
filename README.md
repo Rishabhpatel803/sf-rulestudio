@@ -1,4 +1,4 @@
-# SF RuleStudio
+# SF RuleStudio [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/{owner}/{repo}/badge)](https://scorecard.dev/viewer/?uri=github.com/{owner}/{repo})
 
 SF RuleStudio is a browser-based builder for Salesforce PMD rulesets. Choose Apex, Visualforce, or HTML rules, adjust priorities and properties, and export XML for PMD. [Open SF RuleStudio](https://rishabhpatel803.github.io/sf-rulestudio/)
 
