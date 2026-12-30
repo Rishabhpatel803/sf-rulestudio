@@ -70,7 +70,7 @@ function updateSummary() {
   progress.value = steps.indexOf(state.step) + 1;
   const list = h("dl", {class: "summary-grid"}, ...counts.map(([label, value]) =>
     h("div", {}, h("dt", {}, label), h("dd", {}, value))));
-  $("summary").replaceChildren(progress, list, h("p", {class: "muted"}, "Drafts stay in this browser."));
+  $("summary").replaceChildren(progress, list, h("p", {class: "muted"}, "Drafts are saved in this browser for up to one week."));
   $("context").querySelector("summary").textContent = "Ruleset summary · " + state.selections.length + " selected";
   $("selection-count").textContent = state.selections.length + " selected";
   updateControls();
