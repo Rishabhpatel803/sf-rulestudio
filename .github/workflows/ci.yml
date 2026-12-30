@@ -104,15 +104,36 @@ jobs:
         run: |
           mkdir -p site
 
-          rsync -a --delete --exclude='.git' \
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='tests/' \
+            --exclude='scripts/' \
+            --exclude='.github/' \
+            --exclude='*.md' \
+            --exclude='.gitignore' \
+            --exclude='.gitattributes' \
             main-source/ site/
 
           mkdir -p site/sit site/uat
 
-          rsync -a --delete --exclude='.git' \
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='tests/' \
+            --exclude='scripts/' \
+            --exclude='.github/' \
+            --exclude='*.md' \
+            --exclude='.gitignore' \
+            --exclude='.gitattributes' \
             sit-source/ site/sit/
 
-          rsync -a --delete --exclude='.git' \
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='tests/' \
+            --exclude='scripts/' \
+            --exclude='.github/' \
+            --exclude='*.md' \
+            --exclude='.gitignore' \
+            --exclude='.gitattributes' \
             uat-source/ site/uat/
 
       - name: Configure GitHub Pages
