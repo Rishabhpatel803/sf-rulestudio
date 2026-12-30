@@ -1,0 +1,14 @@
+name: UAT validation and deployment
+
+on:
+  push:
+    branches:
+      - UAT
+
+jobs:
+  verify-and-deploy:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

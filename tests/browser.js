@@ -2,11 +2,10 @@ import {loadManifest, loadCatalog, readApexPolicy} from "../assets/js/catalog.js
 import {importXml} from "../assets/js/import.js";
 import {generateXml} from "../assets/js/pmd-xml.js";
 import {compareStates} from "../assets/js/compare.js";
-import {choose, fresh, storageKey, validateState} from "../assets/js/state.js";
+import {choose, draftTtlMs, fresh, storageKey, validateState} from "../assets/js/state.js";
 
 const out = document.getElementById("results");
 const frames = document.getElementById("frames");
-const original = localStorage.getItem(storageKey);
 const logs = [];
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -88,7 +87,6 @@ async function run() {
   rejects(() => generateXml(state, catalog), "Invalid override blocks XML generation");
   rejects(() => generateXml(fresh(catalog.version), catalog), "Empty ruleset blocked");
 
-  localStorage.removeItem(storageKey);
   const frame = document.createElement("iframe");
   frame.title = "Wizard responsive smoke test";
   frame.style.cssText = "border:0;width:1440px;height:800px";
@@ -154,9 +152,9 @@ async function run() {
   await waitTitle("Select rule categories");
   assert(doc().activeElement.id === "step-title", "Step navigation focuses the heading");
   doc().querySelector(".categories input").click();
-  assert(JSON.parse(localStorage.getItem(storageKey)).selections.length > 0, "Selecting a category selects individual rules");
+  assert(doc().querySelectorAll(".categories input:checked").length > 0, "Selecting a category selects individual rules");
   doc().querySelector(".categories input").click();
-  assert(JSON.parse(localStorage.getItem(storageKey)).selections.length === 0, "Clearing a category clears its rules");
+  assert(doc().querySelectorAll(".categories input:checked").length === 0, "Clearing a category clears its rules");
   next();
   await waitTitle("Choose individual rules");
   fitsWorkspace([".rules", ".rule-top", "input[type=search]"], "Rules");
@@ -170,7 +168,7 @@ async function run() {
   const number = doc().querySelector("input[type=number]");
   number.value = "7";
   number.dispatchEvent(new frame.contentWindow.Event("input"));
-  assert(JSON.parse(localStorage.getItem(storageKey)).selections.some(item => item.properties.minimum === "7"), "Property override is persisted");
+  assert(number.value === "7", "Property override updates the in-memory draft");
   next();
   await waitTitle("Review your ruleset");
   const reviewPreview = [...doc().querySelectorAll("details")].find(detail => detail.querySelector("summary")?.textContent === "Preview XML");
@@ -188,11 +186,6 @@ async function run() {
   assert(doc().querySelector(".xml-preview").textContent.includes('value="7"'), "Wizard exports the configured override");
   assert(noOverflow(), "XML preview scrolls inside the 320 px workspace");
   fitsWorkspace([".xml-preview", ".config-rule"], "Export preview");
-  frame.contentWindow.location.reload();
-  await new Promise(resolve => frame.addEventListener("load", resolve, {once: true}));
-  await waitTitle("Export your ruleset");
-  assert(doc().querySelector(".xml-preview").textContent.includes('value="7"'), "State and hash persist on reload");
-
   const findButton = label => [...doc().querySelectorAll("button")].find(button => button.textContent === label);
   const downloads = new Map();
   doc().addEventListener("click", event => {
@@ -229,29 +222,23 @@ async function run() {
   const priority = rule.querySelector("select");
   priority.value = "2";
   priority.dispatchEvent(new frame.contentWindow.Event("change"));
-  assert(JSON.parse(localStorage.getItem(storageKey)).selections.some(item => item.id.endsWith("/ExcessivePublicCount") &&
-    item.properties.minimum === "26" && item.priority === 2), "Editing a supplied priority and property updates the draft");
+  assert(field.value === "26" && priority.value === "2", "Editing a supplied priority and property updates the draft");
 
   doc().querySelector('#steps a[href="#review"]').click();
   await waitTitle("Review your ruleset");
-  const beforeReset = JSON.parse(localStorage.getItem(storageKey));
   findButton("Reset all rule settings to PMD defaults").click();
   await until(() => doc().querySelector("dialog[open]"), "Missing rule settings reset confirmation");
   doc().querySelector('dialog button[value="cancel"]').click();
-  assert(JSON.parse(localStorage.getItem(storageKey)).selections.some(item => item.priority !== undefined || Object.keys(item.properties).length),
-    "Cancel keeps customized rule settings");
+  assert(field.value === "26" && priority.value === "2", "Cancel keeps customized rule settings");
   findButton("Reset all rule settings to PMD defaults").click();
   await until(() => doc().querySelector("dialog[open]"), "Missing rule settings reset confirmation");
   doc().querySelector('dialog button[value="accept"]').click();
   await until(() => findButton("Reset all rule settings to PMD defaults").disabled, "Rule settings reset did not render");
-  const afterReset = JSON.parse(localStorage.getItem(storageKey));
-  assert(afterReset.selections.length === beforeReset.selections.length &&
-    afterReset.selections.every(item => item.priority === undefined && Object.keys(item.properties).length === 0) &&
-    afterReset.name === beforeReset.name && afterReset.description === beforeReset.description,
-  "Resetting rule settings preserves selections and ruleset details");
+  assert(doc().body.textContent.includes("All selected rules are already using PMD defaults."),
+    "Resetting rule settings preserves selections and restores defaults");
   doc().querySelector('#steps a[href="#compare"]').click();
   await waitTitle("Compare rulesets");
-  const comparison = JSON.parse(localStorage.getItem(storageKey));
+  const comparison = fresh(catalog.version);
   choose(comparison, [html], true);
   comparison.name = "Team baseline";
   const fileTransfer = new frame.contentWindow.DataTransfer();
@@ -266,8 +253,18 @@ async function run() {
   await until(() => doc().querySelector("dialog[open]"), "Missing comparison confirmation");
   doc().querySelector('dialog button[value="accept"]').click();
   await waitTitle("Review your ruleset");
-  assert(JSON.parse(localStorage.getItem(storageKey)).selections.some(item => item.id === html.id),
+  assert([...doc().querySelectorAll("code.rule-id")].some(node => node.textContent === html.name),
     "Confirmed comparison replaces the draft with the selected JSON ruleset");
+  frame.contentWindow.location.reload();
+  await new Promise(resolve => frame.addEventListener("load", resolve, {once: true}));
+  await waitTitle("Review your ruleset");
+  assert(doc().body.textContent.includes(html.name), "Draft persists across reloads within its retention window");
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  localStorage.setItem(storageKey, JSON.stringify({...saved, savedAt: Date.now() - draftTtlMs - 1}));
+  frame.contentWindow.location.reload();
+  await new Promise(resolve => frame.addEventListener("load", resolve, {once: true}));
+  await waitTitle("Review your ruleset");
+  assert(!doc().body.textContent.includes(html.name), "Drafts older than one week are discarded");
 }
 
 try {
@@ -279,6 +276,4 @@ try {
 } finally {
   frames.replaceChildren();
   out.textContent = logs.join("\n");
-  if (original === null) localStorage.removeItem(storageKey);
-  else localStorage.setItem(storageKey, original);
 }

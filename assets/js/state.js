@@ -1,8 +1,9 @@
 import {enabledLanguages, plain} from "./catalog.js";
 import {patternError, propertyError, xmlSafe} from "./properties.js";
 
-export const storageKey = "sf-rulestudio:state:v1";
 export const steps = ["engine", "categories", "rules", "configure", "review", "compare", "export"];
+export const storageKey = "sf-rulestudio:state:v1";
+export const draftTtlMs = 7 * 24 * 60 * 60 * 1000;
 
 /** @typedef {{id:string,priority?:number,properties:Record<string,string>}} Selection */
 /** @typedef {{schema:1,version:string,languages:string[],name:string,description:string,include:string[],exclude:string[],selections:Selection[],split:boolean,step:string}} StudioState */
@@ -63,14 +64,31 @@ export function validateState(state, catalog, {allowEmpty = false, draft = false
   return errors;
 }
 
-export function saveState(state, store) {
-  try { (store ?? globalThis.localStorage).setItem(storageKey, JSON.stringify(state)); return true; }
-  catch { return false; }
+export function saveState(state, store, now = Date.now()) {
+  try {
+    (store ?? globalThis.localStorage).setItem(storageKey, JSON.stringify({savedAt: now, state}));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
-export function readState() {
-  try { return JSON.parse(localStorage.getItem(storageKey)); }
-  catch { return null; }
+export function readState(store, now = Date.now()) {
+  try {
+    const target = store ?? globalThis.localStorage;
+    const raw = target.getItem(storageKey);
+    if (raw === null) return null;
+    const saved = JSON.parse(raw);
+    if (!Number.isFinite(saved?.savedAt) || saved.savedAt > now || now - saved.savedAt >= draftTtlMs ||
+      !plain(saved.state)) {
+      target.removeItem(storageKey);
+      return null;
+    }
+    return saved.state;
+  } catch {
+    try { (store ?? globalThis.localStorage).removeItem(storageKey); } catch {}
+    return null;
+  }
 }
 
 export function migrate(state, source, target) {
