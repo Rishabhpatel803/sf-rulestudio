@@ -2,13 +2,7 @@
 name: Verify and Deploy SF RuleStudio
 
 on:
-  push:
-    branches:
-      - main
-      - SIT
-      - UAT
-
-  pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -76,29 +70,27 @@ jobs:
       cancel-in-progress: false
 
     steps:
-      # Checkout all three environments
-      - name: Checkout Production
+      - name: Checkout production source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
           path: main-source
           persist-credentials: false
 
-      - name: Checkout SIT
+      - name: Checkout SIT source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: SIT
           path: sit-source
           persist-credentials: false
 
-      - name: Checkout UAT
+      - name: Checkout UAT source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: UAT
           path: uat-source
           persist-credentials: false
 
-      # Build combined Pages directory
       - name: Prepare deployment
         shell: bash
         run: |
