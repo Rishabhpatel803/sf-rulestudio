@@ -46,8 +46,9 @@ export function validateGeneratedXml(xml) {
           continue;
         }
         if (!property.hasAttribute("name")) problems.push(label + " <property> requires a name attribute.");
-        if (property.children.some(child => child.localName !== "value" || child.namespaceURI !== namespace) ||
-            property.children.filter(child => child.localName === "value").length > 1) {
+        const values = [...property.children];
+        if (values.some(child => child.localName !== "value" || child.namespaceURI !== namespace) ||
+            values.filter(child => child.localName === "value").length > 1) {
           problems.push(label + " <property> allows at most one <value> element.");
         }
       }
