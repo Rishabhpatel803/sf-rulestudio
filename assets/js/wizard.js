@@ -339,7 +339,7 @@ function renderReview(ctx) {
   const title = h("input", {id: "ruleset-name", value: state.name});
   const description = h("textarea", {id: "ruleset-description", rows: 3});
   description.value = state.description;
-  const errors = h("div", {"aria-live": "polite"});
+  const errors = h("div", {role: "alert", "aria-live": "polite"});
   const filenames = h("p", {class: "muted"});
   const preview = h("details", {class: "config-rule"});
   const previewContents = h("div", {class: "stack"});
@@ -352,8 +352,16 @@ function renderReview(ctx) {
   preview.addEventListener("toggle", refreshPreview);
   const refresh = () => {
     const problems = validateState(state, catalog);
-    errors.replaceChildren(...problems.map(problem => h("p", {class: "error"}, problem)));
     const outputs = outputPlans(state, catalog);
+    if (!problems.length) {
+      for (const plan of outputs) {
+        try { generateXml(state, catalog, plan.language); }
+        catch (error) {
+          problems.push(...String(error.message).split("\n").map(line => line.trim()).filter(Boolean));
+        }
+      }
+    }
+    errors.replaceChildren(...problems.map(problem => h("p", {class: "error"}, problem)));
     filenames.textContent = outputs.length ? "Output · " + outputs.map(plan => plan.filename).join(", ") : "";
     preview.hidden = problems.length > 0;
     refreshPreview();
@@ -470,6 +478,13 @@ function xmlPreview(xml, filename) {
 function renderExport(ctx) {
   const {state, catalog, confirm} = ctx;
   const errors = validateState(state, catalog);
+  const plans = outputPlans(state, catalog);
+  if (!errors.length) {
+    for (const plan of plans) {
+      try { generateXml(state, catalog, plan.language); }
+      catch (error) { errors.push(...String(error.message).split("\n").map(line => line.trim()).filter(Boolean)); }
+    }
+  }
   const options = [
     button("Save configuration JSON", () => download("sf-rulestudio.json", JSON.stringify(state, null, 2) + "\n", "application/json"),
       {disabled: validateState(state, catalog, {allowEmpty: true}).length > 0}),
@@ -477,7 +492,7 @@ function renderExport(ctx) {
       if (await confirm("Reset workspace?", "This clears the current draft and all selections.", "Reset workspace")) ctx.reset();
     }),
   ];
-  const cards = errors.length ? errors.map(error => h("p", {class: "error"}, error)) : outputPlans(state, catalog).map(plan => {
+  const cards = errors.length ? errors.map(error => h("p", {class: "error"}, error)) : plans.map(plan => {
     const xml = generateXml(state, catalog, plan.language);
     const fallback = h("textarea", {hidden: true, readonly: true, rows: 4, "aria-label": "XML for manual copy"});
     const feedback = h("p", {class: "muted", role: "status", hidden: true});
@@ -491,7 +506,7 @@ function renderExport(ctx) {
           feedback.textContent = copied ? "XML copied." : "XML selected. Use your device’s copy command.";
         })), feedback, fallback);
   });
-  return h("div", {class: "stack"}, muted("Browser checks cover catalog compatibility and XML structure. Run PMD " + state.version + " to verify your ruleset against source files."),
+  return h("div", {class: "stack"}, muted("Generated XML is checked against the PMD ruleset 2.0.0 schema before preview and download. Run PMD " + state.version + " to verify your ruleset against source files."),
     ...cards, h("div", {class: "button-row"}, ...options));
 }
 

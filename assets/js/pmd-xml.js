@@ -4,6 +4,58 @@ import {validateState} from "./state.js";
 export const namespace = "http://pmd.sourceforge.net/ruleset/2.0.0";
 export const xsi = "http://www.w3.org/2001/XMLSchema-instance";
 
+/** Validate the XML structures emitted by RuleStudio against PMD's ruleset 2.0.0 XSD. */
+export function validateGeneratedXml(xml) {
+  const doc = new DOMParser().parseFromString(xml, "application/xml");
+  if (doc.querySelector("parsererror")) return ["The generated XML is not well formed."];
+  const problems = [];
+  const root = doc.documentElement;
+  const children = node => [...node.children].map(child => child.localName);
+  const checkSequence = (node, allowed, label) => {
+    let previous = -1;
+    for (const child of [...node.children]) {
+      const position = allowed.indexOf(child.localName);
+      if (child.namespaceURI !== namespace || position < 0) {
+        problems.push(label + ": unexpected <" + child.localName + "> element.");
+      } else if (position < previous) {
+        problems.push(label + ": <" + child.localName + "> is out of schema order.");
+      } else previous = position;
+    }
+  };
+  if (root.localName !== "ruleset" || root.namespaceURI !== namespace) {
+    return ["The generated document must use the PMD ruleset 2.0.0 <ruleset> root."];
+  }
+  if (!root.hasAttribute("name")) problems.push("<ruleset> requires a name attribute.");
+  checkSequence(root, ["description", "exclude-pattern", "include-pattern", "rule"], "<ruleset>");
+  const rootChildren = children(root);
+  if (rootChildren.filter(name => name === "description").length !== 1) problems.push("<ruleset> requires exactly one <description>.");
+  if (!rootChildren.includes("rule")) problems.push("<ruleset> requires at least one <rule>.");
+  [...root.children].filter(node => node.localName === "rule").forEach((rule, index) => {
+    const label = "<rule> " + (index + 1);
+    checkSequence(rule, ["description", "priority", "properties", "exclude", "example"], label);
+    const ruleChildren = children(rule);
+    for (const name of ["description", "priority", "properties"]) {
+      if (ruleChildren.filter(child => child === name).length > 1) problems.push(label + " allows at most one <" + name + ">.");
+    }
+    [...rule.children].filter(node => node.localName === "properties").forEach(properties => {
+      const entries = [...properties.children];
+      if (!entries.length) problems.push(label + " <properties> requires at least one <property>.");
+      for (const property of entries) {
+        if (property.localName !== "property" || property.namespaceURI !== namespace) {
+          problems.push(label + " <properties> only allows <property> elements.");
+          continue;
+        }
+        if (!property.hasAttribute("name")) problems.push(label + " <property> requires a name attribute.");
+        if (property.children.some(child => child.localName !== "value" || child.namespaceURI !== namespace) ||
+            property.children.filter(child => child.localName === "value").length > 1) {
+          problems.push(label + " <property> allows at most one <value> element.");
+        }
+      }
+    });
+  });
+  return problems;
+}
+
 export function generateXml(state, catalog, language) {
   const errors = validateState(state, catalog);
   if (language && !enabledLanguages.includes(language)) errors.push("Unsupported output language.");
@@ -50,7 +102,8 @@ export function generateXml(state, catalog, language) {
   }
   pad(root, 0);
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(doc) + "\n";
-  if (new DOMParser().parseFromString(xml, "application/xml").querySelector("parsererror")) throw new Error("XML serialization failed.");
+  const schemaProblems = validateGeneratedXml(xml);
+  if (schemaProblems.length) throw new Error("Generated PMD XML failed schema validation:\n" + schemaProblems.join("\n"));
   return xml;
 }
 
