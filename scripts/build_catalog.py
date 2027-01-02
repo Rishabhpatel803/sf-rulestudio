@@ -86,13 +86,14 @@ def build(version, archive):
                     original["upstream/ruleset_2_0_0.xsd"] = jar.read("ruleset_2_0_0.xsd")
                 else:
                     for name in sorted(jar.namelist()):
-                        if name.startswith(f"category/{language}/") and not name.endswith("/"):
+                        category_path = name.removeprefix("META-INF/pmd/")
+                        if category_path.startswith(f"category/{language}/") and not name.endswith("/"):
                             raw = jar.read(name)
-                            original["upstream/" + name] = raw
+                            original["upstream/" + category_path] = raw
                             if name.endswith(".xml"):
                                 root = ET.fromstring(raw)
                                 if root.findall(q("rule")):
-                                    categories[name] = root
+                                    categories[category_path] = root
         with tempfile.TemporaryDirectory(prefix="rulestudio-") as temporary:
             for member in release.namelist():
                 if member.startswith(prefix + "lib/") and member.endswith(".jar"):

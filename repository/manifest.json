@@ -1,5 +1,8 @@
 {
   "schema": 1,
-  "defaultVersion": "7.25.0",
-  "pmd": ["7.25.0"]
+  "defaultVersion": "7.31.0",
+  "pmd": [
+    "7.25.0",
+    "7.31.0"
+  ]
 }
