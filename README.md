@@ -27,9 +27,9 @@ pmd check --dir force-app --rulesets salesforce-ruleset.xml --format text
 
 ## Compatibility
 
-PMD **7.25.0** includes 70 Apex rules, 3 Visualforce rules, and 3 HTML rules in the app. The catalog includes deprecated rules where present in PMD. Salesforce Graph Engine is planned for a later release. [PMD 7.25.0 release](https://github.com/pmd/pmd/releases/tag/pmd_releases/7.25.0)
+Choose PMD **7.25.0** or **7.31.0** in the builder header to match your project. The selected version controls available rules, rule properties, presets, compatibility notes, imports, and XML export. PMD 7.31.0 is the default and includes 72 Apex rules, 3 Visualforce rules, and 3 HTML rules; PMD 7.25.0 includes 70 Apex rules, 3 Visualforce rules, and 3 HTML rules. The catalogs include deprecated rules where present in PMD. Salesforce Graph Engine is planned for a later release. [PMD 7.31.0 release](https://github.com/pmd/pmd/releases/tag/pmd_releases/7.31.0); [PMD 7.25.0 release](https://github.com/pmd/pmd/releases/tag/pmd_releases/7.25.0)
 
-**Apply Apex ruleset** loads the priorities and properties from the pinned Apex XML into the editable draft. Configure shows property help and lets you edit the preset values or reset them to PMD defaults. [PMD 7.25.0 Apex ruleset](./repository/pmd/7.25.0/apex/apexpmdruleset.xml)
+**Apply Apex ruleset** loads the priorities and properties from the Apex XML for the selected PMD version into the editable draft. Configure shows property help and lets you edit the preset values or reset them to PMD defaults. [PMD 7.31.0 Apex ruleset](./repository/pmd/7.31.0/apex/apexpmdruleset.xml)
 
 To continue editing your own ruleset, open the builder, choose **Import PMD XML**, and select a PMD 2.0 ruleset file. RuleStudio resolves references against the selected PMD version and opens the imported configuration in Review. Import replaces the current draft after confirmation when it contains selected rules; unsupported or unknown references are reported for correction or use with a compatible PMD version.
 

@@ -1,0 +1,254 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:ruleset xmlns:ns0="http://pmd.sourceforge.net/ruleset/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="PMD 7.31.0 apex rule catalog" xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+  <ns0:description>Every Apex rule in PMD 7.31.0, with compatible priorities and property overrides.</ns0:description>
+  <ns0:rule ref="category/apex/bestpractices.xml/ApexAssertionsShouldIncludeMessage">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/bestpractices.xml/ApexUnitTestClassShouldHaveAsserts">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/bestpractices.xml/ApexUnitTestClassShouldHaveRunAs">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/bestpractices.xml/ApexUnitTestClassShouldHaveRunRelevantTestsAnnotation">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/bestpractices.xml/ApexUnitTestMethodShouldHaveIsTestAnnotation">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/bestpractices.xml/ApexUnitTestShouldNotUseSeeAllDataTrue">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/bestpractices.xml/AvoidFutureAnnotation">
+    <ns0:priority>4</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/bestpractices.xml/AvoidGlobalModifier">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/bestpractices.xml/AvoidLogicInTrigger">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/bestpractices.xml/DebugsShouldUseLoggingLevel">
+    <ns0:priority>3</ns0:priority>
+    <ns0:properties>
+      <ns0:property name="strictMode" value="false" />
+    </ns0:properties>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/bestpractices.xml/QueueableWithoutFinalizer">
+    <ns0:priority>5</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/bestpractices.xml/UnusedLocalVariable">
+    <ns0:priority>5</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/codestyle.xml/AnnotationsNamingConventions">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/codestyle.xml/ClassNamingConventions">
+    <ns0:priority>2</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/codestyle.xml/FieldDeclarationsShouldBeAtStart">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/codestyle.xml/FieldNamingConventions">
+    <ns0:priority>2</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/codestyle.xml/ForLoopsMustUseBraces">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/codestyle.xml/FormalParameterNamingConventions">
+    <ns0:priority>2</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/codestyle.xml/IfElseStmtsMustUseBraces">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/codestyle.xml/IfStmtsMustUseBraces">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/codestyle.xml/LocalVariableNamingConventions">
+    <ns0:priority>2</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/codestyle.xml/MethodNamingConventions">
+    <ns0:priority>2</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/codestyle.xml/OneDeclarationPerLine">
+    <ns0:priority>2</ns0:priority>
+    <ns0:properties>
+      <ns0:property name="strictMode" value="false" />
+      <ns0:property name="reportInForLoopInitializer" value="true" />
+    </ns0:properties>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/codestyle.xml/PropertyNamingConventions">
+    <ns0:priority>2</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/codestyle.xml/WhileLoopsMustUseBraces">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/design.xml/AvoidBooleanMethodParameters">
+    <ns0:priority>2</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/design.xml/AvoidDeeplyNestedIfStmts">
+    <ns0:priority>3</ns0:priority>
+    <ns0:properties>
+      <ns0:property name="problemDepth" value="4" />
+    </ns0:properties>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/design.xml/CognitiveComplexity">
+    <ns0:priority>3</ns0:priority>
+    <ns0:properties>
+      <ns0:property name="classReportLevel" value="50" />
+      <ns0:property name="methodReportLevel" value="15" />
+    </ns0:properties>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/design.xml/CyclomaticComplexity">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/design.xml/ExcessiveClassLength">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/design.xml/ExcessiveParameterList">
+    <ns0:priority>3</ns0:priority>
+    <ns0:properties>
+      <ns0:property name="minimum" value="4" />
+    </ns0:properties>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/design.xml/ExcessivePublicCount">
+    <ns0:priority>3</ns0:priority>
+    <ns0:properties>
+      <ns0:property name="minimum" value="25" />
+    </ns0:properties>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/design.xml/NcssConstructorCount">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/design.xml/NcssCount">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/design.xml/NcssMethodCount">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/design.xml/NcssTypeCount">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/design.xml/StdCyclomaticComplexity">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/design.xml/TooManyFields">
+    <ns0:priority>3</ns0:priority>
+    <ns0:properties>
+      <ns0:property name="maxfields" value="20" />
+    </ns0:properties>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/design.xml/UnusedMethod">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/documentation.xml/ApexDoc">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/errorprone.xml/ApexCSRF">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/errorprone.xml/AvoidDirectAccessTriggerMap">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/errorprone.xml/AvoidHardcodingId">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/errorprone.xml/AvoidInterfaceAsMapKey">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/errorprone.xml/AvoidNonExistentAnnotations">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/errorprone.xml/AvoidStatefulDatabaseResult">
+    <ns0:priority>2</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/errorprone.xml/EmptyCatchBlock">
+    <ns0:priority>3</ns0:priority>
+    <ns0:properties>
+      <ns0:property name="allowCommentedBlocks" value="false" />
+      <ns0:property name="allowExceptionNameRegex" value="^(ignored|expected)$" />
+    </ns0:properties>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/errorprone.xml/EmptyIfStmt">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/errorprone.xml/EmptyStatementBlock">
+    <ns0:priority>3</ns0:priority>
+    <ns0:properties>
+      <ns0:property name="reportEmptyPrivateNoArgConstructor" value="true" />
+      <ns0:property name="reportEmptyVirtualMethod" value="true" />
+    </ns0:properties>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/errorprone.xml/EmptyTryOrFinallyBlock">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/errorprone.xml/EmptyWhileStmt">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/errorprone.xml/InaccessibleAuraEnabledGetter">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/errorprone.xml/InvocableClassNoArgConstructor">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/errorprone.xml/MethodWithSameNameAsEnclosingClass">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/errorprone.xml/OverrideBothEqualsAndHashcode">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/errorprone.xml/TestMethodsMustBeInTestClasses">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/errorprone.xml/TypeShadowsBuiltInNamespace">
+    <ns0:priority>1</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/performance.xml/AvoidDebugStatements">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/performance.xml/AvoidNonRestrictiveQueries">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/performance.xml/EagerlyLoadedDescribeSObjectResult">
+    <ns0:priority>3</ns0:priority>
+    <ns0:properties>
+      <ns0:property name="noDefault" value="false" />
+    </ns0:properties>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/performance.xml/OperationWithHighCostInLoop">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/performance.xml/OperationWithLimitsInLoop">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/security.xml/ApexBadCrypto">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/security.xml/ApexCRUDViolation">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/security.xml/ApexDangerousMethods">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/security.xml/ApexInsecureEndpoint">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/security.xml/ApexOpenRedirect">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/security.xml/ApexSOQLInjection">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/security.xml/ApexSharingViolations">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/security.xml/ApexSuggestUsingNamedCred">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/security.xml/ApexXSSFromEscapeFalse">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+  <ns0:rule ref="category/apex/security.xml/ApexXSSFromURLParam">
+    <ns0:priority>3</ns0:priority>
+  </ns0:rule>
+</ns0:ruleset>
