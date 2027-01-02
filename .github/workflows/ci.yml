@@ -40,19 +40,19 @@ jobs:
       - name: Run native browser smoke tests
         run: python scripts/verify_browser.py google-chrome "$RUNNER_TEMP/browser-ruleset.xml"
 
-      - name: Validate XSD and execute PMD
-        shell: bash
+      - name: Validate XSD
         run: |
           java scripts/ValidatePmdXml.java "$PMD_CATALOG/upstream/ruleset_2_0_0.xsd" \
             "$RUNNER_TEMP/browser-ruleset.xml" "$PMD_CATALOG/apex/apexpmdruleset.xml" \
             "$PMD_CATALOG/visualforce/vfruleset.xml" "$PMD_CATALOG/html/htmlruleset.xml"
 
-          "$PMD" check --dir tests/fixtures --rulesets "$RUNNER_TEMP/browser-ruleset.xml" \
-            --format text --no-cache --no-fail-on-violation
-
-          "$PMD" check --dir tests/fixtures \
-            --rulesets "$PMD_CATALOG/apex/apexpmdruleset.xml,$PMD_CATALOG/visualforce/vfruleset.xml,$PMD_CATALOG/html/htmlruleset.xml" \
-            --format text --no-cache --no-fail-on-violation
+      - name: Execute generated rulesets with PMD runtime
+        run: >-
+          python scripts/verify_pmd_runtime.py
+          --pmd "$PMD"
+          --generated "$RUNNER_TEMP/browser-ruleset.xml"
+          --catalog "$PMD_CATALOG"
+          --fixtures tests/fixtures
 
   deploy:
     needs: verify
